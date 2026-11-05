@@ -76,6 +76,23 @@ Link langsung per bahasa: `http://localhost:3000/?lang=id` atau `?lang=en`.
 - Data versi lama otomatis dicadangkan ke `data/db.backup-*.json` saat struktur data berubah.
 - **Backup**: cukup simpan folder `data/` dan `public/uploads/`.
 
-## Online-kan (opsional)
+## Online-kan di Vercel
+
+Server ini sudah siap untuk Vercel. Di Vercel disk tidak bisa ditulis, jadi data & foto otomatis disimpan ke **Vercel Blob** (di laptop tetap pakai file biasa).
+
+1. **Upload kode ke GitHub** (repo `ayujuliana.site`), lalu di Vercel: **Add New → Project → Import** repo itu. Framework Preset: biarkan **Other / Express** (otomatis terdeteksi). Tidak perlu Build Command.
+2. **Buat penyimpanan**: di project Vercel buka tab **Storage → Create Database → Blob** → pilih **Private** → **Connect** ke project ini. Vercel otomatis menambahkan `BLOB_READ_WRITE_TOKEN`.
+3. **Environment Variables** (Settings → Environment Variables), untuk Production & Preview:
+   - `ADMIN_PASSWORD` = password admin kamu
+   - `SESSION_SECRET` = teks acak panjang (min. 32 karakter)
+4. **Redeploy** (Deployments → ⋯ → Redeploy). Buka `https://domainmu/admin` lalu login.
+5. (Opsional) **Domain**: Settings → Domains → tambahkan `ayujuliana.site` dan ikuti petunjuk DNS.
+
+Catatan Vercel:
+- Batas upload per file **4 MB** (aturan Vercel). Foto otomatis dikompres; PDF CV usahakan < 4 MB.
+- Perubahan dari admin langsung tersimpan; halaman publik bisa butuh beberapa detik untuk ikut berubah.
+- Data di laptop dan di Vercel terpisah. Untuk memindahkan isian: di admin laptop buka **Tampilan → Cadangan data → Unduh**, lalu di admin Vercel **Unggah** file itu. Foto yang diunggah di laptop perlu diunggah ulang di admin Vercel.
+
+## Online-kan di tempat lain (opsional)
 
 Karena memakai server Node + file JSON, pilih hosting yang mendukung Node.js dengan **penyimpanan permanen**, misalnya VPS, Railway (dengan volume), atau Render (dengan disk). Atur variabel `ADMIN_PASSWORD` dan `SESSION_SECRET` di dashboard hosting.

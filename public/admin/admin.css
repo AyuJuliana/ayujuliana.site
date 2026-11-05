@@ -481,3 +481,6 @@ img { display: block; max-width: 100%; }
 .chip__name em { font-style: normal; font-size: .75rem; }
 code { font-family: var(--f-mono); font-size: .82em; background: var(--bg-3); padding: 1px 6px; border-radius: 6px; }
 .chip__name { text-align: left; }
+
+.warn { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; padding: 16px 18px; border-radius: 16px; background: rgba(255,122,147,.1); border: 1px solid rgba(255,122,147,.45); color: var(--ink); font-size: .9rem; }
+.warn b:first-child { color: var(--red); }

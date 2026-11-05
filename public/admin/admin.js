@@ -179,6 +179,7 @@
     const res = await fetch(url, opts);
     const json = await res.json().catch(() => ({}));
     if (res.status === 401 && url !== '/api/login') { showLogin(); throw new Error('Sesi habis, silakan login lagi.'); }
+    if (res.status === 413) throw new Error(`File terlalu besar. Maksimal ${data?.meta?.maxUploadMb || 4} MB.`);
     if (!res.ok) throw new Error(json.error || 'Terjadi kesalahan.');
     return json;
   }
@@ -306,6 +307,7 @@
         <div><h1>Halo, ${esc((data.profile.heroName || data.profile.name || 'Admin').split(' ')[0])} 👋</h1><p>Kelola isi portofolio dari sini. Perubahan langsung tampil di situs.</p></div>
         <a class="btn btn--ghost" href="/" target="_blank" rel="noopener">Lihat situs ↗</a>
       </div>
+      ${data.meta?.storage === 'readonly' ? `<div class="warn"><b>⚠️ Penyimpanan belum terhubung</b>Situs tampil dengan data awal, tapi perubahan belum bisa disimpan. Di Vercel buka <b>Storage → Create → Blob</b> (pilih <b>Private</b>), hubungkan ke project ini, lalu <b>Redeploy</b>.</div>` : ''}
       <div class="stats">
         <button class="stat-card stat-card--purple" data-view="projects"><b>${c.projects}</b><span>Proyek</span></button>
         <button class="stat-card" data-view="experiences"><b>${c.experiences}</b><span>Pengalaman</span></button>
@@ -673,8 +675,29 @@
           <p class="muted" style="margin:0;font-size:.88rem">Pengunjung bisa memilih bahasa lewat tombol di navigasi. Bahasa utama dipakai saat pertama kali dibuka. Untuk bahasa baru, isi teksnya di menu <b>Teks Situs</b> dan tiap konten (kolom 🌐).</p>
           <div class="langs" id="langList"></div>
         </div>
+        <div class="card form-stack">
+          <h2 class="card__title">Cadangan data</h2>
+          <p class="muted" style="margin:0;font-size:.88rem">Unduh semua isi portofolio sebagai file, atau pulihkan dari file cadangan (mis. memindahkan isian dari laptop ke Vercel). Data saat ini otomatis dicadangkan sebelum dipulihkan. Foto perlu diunggah ulang jika pindah server.</p>
+          <div class="quick">
+            <a class="btn btn--ghost" href="/api/admin/export">⬇ Unduh cadangan</a>
+            <label class="btn btn--ghost">⬆ Pulihkan dari file<input type="file" id="importFile" accept="application/json,.json" hidden></label>
+          </div>
+        </div>
         <div class="save-bar"><button class="btn btn--green" type="submit">Simpan tampilan</button></div>
       </form>`;
+    $('#importFile').addEventListener('change', async e => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      let json;
+      try { json = JSON.parse(await file.text()); } catch { toast('File tidak bisa dibaca (harus .json).', true); return; }
+      if (!(await confirmBox('Ganti semua isi portofolio dengan file ini?', 'Pulihkan'))) return;
+      try {
+        await api('POST', '/api/admin/import', json);
+        toast('Data dipulihkan ✦');
+        await boot();
+      } catch (ex) { toast(ex.message, true); }
+    });
 
     const form = $('#appearanceForm');
     const preview = () => {
@@ -1056,8 +1079,9 @@
   });
 
   const confirmEl = $('#confirm');
-  function confirmBox(title) {
+  function confirmBox(title, yes = 'Hapus') {
     $('#confirmTitle').textContent = title;
+    $('[data-yes]', confirmEl).textContent = yes;
     confirmEl.classList.add('is-open');
     confirmEl.setAttribute('aria-hidden', 'false');
     return new Promise(resolve => {

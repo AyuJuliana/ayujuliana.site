@@ -6,3 +6,5 @@ public/uploads/*
 !public/uploads/.gitkeep
 .DS_Store
 data/db.backup-*.json
+data/db.rusak-*.json
+.vercel

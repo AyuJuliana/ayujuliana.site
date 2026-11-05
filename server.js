@@ -2,7 +2,8 @@
  * Server portofolio
  * - Halaman publik  : http://localhost:3000
  * - Panel admin     : http://localhost:3000/admin
- * Data disimpan di data/db.json, gambar di public/uploads.
+ * Di laptop data disimpan di data/db.json + public/uploads.
+ * Di Vercel data & foto disimpan di Vercel Blob (lihat lib/storage.js).
  */
 const fs = require('fs');
 const path = require('path');
@@ -12,50 +13,58 @@ const multer = require('multer');
 
 /* ---------- Konfigurasi (.env sederhana, tanpa library) ---------- */
 loadEnv(path.join(__dirname, '.env'));
+const store = require('./lib/storage');
 
 const PORT = Number(process.env.PORT) || 3000;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'admin123';
-const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
+const SESSION_SECRET = process.env.SESSION_SECRET || (store.onVercel ? crypto.createHash('sha256').update('pf:' + ADMIN_PASSWORD).digest('hex') : crypto.randomBytes(32).toString('hex'));
 const SESSION_DAYS = 7;
 const DB_VERSION = 3;
-
-const DATA_DIR = path.join(__dirname, 'data');
-const DB_FILE = path.join(DATA_DIR, 'db.json');
-const SEED_FILE = path.join(DATA_DIR, 'seed.json');
 const PUBLIC_DIR = path.join(__dirname, 'public');
-const UPLOAD_DIR = path.join(PUBLIC_DIR, 'uploads');
-
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
-
-/* Data versi sangat lama dicadangkan lalu diganti seed; versi 2 dimigrasi tanpa kehilangan isi */
-if (fs.existsSync(DB_FILE)) {
-  try {
-    const old = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-    if (!old.version || old.version < 2) {
-      const backup = path.join(DATA_DIR, `db.backup-${Date.now()}.json`);
-      fs.renameSync(DB_FILE, backup);
-      console.log(`ℹ️  Data lama dicadangkan ke ${path.basename(backup)}`);
-    }
-  } catch { /* file rusak → dibuat ulang di bawah */ }
-}
-if (!fs.existsSync(DB_FILE)) fs.copyFileSync(SEED_FILE, DB_FILE);
+const MAX_UPLOAD = store.onVercel ? Math.floor(4.4 * 1024 * 1024) : 10 * 1024 * 1024; // Vercel: batas body 4.5 MB
 
 if (!process.env.ADMIN_PASSWORD) {
   console.warn('\n⚠️  ADMIN_PASSWORD belum diatur. Memakai password bawaan "admin123".');
-  console.warn('   Salin .env.example menjadi .env lalu ganti password-nya.\n');
+  console.warn('   Salin .env.example menjadi .env (atau isi Environment Variables di Vercel).\n');
 }
 
-/* ---------- Database JSON ---------- */
-let db = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-migrate();
+/* ---------- Database ---------- */
+class HttpError extends Error { constructor(status, msg) { super(msg); this.status = status; } }
+
+let cache = null, cacheAt = 0;
+async function loadDb(fresh = true) {
+  if (!fresh && cache && Date.now() - cacheAt < 5000) return cache;
+  let db = await store.load(fresh);
+  if (!db) db = store.seed();
+  else if (!db.version || db.version < 2) {
+    const b = await store.backup(db, 'lama');
+    console.log(`ℹ️  Data versi lama dicadangkan (${b}) dan diganti data awal.`);
+    db = store.seed();
+  }
+  await migrate(db);
+  cache = db; cacheAt = Date.now();
+  return db;
+}
+
+/* Semua perubahan diantrekan: baca data terbaru → ubah → simpan */
+let queue = Promise.resolve();
+function mutate(fn) {
+  const run = queue.then(async () => {
+    const db = await loadDb(true);
+    const result = await fn(db);
+    await store.save(db);
+    cache = db; cacheAt = Date.now();
+    return result;
+  });
+  queue = run.catch(() => {});
+  return run;
+}
 
 /* Tambahkan fitur baru ke data lama tanpa menimpa isian kamu */
-function migrate() {
-  const seed = JSON.parse(fs.readFileSync(SEED_FILE, 'utf8'));
-  let changed = false;
+async function migrate(db) {
+  const seed = store.seed();
   if (db.version === 2) {
-    const backup = path.join(DATA_DIR, `db.backup-v2-${Date.now()}.json`);
-    fs.writeFileSync(backup, JSON.stringify(db, null, 2));
+    const b = await store.backup(db, 'v2').catch(() => '');
     db.roles ||= seed.roles;
     for (const col of ['projects', 'experiences', 'organizations', 'education', 'certifications', 'skills']) {
       for (const item of db[col] || []) {
@@ -63,32 +72,24 @@ function migrate() {
         item.roles = (seed[col] || []).find(x => x.id === item.id)?.roles || [];
       }
     }
-    db.version = 3;
-    changed = true;
-    console.log(`ℹ️  Data diperbarui ke versi 3 (cadangan: ${path.basename(backup)})`);
+    db.version = DB_VERSION;
+    console.log(`ℹ️  Data diperbarui ke versi 3${b ? ` (cadangan: ${b})` : ''}`);
   }
-  /* Teks antarmuka baru: isi kunci yang belum ada saja */
   db.ui ||= {};
   for (const [lang, dict] of Object.entries(seed.ui || {})) {
     db.ui[lang] ||= {};
     for (const [k, v] of Object.entries(dict)) {
-      if (db.ui[lang][k] === undefined || db.ui[lang][k] === '') { if (db.ui[lang][k] !== v) { db.ui[lang][k] = v; changed = true; } }
+      if (db.ui[lang][k] === undefined || db.ui[lang][k] === '') db.ui[lang][k] = v;
     }
   }
   db.roles ||= [];
-  if (changed) saveDb();
-}
-
-function saveDb() {
-  const tmp = DB_FILE + '.tmp';
-  fs.writeFileSync(tmp, JSON.stringify(db, null, 2));
-  fs.renameSync(tmp, DB_FILE);
 }
 
 const id = () => crypto.randomBytes(6).toString('hex');
 const LANG_RE = /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/;
-const langCodes = () => (db.settings?.languages || []).map(l => l.code);
-const defaultLang = () => db.settings?.defaultLang || langCodes()[0] || 'en';
+let curDefaultLang = 'en';
+const defaultLang = () => curDefaultLang;
+const withLang = db => { curDefaultLang = db.settings?.defaultLang || db.settings?.languages?.[0]?.code || 'en'; };
 
 /* Skema field. Tipe "i18n" = teks per bahasa, mis. { id: "...", en: "..." } */
 const SCHEMAS = {
@@ -164,7 +165,7 @@ function clean(input, schema) {
 
 const isColor = c => /^#[0-9a-f]{6}$/i.test(String(c || ''));
 
-function cleanSettings(input) {
+function cleanSettings(input, db) {
   const cur = db.settings || {};
   const out = { ...cur };
   if (Array.isArray(input.languages)) {
@@ -239,21 +240,20 @@ function recordFail(ip) {
   attempts.set(ip, rec);
 }
 
-/* ---------- Upload gambar ---------- */
+/* ---------- Upload (disimpan lewat lib/storage) ---------- */
 const ALLOWED = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif', 'image/avif': '.avif' };
-const upload = multer({
-  storage: multer.diskStorage({
-    destination: UPLOAD_DIR,
-    filename: (req, file, cb) => cb(null, `${Date.now()}-${id()}${ALLOWED[file.mimetype]}`)
-  }),
-  limits: { fileSize: 10 * 1024 * 1024, files: 1 },
-  fileFilter: (req, file, cb) => cb(null, Boolean(ALLOWED[file.mimetype]))
-});
+const memory = multer.memoryStorage();
+const upload = multer({ storage: memory, limits: { fileSize: MAX_UPLOAD, files: 1 }, fileFilter: (req, file, cb) => cb(null, Boolean(ALLOWED[file.mimetype])) });
+const uploadDoc = multer({ storage: memory, limits: { fileSize: MAX_UPLOAD, files: 1 }, fileFilter: (req, file, cb) => cb(null, file.mimetype === 'application/pdf') });
+const mb = Math.floor(MAX_UPLOAD / 1024 / 1024 * 10) / 10;
+
+const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 
 /* ---------- Aplikasi ---------- */
 const app = express();
 app.disable('x-powered-by');
-app.use(express.json({ limit: '2mb' }));
+app.set('trust proxy', 1);
+app.use(express.json({ limit: '4mb' }));
 
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -262,12 +262,13 @@ app.use((req, res, next) => {
 });
 
 /* API publik */
-app.get('/api/portfolio', (req, res) => {
-  const { messages, ...publicData } = db;
+app.get('/api/portfolio', wrap(async (req, res) => {
+  const { messages, ...publicData } = await loadDb(false);
+  res.setHeader('Cache-Control', 'no-store');
   res.json(publicData);
-});
+}));
 
-app.post('/api/contact', (req, res) => {
+app.post('/api/contact', wrap(async (req, res) => {
   if (req.body.website) return res.json({ ok: true }); // jebakan bot spam
   const name = String(req.body.name || '').trim().slice(0, 120);
   const email = String(req.body.email || '').trim().slice(0, 200);
@@ -275,14 +276,16 @@ app.post('/api/contact', (req, res) => {
   if (!name || !message || !/^\S+@\S+\.\S+$/.test(email)) {
     return res.status(400).json({ error: 'Nama, email yang valid, dan pesan wajib diisi.' });
   }
-  db.messages = db.messages || [];
-  db.messages.unshift({ id: id(), name, email, message, read: false, date: new Date().toISOString() });
-  db.messages = db.messages.slice(0, 500);
-  saveDb();
+  await mutate(db => {
+    db.messages = db.messages || [];
+    db.messages.unshift({ id: id(), name, email, message, read: false, date: new Date().toISOString() });
+    db.messages = db.messages.slice(0, 500);
+  });
   res.json({ ok: true });
-});
+}));
 
 /* Login / logout */
+const cookieFlags = req => `HttpOnly; SameSite=Strict; Path=/${req.secure ? '; Secure' : ''}`;
 app.post('/api/login', (req, res) => {
   const ip = req.ip;
   if (tooManyAttempts(ip)) return res.status(429).json({ error: 'Terlalu banyak percobaan. Coba lagi 15 menit lagi.' });
@@ -292,38 +295,66 @@ app.post('/api/login', (req, res) => {
   }
   attempts.delete(ip);
   const token = sign({ role: 'admin', exp: Date.now() + SESSION_DAYS * 864e5 });
-  res.setHeader('Set-Cookie',
-    `pf_admin=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${SESSION_DAYS * 86400}`);
+  res.setHeader('Set-Cookie', `pf_admin=${token}; ${cookieFlags(req)}; Max-Age=${SESSION_DAYS * 86400}`);
   res.json({ ok: true });
 });
 
 app.post('/api/logout', (req, res) => {
-  res.setHeader('Set-Cookie', 'pf_admin=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');
+  res.setHeader('Set-Cookie', `pf_admin=; ${cookieFlags(req)}; Max-Age=0`);
   res.json({ ok: true });
 });
 
 app.get('/api/me', (req, res) => res.json({ admin: Boolean(verify(getCookie(req, 'pf_admin'))) }));
 
+/* Foto & PDF yang disimpan di Vercel Blob */
+app.get(/^\/media\/(uploads\/[\w.-]+)$/, wrap(async (req, res) => {
+  if (!(await store.serveMedia(req.params[0], res))) res.status(404).send('Not found');
+}));
+
 /* API admin */
 const admin = express.Router();
 admin.use(requireAdmin);
+admin.use((req, res, next) => { res.setHeader('Cache-Control', 'no-store'); next(); });
 
-admin.get('/data', (req, res) => res.json({ ...db, meta: { fonts: FONTS, sections: SECTIONS } }));
+admin.get('/data', wrap(async (req, res) => {
+  const db = await loadDb(true);
+  res.json({ ...db, meta: { fonts: FONTS, sections: SECTIONS, storage: store.kind, maxUploadMb: mb } });
+}));
 
-admin.put('/profile', (req, res) => {
-  db.profile = { ...db.profile, ...clean(req.body, PROFILE_SCHEMA) };
-  saveDb();
-  res.json(db.profile);
-});
+/* Cadangan: unduh semua data / pulihkan dari file */
+admin.get('/export', wrap(async (req, res) => {
+  const db = await loadDb(true);
+  res.setHeader('Content-Disposition', `attachment; filename="portfolio-backup-${new Date().toISOString().slice(0, 10)}.json"`);
+  res.json(db);
+}));
+admin.post('/import', express.json({ limit: '5mb' }), wrap(async (req, res) => {
+  const incoming = req.body;
+  if (!incoming || typeof incoming !== 'object' || !incoming.profile || !Array.isArray(incoming.projects)) {
+    throw new HttpError(400, 'File bukan cadangan portofolio yang valid.');
+  }
+  const current = await loadDb(true);
+  const backup = await store.backup(current, 'sebelum-impor').catch(() => '');
+  await migrate(incoming);
+  incoming.version = DB_VERSION;
+  await store.save(incoming);
+  cache = incoming; cacheAt = Date.now();
+  res.json({ ok: true, backup });
+}));
 
-admin.put('/settings', (req, res) => {
-  db.settings = cleanSettings(req.body || {});
-  saveDb();
-  res.json(db.settings);
-});
+admin.put('/profile', wrap(async (req, res) => {
+  res.json(await mutate(db => {
+    withLang(db);
+    db.profile = { ...db.profile, ...clean(req.body, PROFILE_SCHEMA) };
+    return db.profile;
+  }));
+}));
+
+admin.put('/settings', wrap(async (req, res) => {
+  res.json(await mutate(db => (db.settings = cleanSettings(req.body || {}, db))));
+}));
 
 /* Teks antarmuka: { id: { key: "teks" }, en: { ... } } */
-admin.put('/ui', (req, res) => {
+admin.put('/ui', wrap(async (req, res) => {
   const out = {};
   for (const [lang, dict] of Object.entries(req.body || {})) {
     if (!LANG_RE.test(lang) || typeof dict !== 'object') continue;
@@ -332,103 +363,106 @@ admin.put('/ui', (req, res) => {
       if (/^[a-z0-9_]{1,40}$/.test(k)) out[lang][k] = String(v ?? '').slice(0, 300);
     }
   }
-  db.ui = out;
-  saveDb();
-  res.json(db.ui);
-});
+  res.json(await mutate(db => (db.ui = out)));
+}));
 
-/* Upload dokumen (PDF CV) */
-const uploadDoc = multer({
-  storage: multer.diskStorage({
-    destination: UPLOAD_DIR,
-    filename: (req, file, cb) => cb(null, `${Date.now()}-${id()}.pdf`)
-  }),
-  limits: { fileSize: 10 * 1024 * 1024, files: 1 },
-  fileFilter: (req, file, cb) => cb(null, file.mimetype === 'application/pdf')
-});
-admin.post('/upload-doc', uploadDoc.single('file'), (req, res) => {
-  if (!req.file) return res.status(400).json({ error: 'File harus berupa PDF, maks. 10 MB.' });
-  res.json({ url: `/uploads/${req.file.filename}` });
-});
+admin.post('/upload-doc', uploadDoc.single('file'), wrap(async (req, res) => {
+  if (!req.file) return res.status(400).json({ error: `File harus berupa PDF, maks. ${mb} MB.` });
+  res.json({ url: await store.uploadFile(`${Date.now()}-${id()}.pdf`, req.file.buffer, 'application/pdf') });
+}));
 
-admin.post('/upload', upload.single('image'), (req, res) => {
-  if (!req.file) return res.status(400).json({ error: 'File harus berupa gambar (JPG, PNG, WEBP, GIF, AVIF) maks. 10 MB.' });
-  res.json({ url: `/uploads/${req.file.filename}` });
-});
+admin.post('/upload', upload.single('image'), wrap(async (req, res) => {
+  if (!req.file) return res.status(400).json({ error: `File harus berupa gambar (JPG, PNG, WEBP, GIF, AVIF) maks. ${mb} MB.` });
+  const name = `${Date.now()}-${id()}${ALLOWED[req.file.mimetype]}`;
+  res.json({ url: await store.uploadFile(name, req.file.buffer, req.file.mimetype) });
+}));
 
-admin.get('/messages', (req, res) => res.json(db.messages || []));
-admin.patch('/messages/:id', (req, res) => {
-  const msg = (db.messages || []).find(m => m.id === req.params.id);
-  if (!msg) return res.status(404).json({ error: 'Pesan tidak ditemukan.' });
-  msg.read = Boolean(req.body.read);
-  saveDb();
-  res.json(msg);
-});
-admin.delete('/messages/:id', (req, res) => {
-  db.messages = (db.messages || []).filter(m => m.id !== req.params.id);
-  saveDb();
+admin.get('/messages', wrap(async (req, res) => res.json((await loadDb(true)).messages || [])));
+admin.patch('/messages/:id', wrap(async (req, res) => {
+  res.json(await mutate(db => {
+    const msg = (db.messages || []).find(m => m.id === req.params.id);
+    if (!msg) throw new HttpError(404, 'Pesan tidak ditemukan.');
+    msg.read = Boolean(req.body.read);
+    return msg;
+  }));
+}));
+admin.delete('/messages/:id', wrap(async (req, res) => {
+  await mutate(db => { db.messages = (db.messages || []).filter(m => m.id !== req.params.id); });
   res.json({ ok: true });
-});
+}));
 
 function collection(req, res, next) {
   if (!SCHEMAS[req.params.col]) return res.status(404).json({ error: 'Koleksi tidak dikenal.' });
-  db[req.params.col] = db[req.params.col] || [];
   next();
 }
+const col = (db, name) => (db[name] ||= []);
 
-admin.post('/:col', collection, (req, res) => {
-  const item = { id: id(), ...clean(req.body, SCHEMAS[req.params.col]) };
-  if (req.query.position === 'end') db[req.params.col].push(item);
-  else db[req.params.col].unshift(item);
-  saveDb();
-  res.status(201).json(item);
-});
-
-admin.put('/:col/reorder', collection, (req, res) => {
-  const order = Array.isArray(req.body.ids) ? req.body.ids : [];
-  const list = db[req.params.col];
-  list.sort((a, b) => {
-    const ia = order.indexOf(a.id), ib = order.indexOf(b.id);
-    return (ia < 0 ? 1e9 : ia) - (ib < 0 ? 1e9 : ib);
+admin.post('/:col', collection, wrap(async (req, res) => {
+  const item = await mutate(db => {
+    withLang(db);
+    const it = { id: id(), ...clean(req.body, SCHEMAS[req.params.col]) };
+    if (req.query.position === 'end') col(db, req.params.col).push(it);
+    else col(db, req.params.col).unshift(it);
+    return it;
   });
-  saveDb();
-  res.json(list);
-});
+  res.status(201).json(item);
+}));
 
-admin.put('/:col/:id', collection, (req, res) => {
-  const list = db[req.params.col];
-  const i = list.findIndex(x => x.id === req.params.id);
-  if (i < 0) return res.status(404).json({ error: 'Data tidak ditemukan.' });
-  list[i] = { ...list[i], ...clean(req.body, SCHEMAS[req.params.col]) };
-  saveDb();
-  res.json(list[i]);
-});
+admin.put('/:col/reorder', collection, wrap(async (req, res) => {
+  const order = Array.isArray(req.body.ids) ? req.body.ids : [];
+  res.json(await mutate(db => {
+    const list = col(db, req.params.col);
+    list.sort((a, b) => {
+      const ia = order.indexOf(a.id), ib = order.indexOf(b.id);
+      return (ia < 0 ? 1e9 : ia) - (ib < 0 ? 1e9 : ib);
+    });
+    return list;
+  }));
+}));
 
-admin.delete('/:col/:id', collection, (req, res) => {
-  db[req.params.col] = db[req.params.col].filter(x => x.id !== req.params.id);
-  saveDb();
+admin.put('/:col/:id', collection, wrap(async (req, res) => {
+  res.json(await mutate(db => {
+    withLang(db);
+    const list = col(db, req.params.col);
+    const i = list.findIndex(x => x.id === req.params.id);
+    if (i < 0) throw new HttpError(404, 'Data tidak ditemukan.');
+    list[i] = { ...list[i], ...clean(req.body, SCHEMAS[req.params.col]) };
+    return list[i];
+  }));
+}));
+
+admin.delete('/:col/:id', collection, wrap(async (req, res) => {
+  await mutate(db => { db[req.params.col] = col(db, req.params.col).filter(x => x.id !== req.params.id); });
   res.json({ ok: true });
-});
+}));
 
 app.use('/api/admin', admin);
 
-/* File statis */
+/* File statis (di Vercel folder public/ disajikan otomatis oleh CDN) */
 app.use(express.static(PUBLIC_DIR, { extensions: ['html'] }));
 app.get('/cv', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'cv.html')));
 app.get('/admin', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'admin', 'index.html')));
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Endpoint tidak ditemukan.' }));
 app.use((err, req, res, next) => {
+  if (err.code === 'LIMIT_FILE_SIZE') return res.status(400).json({ error: `Ukuran file maksimal ${mb} MB.` });
+  if (err.code === 'NO_STORAGE') {
+    return res.status(503).json({ error: 'Penyimpanan belum terhubung. Di Vercel: Storage → Create → Blob (Private) → hubungkan ke project ini, lalu Redeploy.' });
+  }
+  if (err instanceof HttpError) return res.status(err.status).json({ error: err.message });
   console.error(err);
-  const msg = err.code === 'LIMIT_FILE_SIZE' ? 'Ukuran file maksimal 10 MB.' : 'Terjadi kesalahan di server.';
-  res.status(err.code === 'LIMIT_FILE_SIZE' ? 400 : 500).json({ error: msg });
+  res.status(500).json({ error: 'Terjadi kesalahan di server.' });
 });
 
-app.listen(PORT, () => {
-  console.log(`\n✨ Portofolio berjalan`);
-  console.log(`   Publik : http://localhost:${PORT}`);
-  console.log(`   Admin  : http://localhost:${PORT}/admin\n`);
-});
+/* Di Vercel app diekspor sebagai function; di laptop jalankan server biasa */
+module.exports = app;
+if (!process.env.VERCEL && require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`\n✨ Portofolio berjalan (penyimpanan: ${store.kind === 'blob' ? 'Vercel Blob' : 'file lokal'})`);
+    console.log(`   Publik : http://localhost:${PORT}`);
+    console.log(`   Admin  : http://localhost:${PORT}/admin\n`);
+  });
+}
 
 /* ---------- Util ---------- */
 function loadEnv(file) {
