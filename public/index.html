@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portfolio</title>
+  <meta name="description" content="Portfolio — projects, experience, certifications, and contact.">
+  <meta name="theme-color" content="#0c0812">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%238b5cf6'/><circle cx='32' cy='32' r='12' fill='%23b4f461'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="is-loading">
+  <a class="skip" href="#about">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- Loader -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__name" data-bind="heroName">Portfolio</span>
+      <span class="loader__count"><span id="loaderCount">0</span>%</span>
+    </div>
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <!-- Kursor kustom (hanya desktop) -->
+  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+
+  <!-- Navigasi -->
+  <header class="nav">
+    <a href="#top" class="nav__logo" aria-label="Top">
+      <span class="nav__mark"></span><span data-bind="heroName">Portfolio</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="#about" data-cursor data-i18n="nav_about" data-section="about"></a>
+      <a href="#work" data-cursor data-i18n="nav_work" data-section="work"></a>
+      <a href="#experience" data-cursor data-i18n="nav_experience" data-section="experience"></a>
+      <a href="#certifications" data-cursor data-i18n="nav_certs" data-section="certifications"></a>
+      <a href="#contact" data-cursor data-i18n="nav_contact" data-section="contact"></a>
+    </nav>
+    <div class="lang" data-lang-switch role="group" aria-label="Language"></div>
+    <span class="nav__status" id="navStatus"><i></i><span></span></span>
+    <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <div class="menu" id="menu" aria-hidden="true">
+    <nav class="menu__links">
+      <a href="#about" data-section="about"><small>01</small><span data-i18n="nav_about"></span></a>
+      <a href="#work" data-section="work"><small>02</small><span data-i18n="nav_work"></span></a>
+      <a href="#experience" data-section="experience"><small>03</small><span data-i18n="nav_experience"></span></a>
+      <a href="#certifications" data-section="certifications"><small>04</small><span data-i18n="nav_certs"></span></a>
+      <a href="#contact" data-section="contact"><small>05</small><span data-i18n="nav_contact"></span></a>
+    </nav>
+    <div class="lang lang--big" data-lang-switch role="group" aria-label="Language"></div>
+    <div class="menu__foot" id="menuSocials"></div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero__glow hero__glow--a"></div>
+      <div class="hero__glow hero__glow--b"></div>
+      <div class="hero__meta">
+        <span class="mono"><span data-i18n="hero_portfolio"></span> © <span id="year"></span></span>
+        <span class="mono" data-bind="role"></span>
+      </div>
+      <div class="hero__main">
+        <h1 class="hero__title" id="heroTitle" aria-label="">
+          <span class="hero__line"></span>
+          <span class="hero__line hero__line--accent"></span>
+        </h1>
+        <figure class="hero__photo" id="heroPhoto" hidden>
+          <img alt="" id="heroPhotoImg">
+          <span class="hero__sticker" aria-hidden="true">✦</span>
+        </figure>
+      </div>
+      <div class="hero__bottom">
+        <div class="hero__intro">
+          <p class="hero__roles" id="heroRoles"><span data-i18n="hero_iam"></span> <span class="roles" id="rolesBox"></span></p>
+          <p class="hero__tagline" data-bind="tagline"></p>
+          <div class="hero__cta">
+            <a class="btn btn--green btn--sm" id="heroCv" href="/cv" target="_blank" rel="noopener" data-cursor><span data-i18n="download_cv"></span> <span>↗</span></a>
+            <a class="btn btn--ghost btn--sm" href="#contact" data-cursor><span data-i18n="hero_cta_contact"></span> <span>→</span></a>
+          </div>
+        </div>
+        <div class="hero__info">
+          <span class="mono"><span class="dot dot--green"></span><span data-bind="location"></span></span>
+          <span class="mono"><span data-i18n="hero_localtime"></span> — <span id="clock">--:--</span></span>
+        </div>
+        <a href="#about" class="hero__scroll" aria-label="Scroll" data-cursor="↓">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+            <text><textPath href="#circ" id="scrollText"></textPath></text>
+          </svg>
+          <span class="hero__arrow">↓</span>
+        </a>
+      </div>
+      <div class="rolebar" id="rolebar">
+        <span class="rolebar__label mono" data-i18n="role_label"></span>
+        <div class="roleswitch" data-role-switch role="group"></div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap" aria-hidden="true" id="marqueeWrap">
+      <div class="marquee"><div class="marquee__track" id="marquee"></div></div>
+    </div>
+
+    <!-- TENTANG -->
+    <section class="section about" id="about">
+      <div class="section__label reveal"><span class="mono">(01)</span><span data-i18n="about_label"></span></div>
+      <div class="about__grid">
+        <p class="about__text" id="aboutText"></p>
+        <div class="about__side">
+          <figure class="about__photo reveal" id="avatar"></figure>
+          <div class="about__stats" id="stats"></div>
+          <a class="btn btn--ghost reveal" id="resumeBtn" href="#" target="_blank" rel="noopener" hidden data-cursor><span data-i18n="download_cv"></span> <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- KARYA -->
+    <section class="section work" id="work">
+      <div class="work__head">
+        <div class="section__label reveal"><span class="mono">(02)</span><span data-i18n="work_label"></span></div>
+        <h2 class="section__title reveal"><span data-i18n="work_title"></span><sup id="projectCount">0</sup></h2>
+        <div class="filters reveal" id="filters" role="tablist"></div>
+      </div>
+      <ul class="work__list" id="projects"></ul>
+      <button class="more" type="button" data-more="projects" hidden></button>
+      <div class="work__preview" id="preview" aria-hidden="true"><div class="work__preview-inner"></div></div>
+    </section>
+
+    <!-- PENGALAMAN -->
+    <section class="section exp" id="experience">
+      <div class="section__label reveal"><span class="mono">(03)</span><span data-i18n="exp_label"></span></div>
+      <h2 class="section__title reveal" data-i18n="exp_title"></h2>
+      <ol class="exp__list" id="experiences"></ol>
+      <button class="more" type="button" data-more="experiences" hidden></button>
+      <div id="orgWrap">
+        <h3 class="exp__sub reveal" data-i18n="org_title"></h3>
+        <ol class="exp__list" id="organizations"></ol>
+      </div>
+      <div id="eduWrap">
+        <h3 class="exp__sub reveal" data-i18n="edu_title"></h3>
+        <ol class="exp__list" id="education"></ol>
+      </div>
+    </section>
+
+    <!-- SERTIFIKASI -->
+    <section class="section certs" id="certifications">
+      <div class="section__label reveal"><span class="mono">(04)</span><span data-i18n="cert_label"></span></div>
+      <h2 class="section__title section__title--sm reveal" data-i18n="cert_title"></h2>
+      <div class="certs__grid" id="certs"></div>
+      <button class="more" type="button" data-more="certs" hidden></button>
+    </section>
+
+    <!-- KEAHLIAN -->
+    <section class="section skills" id="skills">
+      <div class="section__label reveal"><span class="mono">(05)</span><span data-i18n="skills_label"></span></div>
+      <div class="skills__grid" id="skillsGrid"></div>
+      <button class="more" type="button" data-more="skills" hidden></button>
+    </section>
+
+    <!-- KONTAK -->
+    <section class="section contact" id="contact">
+      <div class="contact__glow"></div>
+      <div class="section__label reveal"><span class="mono">(06)</span><span data-i18n="contact_label"></span></div>
+      <h2 class="contact__title reveal">
+        <span data-i18n="contact_title1"></span>
+        <span class="contact__title-accent" data-i18n="contact_title2"></span>
+      </h2>
+      <div class="contact__grid">
+        <div class="contact__info reveal">
+          <div class="contact__emailrow">
+            <a class="contact__email" id="emailLink" href="#"></a>
+            <button class="copybtn" type="button" id="copyEmail" data-cursor><span data-i18n="copy"></span></button>
+          </div>
+          <p class="contact__phone" id="phoneLine" hidden></p>
+          <ul class="contact__socials" id="socials"></ul>
+        </div>
+        <form class="contact__form reveal" id="contactForm" novalidate>
+          <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+          <label><span data-i18n="form_name"></span><input name="name" required autocomplete="name" data-i18n-ph="form_ph_name"></label>
+          <label><span data-i18n="form_email"></span><input name="email" type="email" required autocomplete="email" data-i18n-ph="form_ph_email"></label>
+          <label><span data-i18n="form_message"></span><textarea name="message" rows="4" required data-i18n-ph="form_ph_message"></textarea></label>
+          <button class="btn btn--green" type="submit" data-cursor><span data-i18n="form_send"></span> <span>→</span></button>
+          <p class="contact__note" id="formNote" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="mono">© <span id="footYear"></span> <span data-bind="name"></span></span>
+    <span class="mono footer__made" data-i18n="footer_made"></span>
+    <a href="#top" class="mono footer__top" data-cursor data-i18n="back_top"></a>
+  </footer>
+
+  <!-- Detail proyek -->
+  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__backdrop" data-close></div>
+    <article class="modal__panel">
+      <button class="modal__close" data-close aria-label="Close" data-cursor>✕</button>
+      <div class="modal__media gallery" id="modalMedia">
+        <div class="gallery__track" id="galleryTrack"></div>
+        <button class="gallery__nav gallery__nav--prev" data-gal="-1" aria-label="Previous">←</button>
+        <button class="gallery__nav gallery__nav--next" data-gal="1" aria-label="Next">→</button>
+        <div class="gallery__dots" id="galleryDots"></div>
+      </div>
+      <div class="modal__body">
+        <div class="modal__meta mono" id="modalMeta"></div>
+        <h3 class="modal__title" id="modalTitle"></h3>
+        <p class="modal__team" id="modalTeam"></p>
+        <p class="modal__desc" id="modalDesc"></p>
+        <div class="modal__tags" id="modalTags"></div>
+        <div class="modal__actions" id="modalActions"></div>
+        <div class="modal__pager">
+          <button type="button" class="pager" data-step="-1" data-cursor>← <span data-i18n="prev"></span></button>
+          <span class="mono" id="modalCount"></span>
+          <button type="button" class="pager" data-step="1" data-cursor><span data-i18n="next"></span> →</button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Pemilih role melayang -->
+  <div class="dock" id="dock" aria-label="Role">
+    <span class="dock__label mono" data-i18n="role_focus"></span>
+    <div class="roleswitch roleswitch--sm" data-role-switch role="group"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

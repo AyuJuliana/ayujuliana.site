@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Admin — Portofolio</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0c0812">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%238b5cf6'/><circle cx='32' cy='32' r='12' fill='%23b4f461'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Unbounded:wght@700&family=Space+Grotesk:wght@700&family=Bricolage+Grotesque:wght@700&family=Playfair+Display:wght@700&family=Archivo:wght@800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <section class="login" id="login" hidden>
+    <div class="login__glow"></div>
+    <form class="login__card" id="loginForm">
+      <span class="brand"><i class="brand__mark"></i>Panel Admin</span>
+      <h1>Selamat datang kembali.</h1>
+      <p>Masukkan password admin untuk mengelola portofolio.</p>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" name="password" required autocomplete="current-password" autofocus>
+      </label>
+      <button class="btn btn--green btn--block" type="submit">Masuk</button>
+      <p class="login__err" id="loginErr" role="alert"></p>
+      <a class="login__back" href="/">← Kembali ke situs</a>
+    </form>
+  </section>
+
+  <!-- APLIKASI -->
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <span class="brand"><i class="brand__mark"></i>Panel Admin</span>
+      <nav class="side__nav" id="sideNav"></nav>
+      <div class="side__foot">
+        <a class="side__link" href="/" target="_blank" rel="noopener">Lihat situs ↗</a>
+        <button class="side__link" id="logoutBtn" type="button">Keluar</button>
+      </div>
+    </aside>
+
+    <header class="topbar">
+      <span class="brand"><i class="brand__mark"></i>Admin</span>
+      <div class="topbar__actions">
+        <a class="icon-btn" href="/" target="_blank" rel="noopener" aria-label="Lihat situs">↗</a>
+        <button class="icon-btn" id="logoutBtnM" type="button" aria-label="Keluar">⏻</button>
+      </div>
+    </header>
+
+    <main class="main" id="main"></main>
+
+    <nav class="tabbar" id="tabbar"></nav>
+  </div>
+
+  <!-- Modal form -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <form class="modal__panel" id="modalForm" novalidate>
+      <header class="modal__head">
+        <h2 id="modalTitle">Tambah</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Tutup">✕</button>
+      </header>
+      <div class="modal__body" id="modalBody"></div>
+      <footer class="modal__foot">
+        <button type="button" class="btn btn--ghost" data-close>Batal</button>
+        <button type="submit" class="btn btn--green" id="modalSave">Simpan</button>
+      </footer>
+    </form>
+  </div>
+
+  <!-- Konfirmasi -->
+  <div class="modal modal--sm" id="confirm" aria-hidden="true">
+    <div class="modal__backdrop" data-no></div>
+    <div class="modal__panel">
+      <div class="modal__body">
+        <h2 class="confirm__title" id="confirmTitle">Hapus data ini?</h2>
+        <p class="muted" id="confirmText">Tindakan ini tidak bisa dibatalkan.</p>
+      </div>
+      <footer class="modal__foot">
+        <button type="button" class="btn btn--ghost" data-no>Batal</button>
+        <button type="button" class="btn btn--danger" data-yes>Hapus</button>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
