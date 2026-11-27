@@ -18,7 +18,7 @@
       "green": "#b4f461",
       "bg": "#0c0812"
     },
-    "font": "Syne",
+    "font": "Plus Jakarta Sans",
     "sections": {
       "marquee": true,
       "about": true,
@@ -98,7 +98,23 @@
       "cv_print": "Cetak / Simpan PDF",
       "cv_back": "← Kembali ke portofolio",
       "cv_tech": "Teknologi",
-      "cv_tip": "Tips: pilih \"Simpan sebagai PDF\" di jendela cetak."
+      "cv_tip": "Tips: pilih \"Simpan sebagai PDF\" di jendela cetak.",
+      "story_overview": "Ringkasan",
+      "story_background": "Latar belakang",
+      "story_contribution": "Yang saya kerjakan",
+      "story_impact": "Dampak & hasil",
+      "story_role": "Peran",
+      "story_year": "Tahun",
+      "story_org": "Untuk",
+      "story_stack": "Teknologi",
+      "story_gallery": "Galeri",
+      "story_back": "← Semua proyek",
+      "story_next": "Proyek berikutnya",
+      "story_notfound": "Proyek tidak ditemukan.",
+      "story_category": "Kategori",
+      "story_impact_short": "Dampak",
+      "story_links": "Tautan",
+      "story_more": "Proyek lainnya"
     },
     "en": {
       "nav_about": "About",
@@ -166,7 +182,23 @@
       "cv_print": "Print / Save as PDF",
       "cv_back": "← Back to portfolio",
       "cv_tech": "Tech",
-      "cv_tip": "Tip: choose \"Save as PDF\" in the print dialog."
+      "cv_tip": "Tip: choose \"Save as PDF\" in the print dialog.",
+      "story_overview": "Overview",
+      "story_background": "Background",
+      "story_contribution": "What I did",
+      "story_impact": "Impact & results",
+      "story_role": "Role",
+      "story_year": "Year",
+      "story_org": "For",
+      "story_stack": "Tech stack",
+      "story_gallery": "Gallery",
+      "story_back": "← All projects",
+      "story_next": "Next project",
+      "story_notfound": "Project not found.",
+      "story_category": "Category",
+      "story_impact_short": "Impact",
+      "story_links": "Links",
+      "story_more": "More work"
     }
   },
   "profile": {

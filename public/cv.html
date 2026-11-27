@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CV</title>
   <meta name="robots" content="noindex">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%238b5cf6'/><circle cx='32' cy='32' r='12' fill='%23b4f461'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%238b5cf6'/><path d='M32 10c2 15 7 20 22 22-15 2-20 7-22 22-2-15-7-20-22-22 15-2 20-7 22-22z' fill='%23b4f461'/></svg>">
   <style>
     :root { --ink: #111; --muted: #444; --line: #bbb; --accent: #5b21b6; --bg: #ecebf1; }
     * { box-sizing: border-box; }
@@ -72,7 +72,7 @@
 </head>
 <body>
   <div class="bar">
-    <a class="back" href="/" id="back">←</a>
+    <a class="back" href="index.html" id="back">←</a>
     <label>Role <select id="roleSel"></select></label>
     <label>Lang <select id="langSel"></select></label>
     <button type="button" id="printBtn">Print</button>
@@ -80,6 +80,6 @@
   <p class="tip" id="tip"></p>
   <main class="page" id="cv"><p class="empty">…</p></main>
 
-  <script src="/js/cv.js"></script>
+  <script src="js/cv.js"></script>
 </body>
 </html>

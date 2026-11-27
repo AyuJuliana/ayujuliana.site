@@ -99,7 +99,8 @@ const SCHEMAS = {
   projects: {
     roles: 'array', title: 'string', category: 'i18n', year: 'string', org: 'string', description: 'i18n',
     team: 'i18n', image: 'string', images: 'array', url: 'string', repo: 'string', tags: 'array',
-    featured: 'boolean', collaboration: 'boolean'
+    featured: 'boolean', collaboration: 'boolean',
+    background: 'i18n', contribution: 'i18n', impact: 'i18n'
   },
   experiences: {
     roles: 'array', role: 'string', company: 'string', location: 'string', start: 'string',
@@ -124,7 +125,7 @@ const PROFILE_SCHEMA = {
   resume: 'string', available: 'boolean', socials: 'socials', stats: 'stats'
 };
 
-const FONTS = ['Syne', 'Unbounded', 'Space Grotesk', 'Bricolage Grotesque', 'Playfair Display', 'Archivo'];
+const FONTS = ['Plus Jakarta Sans', 'Syne', 'Unbounded', 'Space Grotesk', 'Bricolage Grotesque', 'Playfair Display', 'Archivo'];
 const SECTIONS = ['marquee', 'about', 'work', 'experience', 'organizations', 'education', 'certifications', 'skills', 'contact'];
 
 function cleanI18n(v) {
@@ -441,6 +442,7 @@ app.use('/api/admin', admin);
 /* File statis (di Vercel folder public/ disajikan otomatis oleh CDN) */
 app.use(express.static(PUBLIC_DIR, { extensions: ['html'] }));
 app.get('/cv', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'cv.html')));
+app.get('/project/:id', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'project.html')));
 app.get('/admin', (req, res) => res.sendFile(path.join(PUBLIC_DIR, 'admin', 'index.html')));
 
 app.use('/api', (req, res) => res.status(404).json({ error: 'Endpoint tidak ditemukan.' }));

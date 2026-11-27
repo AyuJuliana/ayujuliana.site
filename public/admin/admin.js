@@ -53,7 +53,10 @@
         { key: 'org', label: 'Dibuat di / untuk', placeholder: 'mis. Bangkit Academy, GoTo, pribadi' },
         { key: 'image', label: 'Foto sampul', type: 'image', hint: 'Tampil di daftar proyek. Rasio 4:3 paling bagus.' },
         { key: 'images', label: 'Galeri foto proyek', type: 'gallery', hint: 'Bisa pilih banyak foto sekaligus (screenshot aplikasi, dokumentasi, dll.). Tampil sebagai slider di detail proyek. Foto besar otomatis dikompres.' },
-        { key: 'description', label: 'Deskripsi', type: 'i18n-textarea', placeholder: 'Masalah, solusi, peran kamu, dan hasilnya.' },
+        { key: 'description', label: 'Ringkasan singkat', type: 'i18n-textarea', placeholder: '1–3 kalimat: aplikasi/proyek ini apa.', hint: 'Tampil sebagai pembuka di halaman detail proyek.' },
+        { key: 'background', label: 'Latar belakang', type: 'i18n-textarea', placeholder: 'Kenapa proyek ini dibuat? Masalah apa yang ingin diselesaikan?', hint: 'Halaman detail proyek. Pisahkan paragraf dengan baris baru.' },
+        { key: 'contribution', label: 'Yang saya kerjakan & kontribusi', type: 'i18n-textarea', placeholder: 'Merancang alur pengenalan gestur\nMelatih model Create ML\n…', hint: 'Satu poin per baris.' },
+        { key: 'impact', label: 'Dampak / hasil', type: 'i18n-textarea', placeholder: 'Masuk Top 50 dari 600+ tim\nAkurasi model 92%\n…', hint: 'Satu poin per baris. Angka konkret paling kuat.' },
         { key: 'tags', label: 'Tag / teknologi', type: 'tags', placeholder: 'Python, Swift, Streamlit', hint: 'Pisahkan dengan koma.' },
         { key: 'url', label: 'Link demo / website', type: 'url', half: true, placeholder: 'https://' },
         { key: 'repo', label: 'Link GitHub', type: 'url', half: true, placeholder: 'https://github.com/…' },
@@ -639,7 +642,7 @@
   function renderAppearance(main) {
     const s = data.settings;
     const t = { ...PRESETS[0], ...(s.theme || {}) };
-    const fonts = data.meta?.fonts || ['Syne'];
+    const fonts = data.meta?.fonts || ['Plus Jakarta Sans'];
     const SECTION_LABELS = {
       marquee: 'Pita berjalan (marquee)', about: 'Tentang', work: 'Proyek', experience: 'Pengalaman',
       organizations: 'Organisasi', education: 'Pendidikan', certifications: 'Sertifikasi & penghargaan', skills: 'Keahlian', contact: 'Kontak'
@@ -663,7 +666,7 @@
         <div class="card form-stack">
           <h2 class="card__title">Font judul</h2>
           <div class="fonts">${fonts.map(f => `
-            <label class="font-opt"><input type="radio" name="font" value="${esc(f)}" ${f === (s.font || 'Syne') ? 'checked' : ''}><span style="font-family:'${esc(f)}',var(--f-display)">${esc(f)}</span></label>`).join('')}</div>
+            <label class="font-opt"><input type="radio" name="font" value="${esc(f)}" ${f === (s.font || 'Plus Jakarta Sans') ? 'checked' : ''}><span style="font-family:'${esc(f)}',var(--f-display)">${esc(f)}</span></label>`).join('')}</div>
           <small class="muted">Font dimuat dari Google Fonts saat situs dibuka.</small>
         </div>
         <div class="card form-stack">

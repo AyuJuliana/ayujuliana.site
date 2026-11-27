@@ -1,0 +1,1347 @@
+{
+  "version": 3,
+  "settings": {
+    "languages": [
+      {
+        "code": "id",
+        "label": "Indonesia"
+      },
+      {
+        "code": "en",
+        "label": "English"
+      }
+    ],
+    "defaultLang": "en",
+    "theme": {
+      "purple": "#8b5cf6",
+      "purpleDeep": "#5b21b6",
+      "green": "#b4f461",
+      "bg": "#0c0812"
+    },
+    "font": "Plus Jakarta Sans",
+    "sections": {
+      "marquee": true,
+      "about": true,
+      "work": true,
+      "experience": true,
+      "organizations": true,
+      "education": true,
+      "certifications": true,
+      "skills": true,
+      "contact": true
+    }
+  },
+  "ui": {
+    "id": {
+      "nav_about": "Tentang",
+      "nav_work": "Karya",
+      "nav_experience": "Pengalaman",
+      "nav_certs": "Sertifikasi",
+      "nav_contact": "Kontak",
+      "status_available": "Terbuka untuk peluang",
+      "status_busy": "Sedang sibuk",
+      "hero_portfolio": "Portofolio",
+      "hero_iam": "Saya seorang",
+      "hero_localtime": "Waktu lokal",
+      "hero_scroll": "GULIR KE BAWAH • GULIR KE BAWAH • ",
+      "about_label": "Tentang saya",
+      "download_cv": "Lihat CV",
+      "work_label": "Karya pilihan",
+      "work_title": "Proyek",
+      "filter_all": "Semua",
+      "filter_collab": "Kolaborasi",
+      "collab_badge": "Kolaborasi",
+      "featured": "Unggulan",
+      "view": "Lihat",
+      "project_live": "Lihat proyek",
+      "project_code": "Kode sumber",
+      "projects_empty": "Proyek akan segera hadir.",
+      "exp_label": "Perjalanan",
+      "exp_title": "Pengalaman",
+      "org_title": "Organisasi",
+      "edu_title": "Pendidikan",
+      "present": "Sekarang",
+      "cert_label": "Pencapaian",
+      "cert_title": "Sertifikasi & Penghargaan",
+      "cert_kind_cert": "Sertifikat",
+      "cert_kind_award": "Penghargaan",
+      "cert_view": "Lihat kredensial",
+      "skills_label": "Keahlian",
+      "contact_label": "Kontak",
+      "contact_title1": "Punya ide?",
+      "contact_title2": "Mari berkolaborasi.",
+      "form_name": "Nama",
+      "form_email": "Email",
+      "form_message": "Pesan",
+      "form_ph_name": "Nama kamu",
+      "form_ph_email": "email@kamu.com",
+      "form_ph_message": "Ceritakan proyek atau peluangnya…",
+      "form_send": "Kirim pesan",
+      "form_sending": "Mengirim…",
+      "form_ok": "Terima kasih! Pesanmu sudah terkirim ✦",
+      "form_err": "Lengkapi nama, email yang valid, dan pesan ya.",
+      "footer_made": "Dibuat dengan ungu & hijau",
+      "back_top": "Kembali ke atas ↑",
+      "empty": "Belum ada data.",
+      "role_label": "Lihat sebagai",
+      "role_general": "Semua bidang",
+      "role_focus": "Fokus",
+      "show_more": "Tampilkan {n} lainnya",
+      "show_less": "Sembunyikan",
+      "hero_cta_contact": "Hubungi saya",
+      "copy": "Salin",
+      "copied": "Tersalin ✓",
+      "prev": "Sebelumnya",
+      "next": "Berikutnya",
+      "cv_summary": "Ringkasan",
+      "cv_projects": "Proyek",
+      "cv_print": "Cetak / Simpan PDF",
+      "cv_back": "← Kembali ke portofolio",
+      "cv_tech": "Teknologi",
+      "cv_tip": "Tips: pilih \"Simpan sebagai PDF\" di jendela cetak.",
+      "story_overview": "Ringkasan",
+      "story_background": "Latar belakang",
+      "story_contribution": "Yang saya kerjakan",
+      "story_impact": "Dampak & hasil",
+      "story_role": "Peran",
+      "story_year": "Tahun",
+      "story_org": "Untuk",
+      "story_stack": "Teknologi",
+      "story_gallery": "Galeri",
+      "story_back": "← Semua proyek",
+      "story_next": "Proyek berikutnya",
+      "story_notfound": "Proyek tidak ditemukan.",
+      "story_category": "Kategori",
+      "story_impact_short": "Dampak",
+      "story_links": "Tautan",
+      "story_more": "Proyek lainnya"
+    },
+    "en": {
+      "nav_about": "About",
+      "nav_work": "Work",
+      "nav_experience": "Experience",
+      "nav_certs": "Certifications",
+      "nav_contact": "Contact",
+      "status_available": "Open to opportunities",
+      "status_busy": "Currently busy",
+      "hero_portfolio": "Portfolio",
+      "hero_iam": "I'm a",
+      "hero_localtime": "Local time",
+      "hero_scroll": "SCROLL DOWN • SCROLL DOWN • ",
+      "about_label": "About me",
+      "download_cv": "View CV",
+      "work_label": "Selected work",
+      "work_title": "Projects",
+      "filter_all": "All",
+      "filter_collab": "Collaboration",
+      "collab_badge": "Collaboration",
+      "featured": "Featured",
+      "view": "View",
+      "project_live": "View project",
+      "project_code": "Source code",
+      "projects_empty": "Projects coming soon.",
+      "exp_label": "Journey",
+      "exp_title": "Experience",
+      "org_title": "Organizations",
+      "edu_title": "Education",
+      "present": "Present",
+      "cert_label": "Achievements",
+      "cert_title": "Certifications & Awards",
+      "cert_kind_cert": "Certificate",
+      "cert_kind_award": "Award",
+      "cert_view": "View credential",
+      "skills_label": "Skills",
+      "contact_label": "Contact",
+      "contact_title1": "Got an idea?",
+      "contact_title2": "Let's collaborate.",
+      "form_name": "Name",
+      "form_email": "Email",
+      "form_message": "Message",
+      "form_ph_name": "Your name",
+      "form_ph_email": "you@email.com",
+      "form_ph_message": "Tell me about the project or opportunity…",
+      "form_send": "Send message",
+      "form_sending": "Sending…",
+      "form_ok": "Thank you! Your message has been sent ✦",
+      "form_err": "Please fill in your name, a valid email, and a message.",
+      "footer_made": "Made with purple & green",
+      "back_top": "Back to top ↑",
+      "empty": "Nothing here yet.",
+      "role_label": "View as",
+      "role_general": "All fields",
+      "role_focus": "Focus",
+      "show_more": "Show {n} more",
+      "show_less": "Show less",
+      "hero_cta_contact": "Get in touch",
+      "copy": "Copy",
+      "copied": "Copied ✓",
+      "prev": "Previous",
+      "next": "Next",
+      "cv_summary": "Summary",
+      "cv_projects": "Projects",
+      "cv_print": "Print / Save as PDF",
+      "cv_back": "← Back to portfolio",
+      "cv_tech": "Tech",
+      "cv_tip": "Tip: choose \"Save as PDF\" in the print dialog.",
+      "story_overview": "Overview",
+      "story_background": "Background",
+      "story_contribution": "What I did",
+      "story_impact": "Impact & results",
+      "story_role": "Role",
+      "story_year": "Year",
+      "story_org": "For",
+      "story_stack": "Tech stack",
+      "story_gallery": "Gallery",
+      "story_back": "← All projects",
+      "story_next": "Next project",
+      "story_notfound": "Project not found.",
+      "story_category": "Category",
+      "story_impact_short": "Impact",
+      "story_links": "Links",
+      "story_more": "More work"
+    }
+  },
+  "profile": {
+    "name": "Ni Komang Ayu Juliana",
+    "heroName": "Ayu Juliana",
+    "role": {
+      "id": "Data Scientist & Software Engineer",
+      "en": "Data Scientist & Software Engineer"
+    },
+    "roles": [
+      "Data Scientist",
+      "Software Engineer",
+      "iOS Developer",
+      "ML Engineer",
+      "QA Engineer"
+    ],
+    "tagline": {
+      "id": "Mengubah data menjadi insight, dan ide menjadi aplikasi yang bermakna.",
+      "en": "Turning data into insight, and ideas into meaningful apps."
+    },
+    "about": {
+      "id": "Lulusan Informatika yang berpengalaman di *Data Science*, *Machine Learning*, dan *pengembangan software* — dari GoTo, Bangkit Academy, hingga Apple Developer Academy. Saya senang mengolah data, mengevaluasi LLM, membangun aplikasi iOS berbasis AI, dan memastikan kualitasnya lewat pengujian yang teliti. Tujuan saya sederhana: memakai data dan AI untuk menyelesaikan masalah nyata dan memberi *dampak*.",
+      "en": "Informatics graduate with hands-on experience in *Data Science*, *Machine Learning*, and *software development* — from GoTo and Bangkit Academy to the Apple Developer Academy. I enjoy working with data, evaluating LLMs, building AI-powered iOS apps, and ensuring quality through careful testing. My goal is simple: use data and AI to solve real-world problems and create meaningful *impact*."
+    },
+    "location": {
+      "id": "Denpasar, Bali",
+      "en": "Denpasar, Bali"
+    },
+    "timezone": "Asia/Makassar",
+    "email": "ayujuliani349@gmail.com",
+    "phone": "+62 819-3919-7582",
+    "avatar": "",
+    "resume": "https://docs.google.com/document/d/1DNAI2TO38kZqxMjc3s6s25DISTmVPyz1BQXku0A4bD4/edit?usp=sharing",
+    "available": true,
+    "socials": [
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/ayu-juliana/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/AyuJuliana"
+      }
+    ],
+    "stats": [
+      {
+        "value": "3.97",
+        "label": {
+          "id": "IPK dari 4.00",
+          "en": "GPA out of 4.00"
+        }
+      },
+      {
+        "value": "5",
+        "label": {
+          "id": "Program magang",
+          "en": "Internships"
+        }
+      },
+      {
+        "value": "11+",
+        "label": {
+          "id": "Proyek",
+          "en": "Projects"
+        }
+      },
+      {
+        "value": "Top 10%",
+        "label": {
+          "id": "Bangkit ML Path",
+          "en": "Bangkit ML Path"
+        }
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "p-gestify",
+      "title": "Gestify",
+      "category": {
+        "id": "Aplikasi iOS",
+        "en": "iOS App"
+      },
+      "year": "2026",
+      "org": "Apple Developer Academy",
+      "description": {
+        "id": "Aplikasi iOS untuk mengontrol musik tanpa menyentuh layar menggunakan pengenalan pose & gestur tangan secara real-time. Terintegrasi dengan Apple Music lewat MusicKit (play/pause, next, previous, volume), onboarding interaktif dengan TipKit, dan Swift Concurrency agar interaksi tetap responsif.",
+        "en": "A hands-free music control iOS app using real-time hand pose and gesture recognition. Integrated with Apple Music via MusicKit (play/pause, next, previous, volume), interactive onboarding with TipKit, and Swift Concurrency for responsive gesture interactions."
+      },
+      "team": {
+        "id": "Tim cross-functional (Agile)",
+        "en": "Cross-functional Agile team"
+      },
+      "image": "",
+      "url": "",
+      "repo": "https://github.com/AyuJuliana/GestifyCH6",
+      "tags": [
+        "Swift",
+        "SwiftUI",
+        "Vision",
+        "Core ML",
+        "Create ML",
+        "MusicKit",
+        "TipKit"
+      ],
+      "featured": true,
+      "collaboration": true,
+      "roles": [
+        "swe",
+        "ds"
+      ],
+      "background": {
+        "id": "Saat memasak, berolahraga, atau tangan sedang kotor, mengganti lagu berarti harus menyentuh layar. Gestify lahir dari pertanyaan sederhana: bagaimana kalau musik bisa dikontrol hanya dengan gerakan tangan?\nProyek ini dikerjakan di Apple Developer Academy bersama tim cross-functional dengan metode Agile dan Design Thinking, dengan tujuan membawa machine learning on-device ke pengalaman yang terasa natural bagi pengguna.",
+        "en": "When you're cooking, working out, or your hands are messy, skipping a song still means touching the screen. Gestify started from a simple question: what if you could control music with just a hand gesture?\nIt was built at Apple Developer Academy with a cross-functional team using Agile and Design Thinking, aiming to bring on-device machine learning into an experience that feels natural to use."
+      },
+      "contribution": {
+        "id": "Mengembangkan pengenalan pose & gestur tangan secara real-time dengan Vision dan Core ML\nMelatih dan menguji model gestur dengan Create ML\nMengintegrasikan Apple Music lewat MusicKit: play/pause, next, previous, dan volume\nMembangun onboarding interaktif dengan TipKit agar pengguna cepat paham cara pakainya\nMenerapkan Swift Concurrency supaya respons gestur tetap cepat dan mulus",
+        "en": "Built real-time hand pose and gesture recognition with Vision and Core ML\nTrained and tested the gesture model with Create ML\nIntegrated Apple Music through MusicKit: play/pause, next, previous, and volume\nBuilt interactive onboarding with TipKit so users learn the gestures quickly\nUsed Swift Concurrency to keep gesture responses fast and smooth"
+      },
+      "impact": {
+        "id": "Musik bisa dikontrol sepenuhnya tanpa menyentuh layar\nSemua pemrosesan ML berjalan on-device, cepat dan menjaga privasi\nPengalaman end-to-end membawa ML ke produk iOS yang berpusat pada pengguna",
+        "en": "Music can be controlled completely hands-free\nAll ML runs on-device: fast and privacy-friendly\nAn end-to-end example of bringing ML into a user-centered iOS product"
+      },
+      "images": []
+    },
+    {
+      "id": "p-sahabat",
+      "title": "Sahabat-AI",
+      "category": {
+        "id": "LLM & NLP",
+        "en": "LLM & NLP"
+      },
+      "year": "2026",
+      "org": "GoTo",
+      "description": {
+        "id": "Berkontribusi pada pengembangan dan evaluasi Sahabat-AI, Large Language Model open-source berbahasa Indonesia — melalui anotasi, validasi, dan benchmarking dataset multibahasa. Fokus pada kurasi data bahasa Bali agar akurat secara linguistik dan relevan secara budaya.",
+        "en": "Contributed to the development and evaluation of Sahabat-AI, an open-source Indonesian Large Language Model — annotating, validating, and benchmarking multilingual datasets. Specialized in Balinese-language data curation for linguistic accuracy and cultural relevance."
+      },
+      "team": {
+        "id": "Tim Data Science & Engineering GoTo",
+        "en": "GoTo Data Science & Engineering team"
+      },
+      "image": "",
+      "url": "",
+      "repo": "",
+      "tags": [
+        "LLM Evaluation",
+        "Data Annotation",
+        "Benchmarking",
+        "NLP"
+      ],
+      "featured": true,
+      "collaboration": true,
+      "roles": [
+        "ds",
+        "qa"
+      ],
+      "background": {
+        "id": "Sebagian besar Large Language Model dilatih dengan data berbahasa Inggris, sehingga sering kurang paham bahasa dan budaya Indonesia, apalagi bahasa daerah. Sahabat-AI adalah LLM open-source berbahasa Indonesia yang dikembangkan untuk menjawab celah itu.\nSaya bergabung sebagai Data Scientist Intern di GoTo, bekerja dalam sprint Agile bersama tim data science & engineering.",
+        "en": "Most Large Language Models are trained mainly on English data, so they often miss the nuances of Indonesian language and culture, let alone regional languages. Sahabat-AI is an open-source Indonesian LLM built to close that gap.\nI joined as a Data Scientist Intern at GoTo, working in Agile sprints with the data science & engineering team."
+      },
+      "contribution": {
+        "id": "Mengumpulkan, memvalidasi, dan menganotasi data untuk pelatihan LLM multibahasa\nMengkurasi data berbahasa Bali agar akurat secara linguistik dan relevan secara budaya\nMenerjemahkan dataset benchmark dan membuat pasangan tanya-jawab kontekstual\nMengevaluasi output model secara manual untuk benchmarking\nMendukung proyek Dira Voice untuk AI suara berbahasa daerah",
+        "en": "Collected, validated, and annotated data for multilingual LLM training\nCurated Balinese-language data for linguistic accuracy and cultural relevance\nTranslated benchmark datasets and created contextual Q&A pairs\nManually evaluated model outputs for benchmarking\nSupported the Dira Voice project for regional-language voice AI"
+      },
+      "impact": {
+        "id": "Membantu LLM Indonesia memahami bahasa Bali dengan lebih akurat\nDataset benchmark multibahasa untuk mengukur kualitas model\nBerkontribusi pada AI open-source yang relevan untuk pengguna Indonesia",
+        "en": "Helped an Indonesian LLM understand Balinese more accurately\nMultilingual benchmark datasets to measure model quality\nContributed to open-source AI that's relevant for Indonesian users"
+      },
+      "images": []
+    },
+    {
+      "id": "p-medisight",
+      "title": "MediSight",
+      "category": {
+        "id": "Machine Learning",
+        "en": "Machine Learning"
+      },
+      "year": "2024",
+      "org": "Bangkit Academy",
+      "description": {
+        "id": "Aplikasi mobile berbasis machine learning untuk menilai dan memantau luka. Saya memimpin tim sebagai Project Manager & Team Leader, serta merancang dan mengoptimalkan model klasifikasi gambar dengan Transfer Learning MobileNetV2. Masuk Best 50 Capstone dari 600+ proyek.",
+        "en": "A machine learning-powered mobile app for wound assessment and monitoring. I led the team as Project Manager & Team Leader and designed and optimized an image classification model using Transfer Learning with MobileNetV2. Recognized among the Best 50 Capstone Teams out of 600+ projects."
+      },
+      "team": {
+        "id": "Project Manager & Team Leader",
+        "en": "Project Manager & Team Leader"
+      },
+      "image": "",
+      "url": "",
+      "repo": "https://github.com/C242-PS086-MediSight",
+      "tags": [
+        "Python",
+        "MobileNetV2",
+        "Transfer Learning",
+        "Image Classification"
+      ],
+      "featured": true,
+      "collaboration": true,
+      "roles": [
+        "ds",
+        "swe"
+      ],
+      "background": {
+        "id": "Memantau perkembangan luka biasanya butuh kunjungan ke tenaga medis, padahal penilaian awal bisa dibantu teknologi. MediSight adalah aplikasi mobile berbasis machine learning untuk membantu menilai dan memantau kondisi luka dari foto.\nProyek ini adalah capstone saya di Bangkit Academy (Machine Learning Path).",
+        "en": "Tracking how a wound heals usually requires visiting a medical professional, even though early assessment can be supported by technology. MediSight is a machine learning-powered mobile app that helps assess and monitor wounds from a photo.\nIt was my capstone project at Bangkit Academy (Machine Learning Path)."
+      },
+      "contribution": {
+        "id": "Memimpin tim sebagai Project Manager & Team Leader, dari perencanaan hingga presentasi akhir\nMerancang model klasifikasi gambar luka dengan Transfer Learning MobileNetV2\nMenangani preprocessing, feature engineering, training, dan evaluasi model\nMengoptimalkan model agar ringan dan siap dipakai di aplikasi mobile",
+        "en": "Led the team as Project Manager & Team Leader, from planning to the final presentation\nDesigned the wound image classification model using Transfer Learning with MobileNetV2\nHandled preprocessing, feature engineering, training, and model evaluation\nOptimized the model to be lightweight and ready for the mobile app"
+      },
+      "impact": {
+        "id": "*Best 50* Capstone dari 600+ proyek\nLulus Bangkit dengan predikat *Distinction*, 10% teratas Machine Learning Path\nModel ML end-to-end yang di-deploy ke aplikasi mobile",
+        "en": "*Best 50* Capstone out of 600+ projects\nGraduated Bangkit with *Distinction*, top 10% of the Machine Learning Path\nAn end-to-end ML model deployed to a mobile app"
+      },
+      "images": []
+    },
+    {
+      "id": "p-academic",
+      "title": "Academic Data Analysis & Recommendation System",
+      "category": {
+        "id": "Data Science",
+        "en": "Data Science"
+      },
+      "year": "2026",
+      "org": "VINIX7",
+      "description": {
+        "id": "Platform analitik dan rekomendasi end-to-end untuk menganalisis data akademik Fakultas Kedokteran di Indonesia. Meliputi preprocessing, EDA, visualisasi statistik, dan K-Means Clustering untuk segmentasi. Proyek tim yang saya pimpin ini masuk Top 5 Best Teams.",
+        "en": "An end-to-end analytics and recommendation platform for academic data from a Faculty of Medicine in Indonesia. Includes preprocessing, EDA, statistical visualization, and K-Means Clustering for segmentation. This team project, which I led, was recognized among the Top 5 Best Teams."
+      },
+      "team": {
+        "id": "Team Leader & Web Developer",
+        "en": "Team Leader & Web Developer"
+      },
+      "image": "",
+      "url": "",
+      "repo": "",
+      "tags": [
+        "Python",
+        "Streamlit",
+        "Pandas",
+        "Scikit-learn",
+        "K-Means",
+        "Plotly"
+      ],
+      "featured": false,
+      "collaboration": true,
+      "roles": [
+        "ds",
+        "swe"
+      ],
+      "background": {
+        "id": "Fakultas Kedokteran menyimpan banyak data akademik, tapi data mentah sulit dibaca untuk mengambil keputusan. Dibutuhkan cara untuk mengubahnya menjadi insight dan rekomendasi yang jelas.\nProyek ini dikerjakan tim saya selama magang sebagai Junior Data Scientist di VINIX7.",
+        "en": "A Faculty of Medicine holds a lot of academic data, but raw data is hard to use for decisions. It needed a way to turn that data into clear insights and recommendations.\nMy team built this during my Junior Data Scientist internship at VINIX7."
+      },
+      "contribution": {
+        "id": "Memimpin tim sebagai Team Leader dan mengembangkan aplikasi web-nya\nMembersihkan dan memproses data akademik, lalu melakukan EDA\nMembuat visualisasi statistik interaktif dengan Plotly\nMenerapkan K-Means Clustering untuk segmentasi\nMembangun platform analitik & rekomendasi end-to-end dengan Streamlit",
+        "en": "Led the team as Team Leader and developed the web app\nCleaned and processed the academic data, then ran EDA\nBuilt interactive statistical visualizations with Plotly\nApplied K-Means Clustering for segmentation\nBuilt the end-to-end analytics & recommendation platform with Streamlit"
+      },
+      "impact": {
+        "id": "Masuk *Top 5 Best Teams*\nData akademik mentah menjadi dashboard dan rekomendasi yang mudah dipahami\nSegmentasi K-Means membantu melihat pola antar kelompok",
+        "en": "Recognized among the *Top 5 Best Teams*\nRaw academic data turned into an easy-to-read dashboard and recommendations\nK-Means segmentation reveals patterns across groups"
+      },
+      "images": []
+    },
+    {
+      "id": "p-thesis",
+      "title": "Sentiment Analysis with Bi-LSTM & GloVe",
+      "category": {
+        "id": "LLM & NLP",
+        "en": "LLM & NLP"
+      },
+      "year": "2026",
+      "org": "Universitas Udayana",
+      "description": {
+        "id": "Skripsi: analisis sentimen ulasan pengguna bank digital menggunakan metode Bi-LSTM dan word embedding GloVe, sebagai bagian dari konsentrasi Text Mining & NLP.",
+        "en": "Final thesis: sentiment analysis of digital bank user reviews using the Bi-LSTM method and GloVe word embedding, as part of a Text Mining & NLP concentration."
+      },
+      "team": {
+        "id": "",
+        "en": ""
+      },
+      "image": "",
+      "url": "",
+      "repo": "",
+      "tags": [
+        "Python",
+        "Bi-LSTM",
+        "GloVe",
+        "NLP",
+        "Deep Learning"
+      ],
+      "featured": false,
+      "collaboration": false,
+      "roles": [
+        "ds"
+      ],
+      "background": {
+        "id": "Ulasan pengguna di app store menyimpan banyak masukan untuk bank digital, tapi jumlahnya terlalu banyak untuk dibaca satu per satu. Skripsi ini meneliti cara mengklasifikasikan sentimen ulasan tersebut secara otomatis.\nPenelitian ini bagian dari konsentrasi Text Mining & NLP saya di Universitas Udayana.",
+        "en": "App store reviews hold valuable feedback for digital banks, but there are far too many to read one by one. This thesis explores how to classify the sentiment of those reviews automatically.\nIt was part of my Text Mining & NLP concentration at Universitas Udayana."
+      },
+      "contribution": {
+        "id": "Mengumpulkan dan memproses data ulasan pengguna bank digital\nMenyiapkan representasi kata dengan word embedding GloVe\nMembangun dan melatih model Bi-LSTM untuk klasifikasi sentimen\nMengevaluasi performa model dan menganalisis hasilnya",
+        "en": "Collected and preprocessed digital bank user reviews\nPrepared word representations using GloVe word embeddings\nBuilt and trained a Bi-LSTM model for sentiment classification\nEvaluated model performance and analyzed the results"
+      },
+      "impact": {
+        "id": "Model deep learning untuk membaca sentimen ulasan secara otomatis\nInsight tentang apa yang disukai dan dikeluhkan pengguna bank digital",
+        "en": "A deep learning model that reads review sentiment automatically\nInsight into what digital bank users like and complain about"
+      },
+      "images": []
+    },
+    {
+      "id": "p-ecommerce",
+      "title": "E-Commerce Sales & Customer Behavior Analysis",
+      "category": {
+        "id": "Analisis Data",
+        "en": "Data Analysis"
+      },
+      "year": "2024",
+      "org": "Bangkit Academy",
+      "description": {
+        "id": "Analisis dataset e-commerce publik untuk menemukan pola perilaku pelanggan dan performa bisnis: pembersihan data, EDA, dan analisis RFM untuk mengidentifikasi pelanggan bernilai tinggi, ditampilkan dalam dashboard Streamlit interaktif.",
+        "en": "Analysis of a public e-commerce dataset to uncover customer behavior and business performance: data cleaning, EDA, and RFM analysis to identify high-value customers, presented in an interactive Streamlit dashboard."
+      },
+      "team": {
+        "id": "",
+        "en": ""
+      },
+      "image": "",
+      "url": "",
+      "repo": "https://github.com/AyuJuliana/AnalisisData",
+      "tags": [
+        "Python",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "Seaborn",
+        "Streamlit"
+      ],
+      "featured": false,
+      "collaboration": false,
+      "roles": [
+        "ds"
+      ],
+      "background": {
+        "id": "Bisnis e-commerce menghasilkan banyak data transaksi, tapi tidak semua pelanggan punya nilai yang sama. Proyek ini mencari pola perilaku pelanggan dan performa bisnis dari dataset e-commerce publik.\nDikerjakan sebagai proyek analisis data di Bangkit Academy.",
+        "en": "E-commerce businesses generate lots of transaction data, but not every customer has the same value. This project looks for customer behavior patterns and business performance in a public e-commerce dataset.\nIt was a data analysis project at Bangkit Academy."
+      },
+      "contribution": {
+        "id": "Membersihkan dan menyiapkan data dengan Pandas dan NumPy\nMelakukan EDA untuk menemukan tren penjualan dan perilaku pelanggan\nMenerapkan analisis RFM (Recency, Frequency, Monetary) untuk mengelompokkan pelanggan\nMembangun dashboard interaktif dengan Streamlit, Matplotlib, dan Seaborn",
+        "en": "Cleaned and prepared the data with Pandas and NumPy\nRan EDA to find sales trends and customer behavior\nApplied RFM (Recency, Frequency, Monetary) analysis to segment customers\nBuilt an interactive dashboard with Streamlit, Matplotlib, and Seaborn"
+      },
+      "impact": {
+        "id": "Mengidentifikasi pelanggan bernilai tinggi lewat analisis RFM\nDashboard interaktif yang membuat insight mudah dieksplorasi",
+        "en": "Identified high-value customers through RFM analysis\nAn interactive dashboard that makes the insights easy to explore"
+      },
+      "images": []
+    },
+    {
+      "id": "p-tomato",
+      "title": "Tomato Detection Website",
+      "category": {
+        "id": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "year": "2024",
+      "org": "Universitas Udayana",
+      "description": {
+        "id": "Sistem deteksi dan klasifikasi tomat berbasis web yang terintegrasi dengan perangkat IoT dan kamera. Hasil model YOLOv8 diintegrasikan untuk mengklasifikasi tomat langsung dari tayangan kamera, mendukung monitoring pertanian.",
+        "en": "A web-based tomato detection and classification system integrated with IoT devices and webcam image acquisition. YOLOv8 outputs were integrated to classify tomatoes from live camera feeds, supporting agricultural monitoring."
+      },
+      "team": {
+        "id": "Proyek tim",
+        "en": "Team project"
+      },
+      "image": "",
+      "url": "",
+      "repo": "",
+      "tags": [
+        "YOLOv8",
+        "Computer Vision",
+        "IoT",
+        "Web"
+      ],
+      "featured": false,
+      "collaboration": true,
+      "roles": [
+        "ds",
+        "swe"
+      ],
+      "background": {
+        "id": "Memilah dan memantau kondisi tomat secara manual memakan waktu dan rawan salah. Proyek tim ini membangun sistem yang bisa mendeteksi dan mengklasifikasi tomat langsung dari kamera.\nDikerjakan di Universitas Udayana untuk mendukung monitoring pertanian.",
+        "en": "Sorting and monitoring tomatoes by hand is slow and error-prone. This team project built a system that detects and classifies tomatoes straight from a camera feed.\nIt was built at Universitas Udayana to support agricultural monitoring."
+      },
+      "contribution": {
+        "id": "Mengintegrasikan hasil model YOLOv8 untuk deteksi dan klasifikasi tomat\nMenghubungkan sistem dengan perangkat IoT dan kamera untuk pengambilan gambar\nMembangun tampilan web untuk menampilkan hasil deteksi dari tayangan kamera langsung",
+        "en": "Integrated YOLOv8 model outputs for tomato detection and classification\nConnected the system to IoT devices and a webcam for image capture\nBuilt the web interface that shows detection results from the live camera feed"
+      },
+      "impact": {
+        "id": "Klasifikasi tomat secara real-time dari kamera\nMenggabungkan computer vision, IoT, dan web dalam satu sistem untuk pertanian",
+        "en": "Real-time tomato classification from a camera feed\nCombines computer vision, IoT, and web in one system for agriculture"
+      },
+      "images": []
+    },
+    {
+      "id": "p-sickathon",
+      "title": "SICKATHON 2023",
+      "category": {
+        "id": "Hackathon",
+        "en": "Hackathon"
+      },
+      "year": "2023",
+      "org": "Universitas Udayana",
+      "description": {
+        "id": "Memimpin tim meraih Juara 2 dengan membangun aplikasi berbasis data menggunakan Streamlit, termasuk merancang visualisasi data yang memberi insight dan memperkuat antarmuka aplikasi.",
+        "en": "Led the team to 2nd place by building a data-driven application with Streamlit, including designing data visualizations that deliver actionable insights and strengthen the app's interface."
+      },
+      "team": {
+        "id": "Team Leader",
+        "en": "Team Leader"
+      },
+      "image": "",
+      "url": "",
+      "repo": "",
+      "tags": [
+        "Streamlit",
+        "Python",
+        "Data Visualization"
+      ],
+      "featured": false,
+      "collaboration": true,
+      "roles": [
+        "ds"
+      ],
+      "background": {
+        "id": "SICKATHON 2023 adalah kompetisi di Universitas Udayana untuk membangun solusi berbasis data dalam waktu terbatas.\nTim saya membangun aplikasi data dengan Streamlit yang menyajikan insight lewat visualisasi.",
+        "en": "SICKATHON 2023 is a competition at Universitas Udayana to build data-driven solutions under a tight deadline.\nMy team built a data app with Streamlit that presents insights through visualizations."
+      },
+      "contribution": {
+        "id": "Memimpin tim sebagai Team Leader\nMembangun aplikasi berbasis data dengan Streamlit dan Python\nMerancang visualisasi data yang memberi insight dan memperkuat antarmuka aplikasi",
+        "en": "Led the team as Team Leader\nBuilt the data-driven app with Streamlit and Python\nDesigned data visualizations that deliver insights and strengthen the app's interface"
+      },
+      "impact": {
+        "id": "*Juara 2* SICKATHON 2023\nAplikasi data yang menyajikan insight dengan jelas",
+        "en": "*2nd place* at SICKATHON 2023\nA data app that presents insights clearly"
+      },
+      "images": []
+    },
+    {
+      "id": "p-svm",
+      "title": "Sentiment Analysis SVM + Word2Vec",
+      "category": {
+        "id": "LLM & NLP",
+        "en": "LLM & NLP"
+      },
+      "year": "",
+      "org": "",
+      "description": {
+        "id": "Aplikasi machine learning yang mengklasifikasikan teks menjadi sentimen positif atau negatif menggunakan SVM dan representasi kata Word2Vec.",
+        "en": "A machine learning app that classifies text as positive or negative sentiment using SVM and Word2Vec word representations."
+      },
+      "team": {
+        "id": "",
+        "en": ""
+      },
+      "image": "",
+      "url": "",
+      "repo": "https://github.com/AyuJuliana/AnalisisSentimenSVMWord2Vec",
+      "tags": [
+        "Python",
+        "SVM",
+        "Word2Vec",
+        "NLP"
+      ],
+      "featured": false,
+      "collaboration": false,
+      "roles": [
+        "ds"
+      ],
+      "background": {
+        "id": "Membaca opini dalam jumlah besar secara manual tidak efisien. Proyek ini membangun klasifikasi sentimen otomatis menggunakan pendekatan machine learning klasik.",
+        "en": "Reading large amounts of opinions by hand isn't practical. This project builds automatic sentiment classification with a classic machine learning approach."
+      },
+      "contribution": {
+        "id": "Memproses teks dan membuat representasi kata dengan Word2Vec\nMelatih model SVM untuk mengklasifikasikan sentimen positif dan negatif\nMembangun aplikasi untuk mencoba klasifikasi pada teks baru",
+        "en": "Preprocessed text and built word representations with Word2Vec\nTrained an SVM model to classify positive and negative sentiment\nBuilt an app to try the classifier on new text"
+      },
+      "impact": {
+        "id": "Teks bisa diklasifikasikan sentimennya secara otomatis",
+        "en": "Text sentiment can be classified automatically"
+      },
+      "images": []
+    },
+    {
+      "id": "p-althead",
+      "title": "AltHead Checker",
+      "category": {
+        "id": "Aplikasi Web",
+        "en": "Web App"
+      },
+      "year": "",
+      "org": "",
+      "description": {
+        "id": "Aplikasi web yang membantu developer memeriksa dan memperbaiki elemen penting halaman web seperti teks alt gambar dan struktur heading — berguna untuk QA, aksesibilitas, dan SEO.",
+        "en": "A web app that helps developers check and improve key webpage elements such as image alt text and heading structure — useful for QA, accessibility, and SEO."
+      },
+      "team": {
+        "id": "",
+        "en": ""
+      },
+      "image": "",
+      "url": "",
+      "repo": "https://github.com/AyuJuliana/AltHead-Checker.app",
+      "tags": [
+        "HTML",
+        "JavaScript",
+        "QA",
+        "Accessibility"
+      ],
+      "featured": false,
+      "collaboration": false,
+      "roles": [
+        "swe",
+        "qa"
+      ],
+      "background": {
+        "id": "Teks alt gambar yang hilang dan struktur heading yang berantakan sering terlewat saat pengembangan web, padahal penting untuk aksesibilitas dan SEO. Dari pengalaman di QA, saya membuat alat untuk memeriksanya dengan cepat.",
+        "en": "Missing image alt text and messy heading structure are easy to miss during web development, yet they matter for accessibility and SEO. Drawing on my QA experience, I built a tool to check them quickly."
+      },
+      "contribution": {
+        "id": "Membangun aplikasi web dengan HTML dan JavaScript\nMembuat pengecekan teks alt gambar dan struktur heading\nMenampilkan temuan agar developer tahu apa yang perlu diperbaiki",
+        "en": "Built the web app with HTML and JavaScript\nCreated checks for image alt text and heading structure\nPresented the findings so developers know what to fix"
+      },
+      "impact": {
+        "id": "Pengecekan aksesibilitas dasar jadi lebih cepat\nMembantu QA dan SEO sebelum halaman dirilis",
+        "en": "Faster basic accessibility checks\nSupports QA and SEO before a page goes live"
+      },
+      "images": []
+    },
+    {
+      "id": "p-laravel",
+      "title": "Letter Reporting Validation System",
+      "category": {
+        "id": "Aplikasi Web",
+        "en": "Web App"
+      },
+      "year": "",
+      "org": "",
+      "description": {
+        "id": "Aplikasi web Laravel untuk mengelola dan memvalidasi proses pelaporan surat secara terstruktur.",
+        "en": "A Laravel web application for managing and validating letter-reporting processes in a structured way."
+      },
+      "team": {
+        "id": "",
+        "en": ""
+      },
+      "image": "",
+      "url": "",
+      "repo": "https://github.com/AyuJuliana/Validasi-Pelaporan-Surat-Laravel",
+      "tags": [
+        "PHP",
+        "Laravel",
+        "MySQL"
+      ],
+      "featured": false,
+      "collaboration": false,
+      "roles": [
+        "swe"
+      ],
+      "background": {
+        "id": "Pelaporan surat yang dikelola manual mudah tercecer dan sulit divalidasi. Aplikasi ini dibuat agar prosesnya lebih terstruktur.",
+        "en": "Letter reporting handled manually gets messy and is hard to validate. This app was built to make the process more structured."
+      },
+      "contribution": {
+        "id": "Membangun aplikasi web dengan Laravel dan MySQL\nMembuat alur pengelolaan dan validasi laporan surat",
+        "en": "Built the web app with Laravel and MySQL\nCreated the workflow for managing and validating letter reports"
+      },
+      "impact": {
+        "id": "Proses pelaporan surat yang lebih terstruktur dan mudah divalidasi",
+        "en": "A more structured, easier-to-validate letter reporting process"
+      },
+      "images": []
+    }
+  ],
+  "experiences": [
+    {
+      "id": "e-apple",
+      "role": "iOS Developer Intern",
+      "company": "Apple Developer Academy @BINUS Bali",
+      "location": "Bali",
+      "start": "2026-03",
+      "end": "",
+      "current": true,
+      "description": {
+        "id": "Mengembangkan aplikasi iOS berbasis data dengan Swift, SwiftUI, Core ML, Create ML, dan Vision yang mengintegrasikan machine learning ke pengalaman pengguna.\nMenerapkan analisis data, eksperimen model, dan on-device AI di seluruh siklus pengembangan produk.\nBerkolaborasi dalam tim internasional lintas fungsi dengan metode Agile dan Design Thinking.",
+        "en": "Developed data-driven iOS apps with Swift, SwiftUI, Core ML, Create ML, and Vision, integrating machine learning into user-centered experiences.\nApplied data analysis, model experimentation, and on-device AI throughout the product lifecycle.\nCollaborated in cross-functional, international teams using Agile and Design Thinking."
+      },
+      "roles": [
+        "swe",
+        "ds",
+        "qa"
+      ]
+    },
+    {
+      "id": "e-goto",
+      "role": "Data Scientist Intern",
+      "company": "GoTo",
+      "location": "Jakarta (Remote)",
+      "start": "2025-03",
+      "end": "2025-12",
+      "current": false,
+      "description": {
+        "id": "Melakukan pengumpulan, validasi, dan anotasi data untuk pelatihan LLM multibahasa dengan fokus bahasa Indonesia dan Bali.\nMenerjemahkan dataset benchmark, membuat pasangan tanya-jawab kontekstual, dan mengevaluasi output model.\nBekerja dalam sprint Agile bersama tim data science & engineering, termasuk mendukung proyek Dira Voice untuk AI suara daerah.",
+        "en": "Collected, validated, and annotated data for multilingual LLM training, focusing on Indonesian and Balinese.\nTranslated benchmark datasets, generated contextual Q&A pairs, and manually evaluated model outputs.\nWorked in agile sprints with data science & engineering teams, supporting the Dira Voice regional voice AI project."
+      },
+      "roles": [
+        "ds",
+        "qa"
+      ]
+    },
+    {
+      "id": "e-vinix",
+      "role": "Junior Data Scientist Intern",
+      "company": "VINIX7",
+      "location": "Yogyakarta (Remote)",
+      "start": "2025-02",
+      "end": "2025-05",
+      "current": false,
+      "description": {
+        "id": "Mengumpulkan, membersihkan, mentransformasi, dan melakukan EDA untuk kebutuhan analitik dan business intelligence.\nMenerapkan analisis statistik, machine learning, dan visualisasi data; memimpin tim hingga masuk Top 5 Best Teams.\nMembangun sistem analitik & rekomendasi data akademik dengan Python, Streamlit, Pandas, Scikit-learn, dan Plotly.",
+        "en": "Collected, cleaned, transformed, and explored data (EDA) for analytics and business intelligence.\nApplied statistical analysis, machine learning, and data visualization; led the team to the Top 5 Best Teams.\nBuilt an academic data analytics & recommendation system with Python, Streamlit, Pandas, Scikit-learn, and Plotly."
+      },
+      "roles": [
+        "ds"
+      ]
+    },
+    {
+      "id": "e-bangkit",
+      "role": "Machine Learning Intern",
+      "company": "Bangkit Academy",
+      "location": "Jakarta (Remote)",
+      "start": "2024-08",
+      "end": "2024-12",
+      "current": false,
+      "description": {
+        "id": "Membangun dan men-deploy model machine learning end-to-end untuk aplikasi mobile: preprocessing, feature engineering, training, dan evaluasi.\nMemimpin capstone sebagai Project Manager & Team Leader — masuk Best 50 dari 600+ tim.\nLulus dengan predikat Distinction, peringkat 10% teratas Machine Learning Path.",
+        "en": "Developed and deployed end-to-end machine learning models for a mobile app: preprocessing, feature engineering, training, and evaluation.\nLed the capstone as Project Manager & Team Leader — recognized among the Best 50 of 600+ teams.\nGraduated with Distinction, ranking in the top 10% of the Machine Learning Path."
+      },
+      "roles": [
+        "ds"
+      ]
+    },
+    {
+      "id": "e-timedoor",
+      "role": "Web Quality Assurance Intern",
+      "company": "Timedoor Indonesia",
+      "location": "Bali",
+      "start": "2024-07",
+      "end": "2024-10",
+      "current": false,
+      "description": {
+        "id": "Melakukan functional testing dan validasi data di berbagai aplikasi web melalui test case terstruktur dan exploratory testing.\nMenganalisis hasil pengujian dan alur pengguna untuk menemukan akar masalah, lalu menyusun laporan dan rekomendasi.\nBerkolaborasi dengan developer dan desainer untuk memverifikasi perbaikan dan meningkatkan keandalan sistem.",
+        "en": "Performed functional testing and data validation across multiple web applications using structured test cases and exploratory testing.\nAnalyzed test results and user workflows to find root causes, producing detailed reports and recommendations.\nCollaborated with developers and designers to verify fixes and improve system reliability."
+      },
+      "roles": [
+        "qa"
+      ]
+    }
+  ],
+  "organizations": [
+    {
+      "id": "o-webinar",
+      "role": {
+        "id": "Koordinator Acara",
+        "en": "Event Coordinator"
+      },
+      "company": "National Informatics Webinar — Universitas Udayana",
+      "start": "2024-07",
+      "end": "2024-11",
+      "description": {
+        "id": "Memimpin koordinasi webinar nasional: perencanaan, penjadwalan, komunikasi stakeholder, hingga evaluasi pasca-acara.",
+        "en": "Led the coordination of a national webinar: planning, scheduling, stakeholder communication, and post-event evaluation."
+      },
+      "roles": []
+    },
+    {
+      "id": "o-nomads",
+      "role": {
+        "id": "Koordinator Implementasi Proyek",
+        "en": "Project Implementation Coordinator"
+      },
+      "company": "Nomads Giving Back & Nomads Skillshare, Bali",
+      "start": "2023-10",
+      "end": "2024-01",
+      "description": {
+        "id": "Mengoordinasikan program komunitas end-to-end, membangun workflow otomatis dengan Zapier untuk pendaftaran dan notifikasi, serta menganalisis data survei peserta.",
+        "en": "Coordinated community programs end-to-end, built automated Zapier workflows for registration and notifications, and analyzed participant survey data."
+      },
+      "roles": []
+    }
+  ],
+  "education": [
+    {
+      "id": "ed-unud",
+      "degree": {
+        "id": "Sarjana Ilmu Komputer (Informatika)",
+        "en": "Bachelor of Computer Science (Informatics)"
+      },
+      "school": "Universitas Udayana",
+      "gpa": "3.97 / 4.00",
+      "start": "2022-08",
+      "end": "2026-05",
+      "description": {
+        "id": "Konsentrasi Text Mining & NLP. Skripsi: Analisis Sentimen Ulasan Pengguna Bank Digital dengan Bi-LSTM dan GloVe. Mata kuliah: AI, Machine Learning, Rekayasa Perangkat Lunak, Basis Data, Pemrograman Web, IMK.",
+        "en": "Concentration in Text Mining & NLP. Thesis: Sentiment Analysis of Digital Bank User Reviews using Bi-LSTM and GloVe. Coursework: AI, Machine Learning, Software Engineering, Database Systems, Web Programming, HCI."
+      },
+      "roles": []
+    }
+  ],
+  "certifications": [
+    {
+      "id": "c-bangkit",
+      "kind": "cert",
+      "name": {
+        "id": "Bangkit Academy — Machine Learning Path (Distinction)",
+        "en": "Bangkit Academy — Machine Learning Path (Distinction)"
+      },
+      "issuer": "Bangkit Academy (Google, GoTo, Traveloka)",
+      "date": "2024-12",
+      "url": "",
+      "image": "",
+      "roles": [
+        "ds"
+      ]
+    },
+    {
+      "id": "c-vinix",
+      "kind": "cert",
+      "name": {
+        "id": "Junior Data Scientist Internship",
+        "en": "Junior Data Scientist Internship"
+      },
+      "issuer": "VINIX7",
+      "date": "2025-05",
+      "url": "",
+      "image": "",
+      "roles": [
+        "ds"
+      ]
+    },
+    {
+      "id": "a-bangkit50",
+      "kind": "award",
+      "name": {
+        "id": "Best 50 Capstone Teams (dari 600+)",
+        "en": "Best 50 Capstone Teams (out of 600+)"
+      },
+      "issuer": "Bangkit Academy",
+      "date": "2024-12",
+      "url": "",
+      "image": "",
+      "roles": [
+        "ds",
+        "swe"
+      ]
+    },
+    {
+      "id": "a-vinix5",
+      "kind": "award",
+      "name": {
+        "id": "Top 5 Best Teams",
+        "en": "Top 5 Best Teams"
+      },
+      "issuer": "VINIX7",
+      "date": "2025-05",
+      "url": "",
+      "image": "",
+      "roles": [
+        "ds"
+      ]
+    },
+    {
+      "id": "a-sickathon",
+      "kind": "award",
+      "name": {
+        "id": "Juara 2 SICKATHON 2023",
+        "en": "2nd Place — SICKATHON 2023"
+      },
+      "issuer": "Universitas Udayana",
+      "date": "2023-11",
+      "url": "",
+      "image": "",
+      "roles": [
+        "ds"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "id": "s1",
+      "name": "Python",
+      "group": {
+        "id": "Data Science & AI",
+        "en": "Data Science & AI"
+      },
+      "roles": [
+        "ds",
+        "swe"
+      ]
+    },
+    {
+      "id": "s2",
+      "name": "Pandas & NumPy",
+      "group": {
+        "id": "Data Science & AI",
+        "en": "Data Science & AI"
+      },
+      "roles": [
+        "ds"
+      ]
+    },
+    {
+      "id": "s3",
+      "name": "Scikit-learn",
+      "group": {
+        "id": "Data Science & AI",
+        "en": "Data Science & AI"
+      },
+      "roles": [
+        "ds"
+      ]
+    },
+    {
+      "id": "s4",
+      "name": "Machine Learning",
+      "group": {
+        "id": "Data Science & AI",
+        "en": "Data Science & AI"
+      },
+      "roles": [
+        "ds"
+      ]
+    },
+    {
+      "id": "s5",
+      "name": "NLP & LLM Evaluation",
+      "group": {
+        "id": "Data Science & AI",
+        "en": "Data Science & AI"
+      },
+      "roles": [
+        "ds"
+      ]
+    },
+    {
+      "id": "s6",
+      "name": "Computer Vision (YOLOv8)",
+      "group": {
+        "id": "Data Science & AI",
+        "en": "Data Science & AI"
+      },
+      "roles": [
+        "ds"
+      ]
+    },
+    {
+      "id": "s7",
+      "name": "Streamlit",
+      "group": {
+        "id": "Data Science & AI",
+        "en": "Data Science & AI"
+      },
+      "roles": [
+        "ds"
+      ]
+    },
+    {
+      "id": "s8",
+      "name": "Tableau & Google Looker",
+      "group": {
+        "id": "Data Science & AI",
+        "en": "Data Science & AI"
+      },
+      "roles": [
+        "ds"
+      ]
+    },
+    {
+      "id": "s9",
+      "name": "Swift & SwiftUI",
+      "group": {
+        "id": "Software Engineering",
+        "en": "Software Engineering"
+      },
+      "roles": [
+        "swe"
+      ]
+    },
+    {
+      "id": "s10",
+      "name": "Core ML & Create ML",
+      "group": {
+        "id": "Software Engineering",
+        "en": "Software Engineering"
+      },
+      "roles": [
+        "swe"
+      ]
+    },
+    {
+      "id": "s11",
+      "name": "Vision & MusicKit",
+      "group": {
+        "id": "Software Engineering",
+        "en": "Software Engineering"
+      },
+      "roles": [
+        "swe"
+      ]
+    },
+    {
+      "id": "s12",
+      "name": "Java · C · C++",
+      "group": {
+        "id": "Software Engineering",
+        "en": "Software Engineering"
+      },
+      "roles": [
+        "swe"
+      ]
+    },
+    {
+      "id": "s13",
+      "name": "HTML · CSS · JavaScript",
+      "group": {
+        "id": "Software Engineering",
+        "en": "Software Engineering"
+      },
+      "roles": [
+        "swe",
+        "qa"
+      ]
+    },
+    {
+      "id": "s14",
+      "name": "PHP & Laravel",
+      "group": {
+        "id": "Software Engineering",
+        "en": "Software Engineering"
+      },
+      "roles": [
+        "swe"
+      ]
+    },
+    {
+      "id": "s15",
+      "name": "MySQL & Supabase",
+      "group": {
+        "id": "Software Engineering",
+        "en": "Software Engineering"
+      },
+      "roles": [
+        "swe",
+        "ds"
+      ]
+    },
+    {
+      "id": "s16",
+      "name": "Git & GitHub",
+      "group": {
+        "id": "Software Engineering",
+        "en": "Software Engineering"
+      },
+      "roles": []
+    },
+    {
+      "id": "s17",
+      "name": "Functional Testing",
+      "group": {
+        "id": "Quality Assurance",
+        "en": "Quality Assurance"
+      },
+      "roles": [
+        "qa"
+      ]
+    },
+    {
+      "id": "s18",
+      "name": "Test Case Design",
+      "group": {
+        "id": "Quality Assurance",
+        "en": "Quality Assurance"
+      },
+      "roles": [
+        "qa"
+      ]
+    },
+    {
+      "id": "s19",
+      "name": "Exploratory Testing",
+      "group": {
+        "id": "Quality Assurance",
+        "en": "Quality Assurance"
+      },
+      "roles": [
+        "qa"
+      ]
+    },
+    {
+      "id": "s20",
+      "name": "Bug Reporting",
+      "group": {
+        "id": "Quality Assurance",
+        "en": "Quality Assurance"
+      },
+      "roles": [
+        "qa"
+      ]
+    },
+    {
+      "id": "s21",
+      "name": "Figma & Sketch",
+      "group": {
+        "id": "Desain & Tools",
+        "en": "Design & Tools"
+      },
+      "roles": [
+        "swe"
+      ]
+    },
+    {
+      "id": "s22",
+      "name": "Xcode",
+      "group": {
+        "id": "Desain & Tools",
+        "en": "Design & Tools"
+      },
+      "roles": [
+        "swe"
+      ]
+    },
+    {
+      "id": "s23",
+      "name": "Google Colab",
+      "group": {
+        "id": "Desain & Tools",
+        "en": "Design & Tools"
+      },
+      "roles": [
+        "ds"
+      ]
+    },
+    {
+      "id": "s24",
+      "name": "Agile & Design Thinking",
+      "group": {
+        "id": "Desain & Tools",
+        "en": "Design & Tools"
+      },
+      "roles": []
+    },
+    {
+      "id": "s25",
+      "name": "Zapier",
+      "group": {
+        "id": "Desain & Tools",
+        "en": "Design & Tools"
+      },
+      "roles": []
+    },
+    {
+      "id": "s26",
+      "name": "Bahasa Indonesia (Native)",
+      "group": {
+        "id": "Bahasa",
+        "en": "Languages"
+      },
+      "roles": []
+    },
+    {
+      "id": "s27",
+      "name": "English (Professional)",
+      "group": {
+        "id": "Bahasa",
+        "en": "Languages"
+      },
+      "roles": []
+    }
+  ],
+  "roles": [
+    {
+      "id": "ds",
+      "slug": "data-science",
+      "icon": "📊",
+      "name": {
+        "id": "Data Science",
+        "en": "Data Science"
+      },
+      "headline": {
+        "id": "Data Scientist & ML Engineer",
+        "en": "Data Scientist & ML Engineer"
+      },
+      "summary": {
+        "id": "Lulusan Informatika (IPK 3.97) dengan pengalaman langsung di *Data Science*, *Data Analytics*, dan *Machine Learning* lewat magang di GoTo, VINIX7, dan Bangkit Academy. Terbiasa dengan pengumpulan & pembersihan data, EDA, analisis statistik, visualisasi, anotasi dataset multibahasa, evaluasi LLM, hingga membangun model ML. Senang memakai data dan AI untuk menyelesaikan masalah nyata.",
+        "en": "Informatics graduate (GPA 3.97) with hands-on experience in *Data Science*, *Data Analytics*, and *Machine Learning* through internships at GoTo, VINIX7, and Bangkit Academy. Experienced in data collection & cleaning, EDA, statistical analysis, visualization, multilingual dataset annotation, LLM evaluation, and building ML models. Passionate about using data and AI to solve real-world problems."
+      },
+      "cv": ""
+    },
+    {
+      "id": "swe",
+      "slug": "software-engineering",
+      "icon": "💻",
+      "name": {
+        "id": "Software Engineering",
+        "en": "Software Engineering"
+      },
+      "headline": {
+        "id": "Software Engineer & iOS Developer",
+        "en": "Software Engineer & iOS Developer"
+      },
+      "summary": {
+        "id": "Lulusan Informatika yang membangun aplikasi dari ide hingga rilis — mulai dari aplikasi *iOS* berbasis AI dengan Swift & SwiftUI di Apple Developer Academy, aplikasi web dengan Laravel & Streamlit, hingga aplikasi mobile ber-machine learning. Terbiasa bekerja dalam tim lintas fungsi dengan *Agile* dan *Design Thinking*, serta peduli pada kualitas kode dan pengalaman pengguna.",
+        "en": "Informatics graduate who builds apps from idea to release — from AI-powered *iOS* apps with Swift & SwiftUI at the Apple Developer Academy, to web apps with Laravel & Streamlit and ML-powered mobile apps. Comfortable working in cross-functional teams using *Agile* and *Design Thinking*, with a strong focus on code quality and user experience."
+      },
+      "cv": ""
+    },
+    {
+      "id": "qa",
+      "slug": "quality-assurance",
+      "icon": "🧪",
+      "name": {
+        "id": "Quality Assurance",
+        "en": "Quality Assurance"
+      },
+      "headline": {
+        "id": "QA Engineer",
+        "en": "QA Engineer"
+      },
+      "summary": {
+        "id": "QA yang teliti dengan pengalaman *functional testing*, validasi data, dan *exploratory testing* di berbagai aplikasi web (Timedoor Indonesia), serta validasi & evaluasi output model AI di GoTo. Terbiasa menyusun test case terstruktur, menemukan akar masalah, menulis laporan bug yang jelas, dan bekerja erat dengan developer & desainer untuk meningkatkan *keandalan* produk.",
+        "en": "Detail-oriented QA with experience in *functional testing*, data validation, and *exploratory testing* across multiple web applications (Timedoor Indonesia), plus validating and evaluating AI model outputs at GoTo. Skilled at writing structured test cases, finding root causes, reporting bugs clearly, and working closely with developers & designers to improve product *reliability*."
+      },
+      "cv": ""
+    }
+  ]
+}

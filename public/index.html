@@ -6,11 +6,11 @@
   <title>Portfolio</title>
   <meta name="description" content="Portfolio — projects, experience, certifications, and contact.">
   <meta name="theme-color" content="#0c0812">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='30' fill='%238b5cf6'/><circle cx='32' cy='32' r='12' fill='%23b4f461'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%238b5cf6'/><path d='M32 10c2 15 7 20 22 22-15 2-20 7-22 22-2-15-7-20-22-22 15-2 20-7 22-22z' fill='%23b4f461'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="is-loading">
   <a class="skip" href="#about">Skip to content</a>
@@ -81,7 +81,7 @@
           <p class="hero__roles" id="heroRoles"><span data-i18n="hero_iam"></span> <span class="roles" id="rolesBox"></span></p>
           <p class="hero__tagline" data-bind="tagline"></p>
           <div class="hero__cta">
-            <a class="btn btn--green btn--sm" id="heroCv" href="/cv" target="_blank" rel="noopener" data-cursor><span data-i18n="download_cv"></span> <span>↗</span></a>
+            <a class="btn btn--green btn--sm" id="heroCv" href="cv.html" target="_blank" rel="noopener" data-cursor><span data-i18n="download_cv"></span> <span>↗</span></a>
             <a class="btn btn--ghost btn--sm" href="#contact" data-cursor><span data-i18n="hero_cta_contact"></span> <span>→</span></a>
           </div>
         </div>
@@ -112,12 +112,12 @@
     <section class="section about" id="about">
       <div class="section__label reveal"><span class="mono">(01)</span><span data-i18n="about_label"></span></div>
       <div class="about__grid">
-        <p class="about__text" id="aboutText"></p>
-        <div class="about__side">
-          <figure class="about__photo reveal" id="avatar"></figure>
+        <div class="about__main">
+          <p class="about__text" id="aboutText"></p>
           <div class="about__stats" id="stats"></div>
           <a class="btn btn--ghost reveal" id="resumeBtn" href="#" target="_blank" rel="noopener" hidden data-cursor><span data-i18n="download_cv"></span> <span>↗</span></a>
         </div>
+        <figure class="about__photo reveal" id="avatar"></figure>
       </div>
     </section>
 
@@ -195,36 +195,8 @@
 
   <footer class="footer">
     <span class="mono">© <span id="footYear"></span> <span data-bind="name"></span></span>
-    <span class="mono footer__made" data-i18n="footer_made"></span>
     <a href="#top" class="mono footer__top" data-cursor data-i18n="back_top"></a>
   </footer>
-
-  <!-- Detail proyek -->
-  <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal__backdrop" data-close></div>
-    <article class="modal__panel">
-      <button class="modal__close" data-close aria-label="Close" data-cursor>✕</button>
-      <div class="modal__media gallery" id="modalMedia">
-        <div class="gallery__track" id="galleryTrack"></div>
-        <button class="gallery__nav gallery__nav--prev" data-gal="-1" aria-label="Previous">←</button>
-        <button class="gallery__nav gallery__nav--next" data-gal="1" aria-label="Next">→</button>
-        <div class="gallery__dots" id="galleryDots"></div>
-      </div>
-      <div class="modal__body">
-        <div class="modal__meta mono" id="modalMeta"></div>
-        <h3 class="modal__title" id="modalTitle"></h3>
-        <p class="modal__team" id="modalTeam"></p>
-        <p class="modal__desc" id="modalDesc"></p>
-        <div class="modal__tags" id="modalTags"></div>
-        <div class="modal__actions" id="modalActions"></div>
-        <div class="modal__pager">
-          <button type="button" class="pager" data-step="-1" data-cursor>← <span data-i18n="prev"></span></button>
-          <span class="mono" id="modalCount"></span>
-          <button type="button" class="pager" data-step="1" data-cursor><span data-i18n="next"></span> →</button>
-        </div>
-      </div>
-    </article>
-  </div>
 
   <!-- Pemilih role melayang -->
   <div class="dock" id="dock" aria-label="Role">
@@ -234,6 +206,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="/js/main.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>

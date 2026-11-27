@@ -78,10 +78,10 @@ Link langsung per bahasa: `http://localhost:3000/?lang=id` atau `?lang=en`.
 
 ## Online-kan di Vercel
 
-Server ini sudah siap untuk Vercel. Di Vercel disk tidak bisa ditulis, jadi data & foto otomatis disimpan ke **Vercel Blob** (di laptop tetap pakai file biasa).
+Server ini sudah siap untuk Vercel dan diatur berjalan di region Singapura (`sin1`, di `vercel.json`). Di Vercel disk tidak bisa ditulis, jadi data & foto otomatis disimpan ke **Vercel Blob** (di laptop tetap pakai file biasa).
 
 1. **Upload kode ke GitHub** (repo `ayujuliana.site`), lalu di Vercel: **Add New → Project → Import** repo itu. Framework Preset: biarkan **Other / Express** (otomatis terdeteksi). Tidak perlu Build Command.
-2. **Buat penyimpanan**: di project Vercel buka tab **Storage → Create Database → Blob** → pilih **Private** → **Connect** ke project ini. Vercel otomatis menambahkan `BLOB_READ_WRITE_TOKEN`.
+2. **Buat penyimpanan**: di project Vercel buka tab **Storage → Create Database → Blob** → akses **Private**, region **Singapore (sin1)** → buat. Store otomatis terhubung ke project (Vercel menambahkan `BLOB_STORE_ID` / `BLOB_READ_WRITE_TOKEN`). Jangan ubah *custom prefix* bawaan.
 3. **Environment Variables** (Settings → Environment Variables), untuk Production & Preview:
    - `ADMIN_PASSWORD` = password admin kamu
    - `SESSION_SECRET` = teks acak panjang (min. 32 karakter)

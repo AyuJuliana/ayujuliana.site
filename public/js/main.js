@@ -5,7 +5,7 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const safeUrl = (u = '') => /^(https?:|mailto:|tel:|\/)/i.test(String(u).trim()) ? String(u).trim() : '';
+  const safeUrl = (u = '') => { const v = String(u).trim(); return v && (/^(https?:|mailto:|tel:)/i.test(v) || !/^[a-z][\w+.-]*:/i.test(v)) ? v : ''; };
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -17,6 +17,7 @@
     ['#3b0764', '#a855f7', '#b4f461']
   ];
   const FONT_URL = {
+    'Plus Jakarta Sans': 'Plus+Jakarta+Sans:wght@500;600;700;800',
     'Syne': 'Syne:wght@500;600;700;800',
     'Unbounded': 'Unbounded:wght@500;600;700;800',
     'Space Grotesk': 'Space+Grotesk:wght@500;600;700',
@@ -60,8 +61,15 @@
     return main.length ? { main, rest } : { main: list, rest: [] };
   }
 
+  /* Halaman detail proyek: /project/<id>?lang=..&role=.. */
+  const projectHref = pr => {
+    const q = new URLSearchParams();
+    if (lang) q.set('lang', lang);
+    if (role) q.set('role', role.slug || role.id);
+    q.set('id', pr.id);
+    return `project.html?${q}`;
+  };
   const coverOf = item => item.image || (item.images || [])[0] || '';
-  const photosOf = item => [...new Set([item.image, ...(item.images || [])].filter(Boolean))];
   const media = (item, i) => {
     const src = coverOf(item);
     if (src) return `<img src="${esc(src)}" alt="${esc(item.title || '')}" loading="lazy">`;
@@ -87,8 +95,22 @@
   }, 24);
   if (seen) document.body.classList.add('is-quick');
 
-  fetch('/api/portfolio').then(r => r.json()).then(json => {
-    data = json;
+  /* Nama file saja ("1.png") → folder foto proyek: images/projects/<id>/1.png */
+  const withPhotos = d => {
+    const at = (dir, f) => f && !f.includes('/') ? `${dir}/${f}` : f;
+    (d.projects || []).forEach(p => {
+      const dir = `images/projects/${String(p.id).replace(/^p-/, '')}`;
+      p.image = at(dir, p.image);
+      p.images = (p.images || []).map(f => at(dir, f));
+    });
+    const pr = d.profile || {};
+    pr.avatar = at('images', pr.avatar);
+    pr.aboutPhoto = at('images', pr.aboutPhoto);
+    return d;
+  };
+
+  fetch('data/portfolio.json', { cache: 'no-cache' }).then(r => r.json()).then(json => {
+    data = withPhotos(json);
     applyTheme(data.settings || {});
     lang = pickLang();
     role = pickRole();
@@ -147,7 +169,7 @@
     if (t.green) root.setProperty('--green', t.green);
     if (t.bg) { root.setProperty('--bg', t.bg); $('meta[name=theme-color]').content = t.bg; }
     if (s.font && FONT_URL[s.font]) {
-      if (s.font !== 'Syne') {
+      if (s.font !== 'Plus Jakarta Sans') {
         const link = document.createElement('link');
         link.rel = 'stylesheet';
         link.href = `https://fonts.googleapis.com/css2?family=${FONT_URL[s.font]}&display=swap`;
@@ -286,7 +308,7 @@
 
   /* CV: file/link khusus role → link CV umum → CV otomatis */
   function cvUrl() {
-    const auto = `/cv?lang=${encodeURIComponent(lang)}${role ? `&role=${encodeURIComponent(role.slug || role.id)}` : ''}`;
+    const auto = `cv.html?lang=${encodeURIComponent(lang)}${role ? `&role=${encodeURIComponent(role.slug || role.id)}` : ''}`;
     if (role) return safeUrl(role.cv) || auto;
     return safeUrl(data.profile?.resume) || auto;
   }
@@ -387,7 +409,7 @@
       const other = i >= main.length;
       return `
       <li class="project reveal${other ? ' is-other' : ''}" data-cat="${esc(cat)}" data-collab="${pr.collaboration ? 1 : 0}">
-        <button class="project__btn" data-index="${i}" data-cursor="${esc(ui('view'))}">
+        <a class="project__btn" href="${esc(projectHref(pr))}" data-index="${i}" data-cursor="${esc(ui('view'))}">
           <span class="project__thumb">${media(pr, i)}</span>
           <span class="project__idx">${String(i + 1).padStart(2, '0')}</span>
           <span class="project__title">${esc(pr.title)}${pr.featured ? `<span class="badge-star" title="${esc(ui('featured'))}">✦</span>` : ''}${pr.collaboration ? `<span class="badge-collab">${esc(ui('collab_badge'))}</span>` : ''}
@@ -398,7 +420,7 @@
             <span class="project__year">${esc(pr.year || '')}</span>
           </span>
           <span class="project__arrow" aria-hidden="true">→</span>
-        </button>
+        </a>
       </li>`;
     }).join('');
 
@@ -422,7 +444,6 @@
       li.classList.toggle('is-hidden', Boolean(hide));
     });
   }
-  const visibleProjects = () => $$('#projects .project:not(.is-hidden) .project__btn').map(b => +b.dataset.index);
 
   $('#filters').addEventListener('click', e => {
     const btn = e.target.closest('.filter');
@@ -431,111 +452,42 @@
     $$('.filter').forEach(b => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-selected', b === btn); });
     applyFilter();
   });
-  $('#projects').addEventListener('click', e => {
-    const btn = e.target.closest('.project__btn');
-    if (btn) openModal(+btn.dataset.index);
-  });
 
   if (finePointer) {
     const ul = $('#projects'), preview = $('#preview'), inner = $('.work__preview-inner', preview);
-    let x = 0, y = 0, cx = 0, cy = 0, raf = null, current = -1;
+    let x = 0, y = 0, cx = 0, cy = 0, raf = null, current = -1, row = null;
+    // Pin the preview in the empty gap left of the category column, centred on the hovered row,
+    // so it never covers the project's title.
+    const target = () => {
+      const w = preview.offsetWidth, h = preview.offsetHeight;
+      const r = row.getBoundingClientRect();
+      const cat = $('.project__cat', row)?.getBoundingClientRect();
+      x = Math.max((cat && cat.width ? cat.left : r.right - 220) - w - 32, 12);
+      y = Math.min(Math.max(r.top + r.height / 2 - h / 2, 12), innerHeight - h - 12);
+    };
     const loop = () => {
-      cx += (x - cx) * 0.16; cy += (y - cy) * 0.16;
-      preview.style.translate = `${cx - preview.offsetWidth / 2}px ${cy - preview.offsetHeight / 2}px`;
+      if (row) target();
+      cx += (x - cx) * 0.18; cy += (y - cy) * 0.18;
+      preview.style.translate = `${cx}px ${cy}px`;
       raf = requestAnimationFrame(loop);
     };
-    ul.addEventListener('mousemove', e => { x = e.clientX + 40; y = e.clientY; });
     ul.addEventListener('mouseover', e => {
       const btn = e.target.closest('.project__btn');
       if (!btn) return;
       const i = +btn.dataset.index;
       if (i !== current || !inner.innerHTML) { inner.innerHTML = media(projects[i], i); current = i; }
-      if (!raf) { cx = x; cy = y; loop(); }
+      row = btn;
+      if (!raf) { target(); cx = x; cy = y; loop(); }
       preview.classList.add('is-on');
     });
     ul.addEventListener('mouseleave', () => {
       preview.classList.remove('is-on');
       cancelAnimationFrame(raf); raf = null;
-      current = -1; inner.innerHTML = '';
+      current = -1; row = null; inner.innerHTML = '';
     });
   }
 
-  /* ---------- Modal detail proyek ---------- */
-  const modal = $('#modal');
-  let lastFocus = null, modalIndex = -1;
-  function openModal(i) {
-    const pr = projects[i];
-    if (!pr) return;
-    if (!modal.classList.contains('is-open')) lastFocus = document.activeElement;
-    modalIndex = i;
-    renderGallery(pr, i);
-    $('#modalMeta').innerHTML = [tr(pr.category), pr.org, pr.year].filter(Boolean).map(esc).join('<span>/</span>');
-    $('#modalTitle').textContent = pr.title;
-    const team = tr(pr.team);
-    $('#modalTeam').textContent = pr.collaboration || team ? [pr.collaboration ? '✦ ' + ui('collab_badge') : '', team].filter(Boolean).join(' — ') : '';
-    $('#modalDesc').textContent = tr(pr.description);
-    $('#modalTags').innerHTML = (pr.tags || []).map(t => `<span class="chip">${esc(t)}</span>`).join('');
-    const actions = [];
-    if (safeUrl(pr.url)) actions.push(`<a class="btn btn--green btn--sm" href="${esc(pr.url)}" target="_blank" rel="noopener">${esc(ui('project_live'))} <span>↗</span></a>`);
-    if (safeUrl(pr.repo)) actions.push(`<a class="btn btn--ghost btn--sm" href="${esc(pr.repo)}" target="_blank" rel="noopener">${esc(ui('project_code'))} <span>↗</span></a>`);
-    $('#modalActions').innerHTML = actions.join('');
-    $('#modalActions').hidden = !actions.length;
-    const vis = visibleProjects(), pos = vis.indexOf(i);
-    $('#modalCount').textContent = vis.length > 1 ? `${pos + 1} / ${vis.length}` : '';
-    $$('.pager', modal).forEach(b => { b.hidden = vis.length < 2; });
-    $('.modal__panel', modal).scrollTop = 0;
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('modal-open');
-    $('.modal__close', modal).focus({ preventScroll: true });
-  }
-  modal.addEventListener('click', e => {
-    const step = e.target.closest('[data-step]');
-    if (!step) return;
-    const vis = visibleProjects(), pos = vis.indexOf(modalIndex);
-    openModal(vis[(pos + +step.dataset.step + vis.length) % vis.length]);
-  });
-
-  /* Galeri foto proyek (geser / tombol / titik) */
-  const track = $('#galleryTrack'), gal = $('#modalMedia');
-  function renderGallery(pr, i) {
-    const photos = photosOf(pr);
-    track.innerHTML = photos.length
-      ? photos.map((src, n) => `<div class="gallery__slide"><img src="${esc(src)}" alt="${esc(pr.title)} — ${n + 1}" ${n ? 'loading="lazy"' : ''}></div>`).join('')
-      : `<div class="gallery__slide gallery__slide--cover">${media(pr, i)}</div>`;
-    $('#galleryDots').innerHTML = photos.map((_, n) => `<button type="button" data-dot="${n}" aria-label="${n + 1}"></button>`).join('');
-    gal.classList.toggle('is-single', photos.length < 2);
-    track.scrollLeft = 0;
-    updateGallery();
-  }
-  function galIndex() { return Math.round(track.scrollLeft / (track.clientWidth || 1)); }
-  function updateGallery() {
-    const n = track.children.length, idx = galIndex();
-    $$('#galleryDots button').forEach((d, k) => d.classList.toggle('is-active', k === idx));
-    $('[data-gal="-1"]', gal).disabled = idx <= 0;
-    $('[data-gal="1"]', gal).disabled = idx >= n - 1;
-  }
-  const goTo = k => track.scrollTo({ left: k * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
-  track.addEventListener('scroll', () => requestAnimationFrame(updateGallery), { passive: true });
-  gal.addEventListener('click', e => {
-    const nav = e.target.closest('[data-gal]'), dot = e.target.closest('[data-dot]');
-    if (nav) goTo(galIndex() + +nav.dataset.gal);
-    if (dot) goTo(+dot.dataset.dot);
-  });
-
-  function closeModal() {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('modal-open');
-    if (lastFocus) lastFocus.focus({ preventScroll: true });
-  }
-  modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { if (modal.classList.contains('is-open')) closeModal(); else closeMenu(); }
-    if (!modal.classList.contains('is-open')) return;
-    if (e.key === 'ArrowRight') goTo(galIndex() + 1);
-    if (e.key === 'ArrowLeft') goTo(galIndex() - 1);
-  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
   /* ---------- Pengalaman, organisasi, pendidikan ---------- */
   function renderExperience(shown) {
@@ -674,17 +626,12 @@
       $('.is-invalid', form)?.focus();
       return;
     }
-    btn.disabled = true; note.textContent = ui('form_sending');
-    try {
-      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      const json = await res.json();
-      if (!res.ok) throw new Error(json.error);
-      form.reset();
-      note.textContent = ui('form_ok');
-    } catch (err) {
-      note.textContent = err.message || ui('form_err');
-      note.classList.add('is-err');
-    } finally { btn.disabled = false; }
+    // Situs statis (GitHub Pages): buka aplikasi email dengan pesan yang sudah terisi
+    const to = data.profile?.email || '';
+    const subject = `Portfolio — ${body.name.trim()}`;
+    const text = `${body.message.trim()}\n\n${body.name.trim()} · ${body.email.trim()}`;
+    location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    note.textContent = ui('form_ok');
   });
   $('#contactForm').addEventListener('input', e => e.target.classList.remove('is-invalid'));
 

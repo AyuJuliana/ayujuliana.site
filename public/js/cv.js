@@ -32,7 +32,7 @@
   };
   const host = u => { try { return new URL(u).host.replace(/^www\./, '') + new URL(u).pathname.replace(/\/$/, ''); } catch { return u; } };
 
-  fetch('/api/portfolio').then(r => r.json()).then(json => {
+  fetch('data/portfolio.json', { cache: 'no-cache' }).then(r => r.json()).then(json => {
     data = json;
     const codes = (data.settings?.languages || []).map(l => l.code);
     lang = [params.get('lang'), data.settings?.defaultLang, codes[0], 'en'].find(c => c && (codes.includes(c) || !codes.length));
@@ -69,7 +69,7 @@
     $('#tip').textContent = ui('cv_tip');
     const back = $('#back');
     back.textContent = ui('cv_back');
-    back.href = `/?lang=${encodeURIComponent(lang)}${role ? '&role=' + encodeURIComponent(role.slug || role.id) : ''}`;
+    back.href = `index.html?lang=${encodeURIComponent(lang)}${role ? '&role=' + encodeURIComponent(role.slug || role.id) : ''}`;
 
     const headline = role ? (tr(role.headline) || tr(role.name)) : tr(p.role);
     document.title = `CV — ${p.name || ''}${headline ? ' — ' + headline : ''}`;
