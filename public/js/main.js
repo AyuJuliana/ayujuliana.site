@@ -119,6 +119,12 @@
       p.image = at(dir, p.image);
       p.images = (p.images || []).map(f => at(dir, f));
     });
+    (d.organizations || []).forEach(o => {
+      const dir = `images/organizations/${String(o.id).replace(/^o-/, '')}`;
+      o.photos = (o.images || []).map(x => typeof x === 'string' ? { src: at(dir, x) } : { src: at(dir, x.file), caption: x.caption });
+      o.images = o.photos.map(x => x.src);
+      o.logo = at(dir, o.logo);
+    });
     const pr = d.profile || {};
     pr.avatar = at('images', pr.avatar);
     pr.aboutPhoto = at('images', pr.aboutPhoto);
@@ -484,10 +490,21 @@
     }), main.length);
     const orgs = shown('organizations') ? (data.organizations || []) : [];
     $('#orgWrap').hidden = !orgs.length;
+    // Organisasi: baris seperti pengalaman, dengan foto kecil di bawah nama organisasi
+    orgList = orgs;
     renderTimeline($('#organizations'), orgs, o => ({
-      when: `${esc(fmtMonth(o.start))} — ${o.end ? esc(fmtMonth(o.end)) : present}`,
-      title: tr(o.role), sub: o.company, desc: tr(o.description)
+      when: `${esc(fmtMonth(o.start))} — ${o.end ? esc(fmtMonth(o.end)) : present}${orgLogo(o)}`,
+      title: tr(o.role), sub: o.company, desc: tr(o.description), media: orgPhotos(o)
     }));
+    // seluruh baris bisa diklik → detail mengambang
+    $$('#organizations .exp__item').forEach((li, i) => {
+      li.classList.add('is-clickable');
+      li.dataset.org = i;
+      li.tabIndex = 0;
+      li.setAttribute('role', 'button');
+      li.setAttribute('aria-haspopup', 'dialog');
+      li.children[1].insertAdjacentHTML('beforeend', `<span class="org__more">${esc(ui('org_details') || 'Details')} →</span>`);
+    });
     const edu = shown('education') ? (data.education || []) : [];
     $('#eduWrap').hidden = !edu.length;
     renderTimeline($('#education'), edu, e => ({
@@ -495,6 +512,87 @@
       title: tr(e.degree), sub: e.school, desc: tr(e.description), extra: e.gpa ? `<span class="exp__gpa">GPA ${esc(e.gpa)}</span>` : ''
     }));
   }
+
+  // Foto organisasi: deretan foto kecil, klik untuk melihat ukuran penuh
+  function orgPhotos(o) {
+    const photos = (o.images || []).filter(Boolean);
+    if (!photos.length) return '';
+    return `<div class="org__photos">${photos.map(src =>
+      `<span><img src="${esc(src)}" alt="${esc(o.company || '')}" loading="lazy"></span>`).join('')}</div>`;
+  }
+
+  // Logo organisasi (atau singkatannya kalau belum ada file logo)
+  function orgLogo(o) {
+    if (o.logo) return `<span class="org__logo"><img src="${esc(o.logo)}" alt="${esc(o.company || '')}" loading="lazy"></span>`;
+    const name = String(o.company || '').split('—')[0];
+    const abbr = o.short || name.split(/\s+/).filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join('').slice(0, 4);
+    return abbr ? `<span class="org__logo org__logo--text">${esc(abbr)}</span>` : '';
+  }
+
+  /* ---------- Detail organisasi (dialog mengambang) ---------- */
+  let orgList = [];
+  const orgModal = $('#orgModal');
+  function openOrg(i) {
+    const o = orgList[i];
+    if (!o) return;
+    const present = esc(ui('present'));
+    const photos = (o.photos || []).filter(x => x.src);
+    const points = String(tr(o.description) || '').split('\n').map(x => x.trim()).filter(Boolean);
+    const details = String(tr(o.details) || '').split('\n').map(x => x.trim()).filter(Boolean);
+    $('#orgModalBody').innerHTML = `
+      ${photos.length ? `<div class="omodal__slider">
+        <div class="omodal__media">${photos.map((x, k) =>
+          `<figure><img src="${esc(x.src)}" alt="${esc(tr(x.caption) || `${o.company || ''} ${k + 1}`)}">${tr(x.caption) ? `<figcaption>${esc(tr(x.caption))}</figcaption>` : ''}</figure>`).join('')}</div>
+        ${photos.length > 1 ? `
+        <button class="omodal__nav omodal__nav--prev" type="button" data-step="-1" aria-label="Previous photo">‹</button>
+        <button class="omodal__nav omodal__nav--next" type="button" data-step="1" aria-label="Next photo">›</button>
+        <div class="omodal__dots">${photos.map((_, k) => `<button type="button" data-go="${k}" aria-label="${k + 1} / ${photos.length}"${k ? '' : ' class="is-on"'}></button>`).join('')}<span class="mono">1 / ${photos.length}</span></div>` : ''}
+      </div>` : ''}
+      <div class="omodal__text">
+        <div class="omodal__head">
+          ${orgLogo(o)}
+          <div>
+            <div class="omodal__when mono">${esc(fmtMonth(o.start))} — ${o.end ? esc(fmtMonth(o.end)) : present}</div>
+            <h3 class="omodal__title" id="orgModalTitle">${esc(tr(o.role))}</h3>
+            ${o.company ? `<div class="omodal__org">${esc(o.company)}</div>` : ''}
+          </div>
+        </div>
+        ${details.map(p => `<p>${esc(p)}</p>`).join('')}
+        ${points.length ? `<h4>${esc(ui('org_did') || 'What I did')}</h4><ul class="omodal__list">${points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+      </div>`;
+    document.body.classList.add('modal-open');
+    orgModal.showModal();
+    $('.omodal__media', orgModal)?.scrollTo(0, 0);
+  }
+  // Geser foto: tombol ‹ ›, titik, dan penanda "1 / 2" mengikuti posisi geser
+  orgModal.addEventListener('click', e => {
+    const track = $('.omodal__media', orgModal);
+    const btn = e.target.closest('[data-step], [data-go]');
+    if (!track || !btn) return;
+    const w = track.clientWidth, cur = Math.round(track.scrollLeft / w), n = track.children.length;
+    const next = btn.dataset.go != null ? +btn.dataset.go : (cur + +btn.dataset.step + n) % n;
+    track.scrollTo({ left: next * w, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+  orgModal.addEventListener('scroll', e => {
+    const track = e.target;
+    if (!track.classList?.contains('omodal__media')) return;
+    const i = Math.round(track.scrollLeft / track.clientWidth);
+    $$('.omodal__dots button', orgModal).forEach((b, k) => b.classList.toggle('is-on', k === i));
+    const label = $('.omodal__dots span', orgModal);
+    if (label) label.textContent = `${i + 1} / ${track.children.length}`;
+  }, true);
+  function closeOrg() { orgModal.close(); }
+  orgModal.addEventListener('close', () => document.body.classList.remove('modal-open'));
+  $('#orgModalClose').addEventListener('click', closeOrg);
+  orgModal.addEventListener('click', e => { if (e.target === orgModal) closeOrg(); });   // klik di luar panel
+  $('#organizations').addEventListener('click', e => {
+    const li = e.target.closest('[data-org]');
+    if (li) openOrg(+li.dataset.org);
+  });
+  $('#organizations').addEventListener('keydown', e => {
+    const li = e.target.closest('[data-org]');
+    if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openOrg(+li.dataset.org); }
+  });
 
   // Pengalaman → preview proyek terkait (field "project" di data)
   function expMedia(e) {
@@ -718,29 +816,4 @@
     menu.setAttribute('aria-hidden', !open);
   });
   menu.addEventListener('click', e => { if (e.target.closest('a')) closeMenu(); });
-
-  /* ---------- Kursor kustom: titik kecil + cincin tipis ---------- */
-  if (finePointer && !reduceMotion) {
-    document.body.classList.add('has-cursor');
-    const cursor = $('.cursor'), label = $('.cursor__label');
-    let mx = -100, my = -100, cx = mx, cy = my;
-    addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.classList.remove('is-gone'); }, { passive: true });
-    document.addEventListener('mouseleave', () => cursor.classList.add('is-gone'));
-    (function loop() {
-      cx += (mx - cx) * 0.35; cy += (my - cy) * 0.35;
-      cursor.style.transform = `translate(${cx}px, ${cy}px)`;
-      requestAnimationFrame(loop);
-    })();
-    document.addEventListener('mouseover', e => {
-      if (e.target.closest('input, textarea, select')) { cursor.classList.add('is-gone'); return; }
-      cursor.classList.remove('is-gone');
-      const t = e.target.closest('[data-cursor], a, button, label');
-      const text = t && t.dataset.cursor;
-      cursor.classList.toggle('is-hover', Boolean(t) && !text);
-      cursor.classList.toggle('has-label', Boolean(text));
-      label.textContent = text || '';
-    });
-    addEventListener('mousedown', () => cursor.classList.add('is-down'));
-    addEventListener('mouseup', () => cursor.classList.remove('is-down'));
-  }
 })();

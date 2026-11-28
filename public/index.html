@@ -26,7 +26,6 @@
   </div>
 
   <!-- Kursor kustom (hanya desktop) -->
-  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
 
   <!-- Navigasi -->
   <header class="nav">
@@ -187,6 +186,12 @@
       </div>
     </section>
   </main>
+
+  <!-- Detail organisasi (muncul mengambang saat baris organisasi diklik) -->
+  <dialog class="omodal" id="orgModal" aria-labelledby="orgModalTitle">
+    <button class="omodal__close" type="button" id="orgModalClose" aria-label="Close">✕</button>
+    <div class="omodal__body" id="orgModalBody"></div>
+  </dialog>
 
   <footer class="footer">
     <span class="mono">© <span id="footYear"></span> <span data-bind="name"></span></span>

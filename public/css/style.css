@@ -1052,3 +1052,92 @@ a:hover .mf--back { translate: -2% -1%; }
 }
 .hero__social svg { width: 18px; height: 18px; }
 .hero__social:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* ---------- Organisasi: foto kecil di bawah nama organisasi ---------- */
+.org__photos { display: flex; gap: 8px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; }
+.org__photos::-webkit-scrollbar { display: none; }
+.org__photos span { flex: none; width: 132px; aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+.org__photos img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; transition: transform .6s var(--ease); }
+@media (max-width: 640px) { .org__photos span { width: 112px; } }
+
+/* baris organisasi yang bisa diklik */
+.exp__item.is-clickable { cursor: pointer; }
+.exp__item.is-clickable:hover .exp__role { color: var(--green); }
+.exp__item.is-clickable:hover .org__photos img { transform: scale(1.05); }
+.exp__item.is-clickable:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; border-radius: 8px; }
+.org__more { display: inline-block; margin-top: 12px; font-size: .85rem; color: var(--muted); transition: color .3s; }
+.exp__item.is-clickable:hover .org__more { color: var(--green); }
+
+/* dialog detail organisasi */
+body.modal-open { overflow: hidden; }
+.omodal {
+  width: min(720px, calc(100vw - 32px)); max-height: min(88vh, 900px); padding: 0; margin: auto;
+  border: 1px solid var(--line); border-radius: 24px; background: var(--bg-2); color: var(--ink);
+  box-shadow: 0 40px 100px -20px rgba(0,0,0,.8); overflow: hidden;
+}
+.omodal[open] { display: flex; flex-direction: column; animation: omodalIn .45s var(--ease); }
+.omodal::backdrop { background: rgba(8,5,14,.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+@keyframes omodalIn { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+.omodal__close {
+  position: absolute; top: 14px; right: 14px; z-index: 2; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.18); background: rgba(12,8,18,.65); color: var(--ink); font-size: 1rem;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background .3s, color .3s;
+}
+.omodal__close:hover { background: var(--ink); color: var(--bg); }
+.omodal__body { overflow-y: auto; }
+.omodal__media { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; background: var(--bg-3); }
+.omodal__media::-webkit-scrollbar { display: none; }
+.omodal__media figure { position: relative; flex: 0 0 100%; margin: 0; height: min(52vh, 460px); scroll-snap-align: start; background: #0a0710; }
+.omodal__media img { width: 100%; height: 100%; object-fit: contain; }
+.omodal__media figcaption {
+  position: absolute; left: 14px; bottom: 14px; max-width: calc(100% - 28px); padding: 6px 12px; border-radius: 99px;
+  font-size: .8rem; background: rgba(12,8,18,.72); border: 1px solid rgba(255,255,255,.14); color: var(--ink);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+}
+.omodal__hint { padding: 10px 28px 0; font-size: .72rem; color: var(--muted); }
+.omodal__text { padding: 24px 28px 32px; }
+.omodal__body > .omodal__text:first-child { padding-top: 32px; padding-right: 72px; }
+.omodal__when { font-size: .78rem; color: var(--muted); }
+.omodal__title { margin: 8px 0 0; font-family: var(--f-display); font-weight: 600; font-size: clamp(1.3rem, 2.4vw, 1.7rem); line-height: 1.25; }
+.omodal__org { margin-top: 6px; color: var(--lilac); }
+.omodal__text p { margin: 18px 0 0; color: color-mix(in srgb, var(--ink), var(--muted) 40%); line-height: 1.65; }
+.omodal__text h4 { margin: 24px 0 10px; font-size: .95rem; font-weight: 600; }
+.omodal__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; color: var(--muted); line-height: 1.6; }
+.omodal__list li { position: relative; padding-left: 18px; }
+.omodal__list li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--purple); }
+@media (max-width: 640px) {
+  .omodal { width: 100vw; max-height: 92vh; margin: auto 0 0; border-radius: 22px 22px 0 0; }
+  .omodal__text { padding: 20px 20px 28px; }
+}
+
+/* ---------- Logo organisasi ---------- */
+.org__logo {
+  display: grid; place-items: center; width: 52px; height: 52px; margin-top: 14px; border-radius: 50%;
+  background: #fff; overflow: hidden; border: 1px solid var(--line);
+}
+.org__logo img { width: 84%; height: 84%; object-fit: contain; }
+.org__logo--text {
+  background: var(--bg-3); color: var(--ink); font-family: var(--f-mono); font-size: .7rem; letter-spacing: .04em;
+}
+.omodal__head { display: flex; align-items: flex-start; gap: 16px; }
+.omodal__head .org__logo { flex: none; margin-top: 2px; width: 56px; height: 56px; }
+@media (max-width: 640px) {
+  .exp__when .org__logo { width: 40px; height: 40px; margin-top: 10px; }
+}
+
+/* ---------- Geser foto di detail organisasi ---------- */
+.omodal__slider { position: relative; }
+.omodal__nav {
+  position: absolute; top: calc(min(52vh, 460px) / 2); translate: 0 -50%; z-index: 2;
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; padding-bottom: 3px;
+  font-size: 1.6rem; line-height: 1; color: var(--ink); background: rgba(12,8,18,.65);
+  border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background .3s, color .3s;
+}
+.omodal__nav:hover { background: var(--ink); color: var(--bg); }
+.omodal__nav--prev { left: 14px; }
+.omodal__nav--next { right: 14px; }
+.omodal__dots { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 0 0; }
+.omodal__dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: rgba(244,239,252,.28); transition: width .3s, background .3s; }
+.omodal__dots button.is-on { width: 22px; background: var(--ink); }
+.omodal__dots span { margin-left: 8px; font-size: .72rem; color: var(--muted); }

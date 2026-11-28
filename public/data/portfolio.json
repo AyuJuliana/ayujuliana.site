@@ -114,7 +114,9 @@
       "story_category": "Kategori",
       "story_impact_short": "Dampak",
       "story_links": "Tautan",
-      "story_more": "Proyek lainnya"
+      "story_more": "Proyek lainnya",
+      "org_details": "Lihat detail",
+      "org_did": "Yang saya kerjakan"
     },
     "en": {
       "nav_about": "About",
@@ -198,7 +200,9 @@
       "story_category": "Category",
       "story_impact_short": "Impact",
       "story_links": "Links",
-      "story_more": "More work"
+      "story_more": "More work",
+      "org_details": "View details",
+      "org_did": "What I did"
     }
   },
   "profile": {
@@ -227,7 +231,6 @@
     },
     "timezone": "Asia/Makassar",
     "email": "ayujuliani349@gmail.com",
-    "phone": "+62 819-3919-7582",
     "avatar": "ayu.png",
     "resume": "",
     "available": true,
@@ -1019,6 +1022,28 @@
   ],
   "organizations": [
     {
+      "id": "o-hmif",
+      "role": {
+        "id": "Anggota Divisi Kesejahteraan Mahasiswa",
+        "en": "Member, Student Welfare Division"
+      },
+      "company": "Himpunan Mahasiswa Informatika — Universitas Udayana",
+      "start": "2023-01",
+      "end": "2025-12",
+      "description": {
+        "id": "Anggota Divisi Kesejahteraan Mahasiswa di Himpunan Mahasiswa Informatika.\nIkut menjalankan program kerja divisi untuk mendukung kesejahteraan mahasiswa Informatika.",
+        "en": "Member of the Student Welfare Division of the Informatics Student Association.\nHelped run the division's programs supporting the well-being of Informatics students."
+      },
+      "images": [],
+      "roles": [],
+      "details": {
+        "id": "",
+        "en": ""
+      },
+      "logo": "",
+      "short": "HMIF"
+    },
+    {
       "id": "o-webinar",
       "role": {
         "id": "Koordinator Acara",
@@ -1028,10 +1053,17 @@
       "start": "2024-07",
       "end": "2024-11",
       "description": {
-        "id": "Memimpin koordinasi webinar nasional: perencanaan, penjadwalan, komunikasi stakeholder, hingga evaluasi pasca-acara.",
-        "en": "Led the coordination of a national webinar: planning, scheduling, stakeholder communication, and post-event evaluation."
+        "id": "Memimpin koordinasi dan pelaksanaan webinar nasional: perencanaan acara, penjadwalan, dan operasional.\nMengelola komunikasi dengan stakeholder, keterlibatan peserta, dan kebutuhan logistik.\nMenjembatani kerja sama antarpanitia dan membantu evaluasi pasca-acara lewat feedback peserta.",
+        "en": "Led the coordination and delivery of a national webinar: event planning, scheduling, and operations.\nManaged stakeholder communication, participant engagement, and logistics.\nConnected the organizing committees and supported the post-event evaluation using participant feedback."
       },
-      "roles": []
+      "roles": [],
+      "images": [],
+      "details": {
+        "id": "",
+        "en": ""
+      },
+      "logo": "logo.png",
+      "short": "NIW"
     },
     {
       "id": "o-nomads",
@@ -1043,10 +1075,32 @@
       "start": "2023-10",
       "end": "2024-01",
       "description": {
-        "id": "Mengoordinasikan program komunitas end-to-end, membangun workflow otomatis dengan Zapier untuk pendaftaran dan notifikasi, serta menganalisis data survei peserta.",
-        "en": "Coordinated community programs end-to-end, built automated Zapier workflows for registration and notifications, and analyzed participant survey data."
+        "id": "Mengoordinasikan program komunitas dari awal sampai akhir: perencanaan acara, anggaran, timeline, dan koordinasi stakeholder.\nMembuat workflow otomatis dengan Zapier untuk pendaftaran peserta, pengumpulan data, dan notifikasi.\nMengolah data peserta dan survei untuk memantau keterlibatan dan memberi rekomendasi program berikutnya.",
+        "en": "Coordinated community programs end-to-end: event planning, budgeting, timelines, and stakeholder coordination.\nBuilt automated Zapier workflows for participant registration, data collection, and notifications.\nAnalyzed participant and survey data to track engagement and recommend improvements for future programs."
       },
-      "roles": []
+      "roles": [],
+      "images": [
+        {
+          "file": "1.jpg",
+          "caption": {
+            "id": "Perayaan ulang tahun Nomads bersama tim",
+            "en": "Celebrating Nomads' anniversary with the team"
+          }
+        },
+        {
+          "file": "2.jpg",
+          "caption": {
+            "id": "Sesi Nomads Skillshare bersama peserta dari berbagai negara",
+            "en": "A Nomads Skillshare session with people from around the world"
+          }
+        }
+      ],
+      "details": {
+        "id": "Nomads Giving Back & Nomads Skillshare adalah komunitas di Bali yang mempertemukan digital nomad dari berbagai negara dengan warga lokal untuk berbagi keterampilan dan menjalankan program sosial.\nSaya ikut menyiapkan dan menjalankan program-programnya, mulai dari sesi Skillshare online bersama peserta dari berbagai belahan dunia sampai acara langsung seperti perayaan ulang tahun Nomads.",
+        "en": "Nomads Giving Back & Nomads Skillshare is a Bali community that brings digital nomads from around the world together with locals to share skills and run social programs.\nI helped prepare and run its programs, from online Skillshare sessions with participants from all over the world to in-person events such as the Nomads anniversary celebration."
+      },
+      "logo": "logo.png",
+      "short": "NGB"
     }
   ],
   "education": [

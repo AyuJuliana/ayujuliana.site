@@ -26,6 +26,7 @@ portfolio/
 │   ├── images/
 │   │   ├── ayu.png            ★ Foto profil asli
 │   │   ├── ayu-cutout.png     ★ Foto profil tanpa latar (dipakai di bagian About)
+│   │   ├── organizations/     ★ Foto organisasi (hmif/, webinar/, nomads/)
 │   │   └── projects/          ★ Foto/screenshot proyek, satu folder per proyek
 │   │       ├── kilau/         1.jpg, 2.jpg
 │   │       ├── sahabat/       1.jpg
@@ -96,6 +97,36 @@ Kalau kamu tidak punya versi tanpa latar, hapus baris `"cutout": "ayu-cutout.png
 Proyek **tanpa foto** tetap tampil rapi: situs membuat preview tampilan sesuai kategorinya (dua iPhone, dashboard grafik, kotak deteksi objek, chat, atau halaman web).
 
 Tips screenshot yang bagus: ambil layar penuh aplikasi/website tanpa notifikasi; untuk iOS, ambil dari Simulator atau iPad dalam posisi landscape.
+
+---
+
+## Menambah foto organisasi
+
+1. Taruh foto di `public/images/organizations/<folder>/`:
+   - `hmif/` → Himpunan Mahasiswa Informatika
+   - `webinar/` → National Informatics Webinar
+   - `nomads/` → Nomads Giving Back & Nomads Skillshare
+2. Di `public/data/portfolio.json`, bagian `"organizations"`, isi `"images"` organisasinya:
+
+   ```json
+   "images": ["1.jpg", "2.jpg"],
+   ```
+
+   Foto tampil sebagai deretan foto kecil di bawah nama organisasi, dan besar di detail saat diklik.
+   Mau ada keterangan di bawah foto? Tulis seperti ini:
+
+   ```json
+   "images": [
+     { "file": "1.jpg", "caption": { "id": "Ulang tahun Nomads", "en": "Nomads anniversary" } },
+     "2.jpg"
+   ],
+   ```
+3. Penjelasan pekerjaan:
+   - `"description"`: poin-poin yang kamu kerjakan, satu poin per baris dengan `\n` di antaranya. Tampil di baris organisasi dan di detailnya.
+   - `"details"`: cerita yang lebih lengkap (latar belakang, acara yang kamu pegang, hasilnya). Hanya tampil di detail. Paragraf baru pakai `\n`.
+   - `"logo"`: nama file logo organisasi di folder yang sama (misalnya `"logo.png"`). Tampil bulat di bawah tanggal. Kalau kosong, yang tampil singkatan dari `"short"` (misalnya `"HMIF"`).
+   - Saat baris organisasi diklik, detail lengkapnya muncul mengambang di halaman yang sama (foto besar yang bisa digeser + cerita + poin pekerjaan).
+4. Organisasi baru: salin satu blok di `"organizations"`, beri `"id"` baru (misalnya `"o-bem"`), lalu buat folder `public/images/organizations/bem/`.
 
 ---
 
