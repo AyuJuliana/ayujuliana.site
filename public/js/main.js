@@ -715,12 +715,34 @@
       $('.is-invalid', form)?.focus();
       return;
     }
-    // Situs statis (GitHub Pages): buka aplikasi email dengan pesan yang sudah terisi
-    const to = data.profile?.email || '';
+    if (body.website) return;   // kolom jebakan untuk bot: manusia tidak mengisinya
     const subject = `Portfolio — ${body.name.trim()}`;
-    const text = `${body.message.trim()}\n\n${body.name.trim()} · ${body.email.trim()}`;
-    location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-    note.textContent = ui('form_ok');
+    const key = data.settings?.contactFormKey;
+    if (!key) {
+      // Tanpa key: buka aplikasi email pengunjung dengan pesan yang sudah terisi
+      const text = `${body.message.trim()}\n\n${body.name.trim()} · ${body.email.trim()}`;
+      location.href = `mailto:${data.profile?.email || ''}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+      return;
+    }
+    // Web3Forms: pesan langsung dikirim ke email pemilik situs
+    btn.disabled = true; note.textContent = ui('form_sending');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: key, subject, from_name: 'Portfolio website',
+          name: body.name.trim(), email: body.email.trim(), replyto: body.email.trim(), message: body.message.trim()
+        })
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || json.success === false) throw new Error(json.message || '');
+      form.reset();
+      note.textContent = ui('form_ok');
+    } catch {
+      note.innerHTML = `${esc(lang === 'id' ? 'Pesan belum terkirim. Coba lagi, atau email langsung ke' : 'The message could not be sent. Please try again, or email')} <a href="mailto:${esc(data.profile?.email || '')}">${esc(data.profile?.email || '')}</a>`;
+      note.classList.add('is-err');
+    } finally { btn.disabled = false; }
   });
   $('#contactForm').addEventListener('input', e => e.target.classList.remove('is-invalid'));
 

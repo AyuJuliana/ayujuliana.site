@@ -29,7 +29,8 @@
       "certifications": true,
       "skills": true,
       "contact": true
-    }
+    },
+    "contactFormKey": "65e1063b-1bc1-4e53-ad5f-317dcc9f59b2"
   },
   "ui": {
     "id": {
