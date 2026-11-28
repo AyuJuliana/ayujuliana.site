@@ -205,15 +205,13 @@
     "name": "Ni Komang Ayu Juliana",
     "heroName": "Ayu Juliana",
     "role": {
-      "id": "Data Scientist & Software Engineer",
-      "en": "Data Scientist & Software Engineer"
+      "id": "Machine Learning Engineer & iOS Developer",
+      "en": "Machine Learning Engineer & iOS Developer"
     },
     "roles": [
+      "Machine Learning Engineer",
       "Data Scientist",
-      "Software Engineer",
-      "iOS Developer",
-      "ML Engineer",
-      "QA Engineer"
+      "iOS Developer"
     ],
     "tagline": {
       "id": "Mengubah data menjadi insight, dan ide menjadi aplikasi yang bermakna.",
@@ -230,8 +228,8 @@
     "timezone": "Asia/Makassar",
     "email": "ayujuliani349@gmail.com",
     "phone": "+62 819-3919-7582",
-    "avatar": "",
-    "resume": "https://docs.google.com/document/d/1DNAI2TO38kZqxMjc3s6s25DISTmVPyz1BQXku0A4bD4/edit?usp=sharing",
+    "avatar": "ayu.png",
+    "resume": "",
     "available": true,
     "socials": [
       {
@@ -275,6 +273,99 @@
     ]
   },
   "projects": [
+    {
+      "id": "p-terraloka",
+      "title": "Terraloka",
+      "category": {
+        "id": "iOS App",
+        "en": "iOS App"
+      },
+      "year": "2026",
+      "org": "Apple Developer Academy",
+      "description": {
+        "id": "Aplikasi iOS yang mendeteksi mikroorganisme tanah secara langsung lewat iPhone yang dipasang di mikroskop. Model RF-DETR 23 kelas mencapai *94.2% mAP@50*, sehingga uji kehidupan tanah bisa dilakukan di lapangan dalam hitungan menit.",
+        "en": "An iOS app that detects soil microorganisms live through an iPhone mounted on a microscope. A 23-class RF-DETR model reaches *94.2% mAP@50*, so soil-life testing can be done in the field in minutes."
+      },
+      "team": {
+        "id": "Tim lintas fungsi, Apple Developer Academy",
+        "en": "Cross-functional team, Apple Developer Academy"
+      },
+      "image": "",
+      "url": "https://testflight.apple.com/join/GFhrDbtZ",
+      "repo": "",
+      "tags": [
+        "Swift",
+        "SwiftUI",
+        "RF-DETR",
+        "Object Detection",
+        "Transfer Learning",
+        "Supabase",
+        "PostgreSQL"
+      ],
+      "featured": true,
+      "collaboration": true,
+      "roles": [],
+      "background": {
+        "id": "Menguji kehidupan di dalam tanah (protista, nematoda, rotifera) biasanya harus lewat laboratorium dan butuh waktu berminggu-minggu. Terraloka ingin membawa pengujian itu langsung ke lahan pertanian: cukup iPhone yang dipasang di mikroskop.",
+        "en": "Testing the life inside soil (protists, nematodes, rotifers) usually needs a lab and takes weeks. Terraloka brings that testing straight to the farm: all it takes is an iPhone mounted on a microscope."
+      },
+      "contribution": {
+        "id": "Melatih detektor objek 23 kelas dengan RF-DETR, memakai transfer learning dari bobot pralatih COCO\nMenyusun dan menyeimbangkan dataset (1.900+ train / 235 val / 226 test gambar)\nMembuat 2.300+ gambar sintetis untuk kelas yang kurang data, seperti Amoeba, Euglena, Ceratium, dan Frontonia\nMenambahkan gambar kosong (null) untuk menekan false positive pada gambar mikroskop tanpa objek\nMerancang skema dan view Supabase (PostgreSQL) yang merangkum jumlah mikroorganisme per sampel untuk dasbor pengelola lahan",
+        "en": "Trained a 23-class object detector with RF-DETR, using transfer learning from COCO-pretrained weights\nBuilt and balanced the dataset (1,900+ train / 235 val / 226 test images)\nGenerated 2,300+ synthetic images for under-represented classes such as Amoeba, Euglena, Ceratium and Frontonia\nAdded null images to cut false positives on empty microscope images\nDesigned the Supabase (PostgreSQL) schema and views that aggregate per-sample microorganism counts for the farm-manager dashboard"
+      },
+      "impact": {
+        "id": "*94.2% mAP@50* pada 23 kelas mikroorganisme\nUji kehidupan tanah dari berminggu-minggu di lab menjadi hitungan menit di lapangan\nFalse positive berkurang: sebelumnya muncul di 7 dari 15 gambar mikroskop kosong",
+        "en": "*94.2% mAP@50* across 23 microorganism classes\nSoil-life testing cut from weeks in a lab to minutes in the field\nFewer false positives, which had fired on 7 of 15 empty microscope images"
+      },
+      "images": []
+    },
+    {
+      "id": "p-kilau",
+      "title": "Kilau",
+      "category": {
+        "id": "iOS App",
+        "en": "iOS App"
+      },
+      "year": "2026",
+      "org": "Apple Developer Academy",
+      "description": {
+        "id": "Aplikasi iOS untuk mendesain cincin secara 3D: memilih band dan batu permata, mencobanya di model tangan, mengatur ukuran, lalu mengekspor lembar pesanan sebagai PDF. *Sudah tersedia di App Store.*",
+        "en": "An iOS app for designing rings in 3D: choose a band and gems, try it on a hand model, set the size, and export an order sheet as PDF. *Available on the App Store.*"
+      },
+      "team": {
+        "id": "Tim lintas fungsi, Apple Developer Academy",
+        "en": "Cross-functional team, Apple Developer Academy"
+      },
+      "image": "",
+      "url": "https://apps.apple.com/id/app/kilau/id6802640451",
+      "repo": "",
+      "tags": [
+        "Swift",
+        "SwiftUI",
+        "Supabase",
+        "SwiftData",
+        "Codable"
+      ],
+      "featured": true,
+      "collaboration": true,
+      "roles": [],
+      "background": {
+        "id": "Memesan perhiasan custom biasanya sulit karena pembeli tidak bisa membayangkan hasil akhirnya. Kilau membantu pengguna merancang cincin sendiri dalam 3D dan langsung mendapatkan lembar pesanan yang jelas.",
+        "en": "Ordering custom jewelry is hard because buyers cannot picture the final piece. Kilau lets people design their own ring in 3D and get a clear order sheet right away."
+      },
+      "contribution": {
+        "id": "Ikut membangun alur desain cincin: memilih band dan batu, menempatkannya di model tangan, mengatur ukuran, dan ekspor PDF\nMenghubungkan aplikasi dengan backend Supabase untuk pustaka aset 3D (data aset, path storage, dan thumbnail)\nMemetakan data ke model Codable dan menyimpan desain pengguna secara lokal dengan SwiftData",
+        "en": "Helped build the ring design flow: picking bands and gems, placing them on a hand model, sizing, and PDF export\nConnected the app to a Supabase backend for the 3D asset library (asset records, storage and thumbnail paths)\nMapped the data to Codable models and persisted user designs locally with SwiftData"
+      },
+      "impact": {
+        "id": "Dirilis di *App Store*",
+        "en": "Released on the *App Store*"
+      },
+      "images": [
+        "1.jpg",
+        "2.jpg"
+      ]
+    },
     {
       "id": "p-gestify",
       "title": "Gestify",
@@ -342,7 +433,7 @@
         "en": "GoTo Data Science & Engineering team"
       },
       "image": "",
-      "url": "",
+      "url": "https://sahabat-ai.com/",
       "repo": "",
       "tags": [
         "LLM Evaluation",
@@ -368,7 +459,9 @@
         "id": "Membantu LLM Indonesia memahami bahasa Bali dengan lebih akurat\nDataset benchmark multibahasa untuk mengukur kualitas model\nBerkontribusi pada AI open-source yang relevan untuk pengguna Indonesia",
         "en": "Helped an Indonesian LLM understand Balinese more accurately\nMultilingual benchmark datasets to measure model quality\nContributed to open-source AI that's relevant for Indonesian users"
       },
-      "images": []
+      "images": [
+        "1.jpg"
+      ]
     },
     {
       "id": "p-medisight",
@@ -434,7 +527,7 @@
         "en": "Team Leader & Web Developer"
       },
       "image": "",
-      "url": "",
+      "url": "https://datafkanalysis.streamlit.app/",
       "repo": "",
       "tags": [
         "Python",
@@ -528,7 +621,7 @@
         "en": ""
       },
       "image": "",
-      "url": "",
+      "url": "https://ecommercead.streamlit.app/",
       "repo": "https://github.com/AyuJuliana/AnalisisData",
       "tags": [
         "Python",
@@ -576,7 +669,7 @@
       },
       "image": "",
       "url": "",
-      "repo": "",
+      "repo": "https://github.com/OddDuckkk/Tomato-Detection-App",
       "tags": [
         "YOLOv8",
         "Computer Vision",
@@ -622,7 +715,7 @@
       },
       "image": "",
       "url": "",
-      "repo": "",
+      "repo": "https://github.com/LegalistaHD/GASKEUN_TEAM",
       "tags": [
         "Streamlit",
         "Python",
@@ -710,7 +803,7 @@
         "en": ""
       },
       "image": "",
-      "url": "",
+      "url": "https://alt-head-checker-app.vercel.app/",
       "repo": "https://github.com/AyuJuliana/AltHead-Checker.app",
       "tags": [
         "HTML",
@@ -736,7 +829,57 @@
         "id": "Pengecekan aksesibilitas dasar jadi lebih cepat\nMembantu QA dan SEO sebelum halaman dirilis",
         "en": "Faster basic accessibility checks\nSupports QA and SEO before a page goes live"
       },
-      "images": []
+      "images": [
+        "1.jpg"
+      ]
+    },
+    {
+      "id": "p-timedoor-qa",
+      "title": "Client Website QA — Timedoor",
+      "category": {
+        "id": "Web App",
+        "en": "Web App"
+      },
+      "year": "2024",
+      "org": "Timedoor Indonesia",
+      "description": {
+        "id": "Pengujian manual, eksploratif, dan regresi untuk 4 website klien: The Grey Scale dan Samurai Rekrutmen (Laravel), serta Solid Surf House dan Apindo (WordPress).",
+        "en": "Manual, exploratory, and regression testing for 4 client websites: The Grey Scale and Samurai Recruitment (Laravel), plus Solid Surf House and Apindo (WordPress)."
+      },
+      "team": {
+        "id": "Web Quality Assurance Intern",
+        "en": "Web Quality Assurance Intern"
+      },
+      "image": "",
+      "url": "",
+      "repo": "",
+      "tags": [
+        "Manual Testing",
+        "Exploratory Testing",
+        "Regression Testing",
+        "Test Case Design",
+        "Laravel",
+        "WordPress"
+      ],
+      "featured": false,
+      "collaboration": true,
+      "roles": [],
+      "background": {
+        "id": "Di Timedoor Indonesia saya bertugas memastikan website klien berjalan sesuai PRD dan desain UI sebelum dirilis, di berbagai peran pengguna, perangkat, dan browser.",
+        "en": "At Timedoor Indonesia I made sure client websites matched the PRD and UI designs before release, across user roles, devices, and browsers."
+      },
+      "contribution": {
+        "id": "The Grey Scale (tgsleadership.com): pengujian fungsional, eksploratif, dan regresi pada aplikasi Laravel untuk menilai kemampuan kepemimpinan\nSamurai Rekrutmen (samurairekrutmen.id): test case untuk pencarian kerja, interaksi pengguna, dan fitur admin\nSolid Surf House (solidsurfhouse.com): pengujian navigasi, konten, form, dan responsif di berbagai ukuran layar\nApindo (apindo.or.id): pengujian manual dan eksploratif untuk fungsi, navigasi, form, dan konsistensi UI\nMendokumentasikan bug dengan langkah reproduksi serta hasil yang diharapkan vs. aktual, lalu memverifikasi perbaikannya bersama developer",
+        "en": "The Grey Scale (tgsleadership.com): functional, exploratory, and regression testing on a Laravel app for assessing leadership skills\nSamurai Recruitment (samurairekrutmen.id): test cases for job search, user interactions, and admin features\nSolid Surf House (solidsurfhouse.com): navigation, content, form, and responsive testing across screen sizes\nApindo (apindo.or.id): manual and exploratory testing of functionality, navigation, forms, and UI consistency\nDocumented bugs with reproduction steps and expected vs. actual results, then verified fixes with the developers"
+      },
+      "impact": {
+        "id": "4 website klien diuji dan dirilis",
+        "en": "4 client websites tested and released"
+      },
+      "images": [
+        "1.jpg",
+        "2.jpg"
+      ]
     },
     {
       "id": "p-laravel",
@@ -928,7 +1071,7 @@
       },
       "issuer": "Bangkit Academy (Google, GoTo, Traveloka)",
       "date": "2024-12",
-      "url": "",
+      "url": "https://drive.google.com/file/d/1mP0claGyhqsm-GY49-hVxDMGdjkQdPaO/view",
       "image": "",
       "roles": [
         "ds"
@@ -943,7 +1086,7 @@
       },
       "issuer": "VINIX7",
       "date": "2025-05",
-      "url": "",
+      "url": "https://drive.google.com/file/d/1eUyGbws_AhmfcvHLk08obIliWHrbWSr_/view?usp=sharing",
       "image": "",
       "roles": [
         "ds"
@@ -989,11 +1132,24 @@
       },
       "issuer": "Universitas Udayana",
       "date": "2023-11",
-      "url": "",
+      "url": "https://drive.google.com/file/d/1fM051cSTZHYQ-QodI_4ctB7T2jKx46jO/view?usp=sharing",
       "image": "",
       "roles": [
         "ds"
       ]
+    },
+    {
+      "id": "c-aws",
+      "kind": "cert",
+      "name": {
+        "id": "AWS Cloud Foundations (96.40) & Cloud Architecting (95.77)",
+        "en": "AWS Cloud Foundations (96.40) & Cloud Architecting (95.77)"
+      },
+      "issuer": "Digitalent KOMINFO × AWS Academy",
+      "date": "2024-03",
+      "url": "https://drive.google.com/file/d/1fFXNe_QzswCfHncoLCAlcU0GtPf7tfMy/view?usp=sharing",
+      "image": "",
+      "roles": []
     }
   ],
   "skills": [
@@ -1288,60 +1444,5 @@
       "roles": []
     }
   ],
-  "roles": [
-    {
-      "id": "ds",
-      "slug": "data-science",
-      "icon": "📊",
-      "name": {
-        "id": "Data Science",
-        "en": "Data Science"
-      },
-      "headline": {
-        "id": "Data Scientist & ML Engineer",
-        "en": "Data Scientist & ML Engineer"
-      },
-      "summary": {
-        "id": "Lulusan Informatika (IPK 3.97) dengan pengalaman langsung di *Data Science*, *Data Analytics*, dan *Machine Learning* lewat magang di GoTo, VINIX7, dan Bangkit Academy. Terbiasa dengan pengumpulan & pembersihan data, EDA, analisis statistik, visualisasi, anotasi dataset multibahasa, evaluasi LLM, hingga membangun model ML. Senang memakai data dan AI untuk menyelesaikan masalah nyata.",
-        "en": "Informatics graduate (GPA 3.97) with hands-on experience in *Data Science*, *Data Analytics*, and *Machine Learning* through internships at GoTo, VINIX7, and Bangkit Academy. Experienced in data collection & cleaning, EDA, statistical analysis, visualization, multilingual dataset annotation, LLM evaluation, and building ML models. Passionate about using data and AI to solve real-world problems."
-      },
-      "cv": ""
-    },
-    {
-      "id": "swe",
-      "slug": "software-engineering",
-      "icon": "💻",
-      "name": {
-        "id": "Software Engineering",
-        "en": "Software Engineering"
-      },
-      "headline": {
-        "id": "Software Engineer & iOS Developer",
-        "en": "Software Engineer & iOS Developer"
-      },
-      "summary": {
-        "id": "Lulusan Informatika yang membangun aplikasi dari ide hingga rilis — mulai dari aplikasi *iOS* berbasis AI dengan Swift & SwiftUI di Apple Developer Academy, aplikasi web dengan Laravel & Streamlit, hingga aplikasi mobile ber-machine learning. Terbiasa bekerja dalam tim lintas fungsi dengan *Agile* dan *Design Thinking*, serta peduli pada kualitas kode dan pengalaman pengguna.",
-        "en": "Informatics graduate who builds apps from idea to release — from AI-powered *iOS* apps with Swift & SwiftUI at the Apple Developer Academy, to web apps with Laravel & Streamlit and ML-powered mobile apps. Comfortable working in cross-functional teams using *Agile* and *Design Thinking*, with a strong focus on code quality and user experience."
-      },
-      "cv": ""
-    },
-    {
-      "id": "qa",
-      "slug": "quality-assurance",
-      "icon": "🧪",
-      "name": {
-        "id": "Quality Assurance",
-        "en": "Quality Assurance"
-      },
-      "headline": {
-        "id": "QA Engineer",
-        "en": "QA Engineer"
-      },
-      "summary": {
-        "id": "QA yang teliti dengan pengalaman *functional testing*, validasi data, dan *exploratory testing* di berbagai aplikasi web (Timedoor Indonesia), serta validasi & evaluasi output model AI di GoTo. Terbiasa menyusun test case terstruktur, menemukan akar masalah, menulis laporan bug yang jelas, dan bekerja erat dengan developer & desainer untuk meningkatkan *keandalan* produk.",
-        "en": "Detail-oriented QA with experience in *functional testing*, data validation, and *exploratory testing* across multiple web applications (Timedoor Indonesia), plus validating and evaluating AI model outputs at GoTo. Skilled at writing structured test cases, finding root causes, reporting bugs clearly, and working closely with developers & designers to improve product *reliability*."
-      },
-      "cv": ""
-    }
-  ]
+  "roles": []
 }

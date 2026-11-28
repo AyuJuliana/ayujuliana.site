@@ -1,0 +1,175 @@
+{
+  "_cara_edit": "Ubah teks di file ini lalu push. Link ditulis [Teks](https://alamat). Link yang alamatnya kosong, seperti [Website](), tidak ditampilkan sampai kamu isi alamatnya. **teks** = tebal.",
+  "name": "Ni Komang Ayu Juliana",
+  "contact": [
+    "+6281939197582",
+    "[ayujuliani349@gmail.com](mailto:ayujuliani349@gmail.com)",
+    "[linkedin.com/in/ayu-juliana](https://www.linkedin.com/in/ayu-juliana/)",
+    "[github.com/AyuJuliana](https://github.com/AyuJuliana)"
+  ],
+  "location": "Bali, Indonesia",
+  "sections": [
+    {
+      "title": "Summary",
+      "text": "Informatics fresh graduate with hands-on experience in Machine Learning, Deep Learning, Computer Vision, and Generative AI through internships and AI development projects. Proficient in Python, TensorFlow, scikit-learn, and data preprocessing, with experience developing, training, and evaluating ML models, including a MobileNetV2 model achieving 93% test accuracy and an RF-DETR object detection model achieving 94.2% mAP@50. Contributed to LLM development at GoTo and integrated AI models into mobile applications using Core ML and Vision. Strong analytical and problem-solving skills, with experience in model optimization, AI application development, and cross-functional collaboration."
+    },
+    {
+      "title": "Education",
+      "entries": [
+        {
+          "title": "Bachelor of Computer Science (Informatics), GPA: 3.97/4.00",
+          "place": "Bali",
+          "date": "August 2022 – May 2026",
+          "bullets": [
+            "Concentration in Text Mining and Natural Language Processing (NLP).",
+            "Final thesis: “Sentiment Analysis of Digital Bank User Reviews using the Bi-LSTM Method and GloVe Word Embedding”.",
+            "Relevant Coursework: Artificial Intelligence, Machine Learning, Software Engineering, Database Systems, Web-Based Programming, Object-Oriented Programming, Human-Computer Interaction, Information Systems, and Computer Networks."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Experience",
+      "entries": [
+        {
+          "title": "iOS Developer Intern, Apple Developer Academy @ BINUS Bali",
+          "place": "Bali",
+          "date": "March 2026 – Present",
+          "bullets": [
+            "Contributed to the development of 7+ iOS applications using Swift, SwiftUI, and Apple frameworks, including Core ML, Vision, RealityKit, MusicKit, and TipKit to build interactive features and integrate on-device machine learning capabilities.",
+            "Translated user requirements into functional application features through hands-on development, covering prototyping, implementation, testing, and debugging to ensure features worked as expected.",
+            "Collaborated with cross-functional international teams using Agile and Design Thinking, refining application features through technical discussions, team collaboration, and user feedback."
+          ]
+        },
+        {
+          "title": "Data Scientist Intern, GoTo",
+          "place": "Jakarta (Remote)",
+          "date": "March 2025 – Dec 2025",
+          "bullets": [
+            "Collected and cleaned ~2,500 Indonesian–Balinese samples and validated 5,000+ records against structured labeling protocols for Sahabat-AI, an open-source Indonesian LLM, producing a consistent regional-language training set [Website](https://sahabat-ai.com/).",
+            "Translated benchmark datasets into Balinese, generated contextual question–answer pairs, and manually evaluated LLM outputs to surface recurring regional-language error patterns that guided the next data collection priorities.",
+            "Collaborated with data scientists and ML engineers in agile sprints with daily standups and 1–2 weekly project syncs, translating evaluation findings into data requirements and reporting annotation progress and quality.",
+            "Supported data gathering for Dira Voice, GoTo's regional voice AI project, following the same validation standards used for LLM training data."
+          ]
+        },
+        {
+          "title": "Junior Data Scientist Intern, VINIX7",
+          "place": "Yogyakarta (Remote)",
+          "date": "March 2025 – Dec 2025",
+          "bullets": [
+            "Cleaned and standardized a dataset of 156 medical and health study programs across 90 universities in Indonesia using Python and Pandas, resolving mixed accreditation scales, duplicate university names, malformed tuition values and inconsistent location labels.",
+            "Built a visual Looker Studio dashboard on capacity, tuition (UKT) and additional fees, revealing that 62.2% of programs are public, 39.7% hold Unggul accreditation, and DKI Jakarta and Jawa Timur each offer ~2,200 seats.",
+            "Analyzed tuition versus additional-fee distributions, showing private programs' extra fees reach Rp400M+, and presented findings through reports and infographics for technical and non-technical audiences [Certificate](https://drive.google.com/file/d/1eUyGbws_AhmfcvHLk08obIliWHrbWSr_/view?usp=sharing)."
+          ]
+        },
+        {
+          "title": "Machine Learning Engineer Intern, [Bangkit Academy](https://contributors.bangkit.academy/home)",
+          "place": "Jakarta (Remote)",
+          "date": "August 2024 – Dec 2024",
+          "bullets": [
+            "Sourced, curated and preprocessed a wound image dataset covering 5 wound classes, cleaning mislabeled and low-quality images and standardizing image size and format for model training.",
+            "Benchmarked 3 transfer learning architectures (e.g., InceptionV3, ResNet50, MobileNetV2) in TensorFlow/Keras and selected MobileNetV2 for the best balance of accuracy and lightweight size for mobile deployment.",
+            "Led a 6-person cross-functional team (machine learning engineer, mobile developer, cloud computing) as Project Manager on the Medisight capstone, coordinating sprint planning, model delivery and app integration through deployment.",
+            "Ranked in the Best 50 of 600+ capstone projects and graduated with Distinction in the top 10% of the Machine Learning path [Certificate](https://drive.google.com/file/d/1mP0claGyhqsm-GY49-hVxDMGdjkQdPaO/view)."
+          ]
+        },
+        {
+          "title": "Web Quality Assurance Intern, Timedoor Indonesia",
+          "place": "Bali",
+          "date": "July 2024 – Oct 2024",
+          "bullets": [
+            "Tested 2 Laravel PHP web applications and 2 WordPress websites end-to-end across multiple user roles and devices, verifying role-based access, user flows, layout, responsiveness and SEO standards against the approved PRD and UI designs, and reported defects to developers through to resolution.",
+            "Designed and built AltHead Checker, an automated SEO checker for H1–H6 heading hierarchy and image alt attributes, after interviewing the QA team to map manual-checking bottlenecks against the company tester checklist.",
+            "Reduced checking time by 85–90% for headings (3–5 min to 45 s per page) and 78–80% for alt tags (9–10 min to 2 min per 20 images), and lowered the error rate from 15% to 3.5%, a 77% accuracy gain using AltHead Checker Website [Journal](https://ejournal1.unud.ac.id/index.php/jupita/article/view/1697)."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Program & Projects",
+      "entries": [
+        {
+          "title": "Terraloka iOS App",
+          "sub": "Apple Developer Academy Bali, 2026",
+          "bullets": [
+            "Trained a 23-class soil-microorganism object detector with RF-DETR, using transfer learning from COCO-pretrained weights, reaching 94.2% mAP@50. It detects protists, nematodes and rotifers live on an iPhone mounted on a microscope, cutting soil-life testing from weeks in a lab to minutes in the field.",
+            "Built and balanced the training dataset (1,900+ train / 235 val / 226 test images). I generated 2,300+ synthetic images for under-represented classes such as Amoeba, Euglena, Ceratium and Frontonia, and added null images to cut false positives, which had fired on 7 of 15 empty microscope images.",
+            "Designed the Supabase (PostgreSQL) schema and views that aggregate per-sample microorganism counts across farms, plots and samples for the farm-manager dashboard [TestFlight](https://testflight.apple.com/join/GFhrDbtZ)."
+          ]
+        },
+        {
+          "title": "Gestify iOS App",
+          "sub": "Apple Developer Academy Bali, 2026",
+          "bullets": [
+            "Developed a hands-free music control iOS application using Swift, SwiftUI, Vision, CoreML, CreateML frameworks for real-time hand pose and gesture recognition.",
+            "Integrated MusicKit with Apple Music to enable gesture-based playback controls, including play/pause, next, previous, and volume adjustment.",
+            "Implemented TipKit for interactive onboarding and Swift Concurrency for responsive real-time gesture interactions, collaborating within a cross-functional Agile team [GitHub](https://github.com/AyuJuliana/GestifyCH6)."
+          ]
+        },
+        {
+          "title": "Kilau – 3D Custom Jewelry Designer",
+          "sub": "Apple Developer Academy Bali, 2026",
+          "bullets": [
+            "Contributed to an iOS app for designing rings in 3D: choosing bands and gems, placing them on a hand model, sizing, and exporting an order sheet as PDF.",
+            "Worked with a Supabase backend for the 3D asset library (asset records with storage and thumbnail paths), mapped to Codable models, with SwiftData persisting user designs locally [App Store](https://apps.apple.com/id/app/kilau/id6802640451)."
+          ]
+        },
+        {
+          "title": "Academic Data Analysis and Recommendation System",
+          "sub": "VINIX7, 2026",
+          "bullets": [
+            "Built a Streamlit Cloud analytics app on 156 medical programs from 90 universities, combining EDA, statistical visualization and K-Means clustering to segment programs by cost, capacity and accreditation.",
+            "Developed a recommendation engine that matches users to faculties by budget and accreditation preferences, deployed as an interactive public dashboard [Website](https://datafkanalysis.streamlit.app/)."
+          ]
+        },
+        {
+          "title": "Medisight Mobile App",
+          "sub": "Bangkit Academy, 2024",
+          "bullets": [
+            "Trained a wound-classification model with transfer learning on MobileNetV2 in TensorFlow, reaching 93.5% validation and 93% test accuracy, and delivered it to the mobile team for in-app integration in a Best 50 of 600+ capstone.",
+            "Performed data preprocessing, augmentation, and model evaluation to enhance robustness and generalization on wound image datasets [GitHub](https://github.com/C242-PS086-MediSight)."
+          ]
+        },
+        {
+          "title": "E-Commerce Sales & Customer Behavior Analysis",
+          "sub": "Bangkit Academy, 2024",
+          "bullets": [
+            "Analyzed a public e-commerce dataset containing 99,441 customer records using Python, Pandas, NumPy, Matplotlib, and Seaborn to explore purchasing behavior and business performance [GitHub](https://github.com/AyuJuliana/AnalisisData).",
+            "Performed data cleaning, exploratory data analysis, and RFM segmentation to identify purchasing patterns and high-value customer segments.",
+            "Built and deployed an interactive Streamlit dashboard presenting sales metrics, payment trends, and customer insights to support data-driven exploration [Dashboard](https://ecommercead.streamlit.app/)."
+          ]
+        },
+        {
+          "title": "Tomato Detection Website",
+          "sub": "Udayana University, 2024",
+          "bullets": [
+            "Contributed to the development of a web-based tomato detection and classification system integrated with IoT devices and webcam-based image acquisition.",
+            "Integrated computer vision outputs generated by the YOLOv8 object detection model, enabling automated classification and identification of tomatoes from live camera feeds.",
+            "Supported the implementation of an end-to-end system combining IoT, computer vision, and web technologies for agricultural monitoring and decision support [GitHub](https://github.com/OddDuckkk/Tomato-Detection-App)."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Skills",
+      "items": [
+        "**Programming:** Python, SQL, Swift, Java, Javascript, C, C++, PHP (Laravel)",
+        "**AI & Generative AI:** Computer Vision, NLP, LLM evaluation, Core ML, Deep Learning, TensorFlow/Keras, Transfer Learning",
+        "**Data Processing:** Pandas, NumPy, SciPy, data preprocessing, EDA",
+        "**Tools:** Git/GitHub, Google Colab, Streamlit, Xcode, Supabase, AWS",
+        "**Soft Skills:** Analytical thinking, problem-solving, teamwork",
+        "**Languages:** Indonesian (Native), English (Professional Working Proficiency)"
+      ]
+    },
+    {
+      "title": "Certification & Publication",
+      "bulleted": true,
+      "items": [
+        "AWS Cloud Foundations (96.40) & AWS Cloud Architecting (95.77) — Digitalent KOMINFO, Mar 2024 [Certificate](https://drive.google.com/file/d/1fFXNe_QzswCfHncoLCAlcU0GtPf7tfMy/view?usp=sharing)",
+        "Publication [Journal]() — “Analisis Sentimen pada Ulasan Aplikasi myIM3 Menggunakan Multinomial Naive Bayes dengan TF-IDF”, Jurnal Nasional Teknologi Informasi dan Aplikasinya Vol. 2 No. 3, May 2024",
+        "Publication [Journal](https://ejournal1.unud.ac.id/index.php/jupita/article/view/1697) — “Implementasi Aplikasi AltHead Checker untuk Otomatisasi Pemeriksaan SEO pada Alt Tag Image dan Heading Tag”, Jurnal Pengabdian Informatika Vol. 4 No. 1, Nov 2025",
+        "Publication [Journal](https://ejournal2.unud.ac.id/index.php/jeliku/article/view/1925) — “Pemanfaatan Bi-LSTM dan GloVe dengan SMOTE untuk Menganalisis Sentimen Pengguna Bank Digital”, Jurnal Elektronik Ilmu Komputer Udayana Vol. 14 No. 4, May 2026"
+      ]
+    }
+  ]
+}
