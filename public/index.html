@@ -71,9 +71,12 @@
           <span class="hero__line"></span>
           <span class="hero__line hero__line--accent"></span>
         </h1>
-        <figure class="hero__photo" id="heroPhoto" hidden>
+        <figure class="hero__portrait" id="heroPhoto" hidden>
+          <span class="hp__glow" aria-hidden="true"></span>
+          <span class="hp__ring" aria-hidden="true"></span>
           <img alt="" id="heroPhotoImg">
-          <span class="hero__sticker" aria-hidden="true">✦</span>
+          <div class="hp__nodes" id="heroNodes"></div>
+          <div class="hp__chips" id="heroChips"></div>
         </figure>
       </div>
       <div class="hero__bottom">
@@ -128,9 +131,8 @@
         <h2 class="section__title reveal"><span data-i18n="work_title"></span><sup id="projectCount">0</sup></h2>
         <div class="filters reveal" id="filters" role="tablist"></div>
       </div>
-      <ul class="work__list" id="projects"></ul>
+      <ul class="work__grid" id="projects"></ul>
       <button class="more" type="button" data-more="projects" hidden></button>
-      <div class="work__preview" id="preview" aria-hidden="true"><div class="work__preview-inner"></div></div>
     </section>
 
     <!-- PENGALAMAN -->
@@ -206,6 +208,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="js/mockup.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

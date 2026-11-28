@@ -1,0 +1,94 @@
+/* =========================================================
+   Mockup preview — mengubah screenshot proyek menjadi preview
+   yang "diedit": latar gradien + glow, bingkai perangkat
+   (browser / iPad / iPhone), dan chip angka dampak.
+   Proyek tanpa foto mendapat preview UI buatan sesuai kategorinya.
+   Dipakai di beranda (kartu proyek & pengalaman) dan halaman proyek.
+   ========================================================= */
+(() => {
+  const esc = (s = '') => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const PALETTES = [
+    ['#5b21b6', '#8b5cf6', '#b4f461'],
+    ['#14532d', '#3ddc84', '#8b5cf6'],
+    ['#2e1065', '#7c3aed', '#3ddc84'],
+    ['#1a2e05', '#84cc16', '#c9b8ff'],
+    ['#3b0764', '#a855f7', '#b4f461']
+  ];
+
+  // kategori (teks Inggris) → jenis preview
+  const kindOf = pr => {
+    const c = String(pr.category?.en || pr.category || '').toLowerCase();
+    if (c.includes('ios')) return 'ios';
+    if (c.includes('vision') || c.includes('machine')) return 'vision';
+    if (c.includes('llm') || c.includes('nlp')) return 'chat';
+    if (c.includes('data') || c.includes('hackathon')) return 'dash';
+    return 'web';
+  };
+
+  const browser = (inner, cls = '') =>
+    `<div class="mf mf--browser ${cls}"><i class="mf__bar"><b></b><b></b><b></b><span></span></i><div class="mf__screen">${inner}</div></div>`;
+  const tablet = (inner, cls = '') => `<div class="mf mf--tablet ${cls}"><div class="mf__screen">${inner}</div></div>`;
+  const phone = (inner, cls = '') => `<div class="mf mf--phone ${cls}"><i class="mf__island"></i><div class="mf__screen">${inner}</div></div>`;
+  const img = src => `<img src="${esc(src)}" alt="" loading="lazy">`;
+
+  // ---- preview UI buatan (untuk proyek tanpa screenshot) ----
+  const bars = [42, 68, 55, 82, 60, 94, 72, 88];
+  const sk = {
+    ios: (pr, alt) => `<div class="sk sk--app${alt ? ' sk--alt' : ''}">
+        <i class="sk__line sk__line--sm"></i>
+        <b class="sk__title">${esc(alt ? (pr.tags || [])[0] || '' : pr.title)}</b>
+        <span class="sk__hero">${alt ? '<i class="sk__ring"></i>' : `<b>${esc(pr.title.charAt(0))}</b>`}</span>
+        <i class="sk__row"></i><i class="sk__row"></i><i class="sk__row sk__row--short"></i>
+        <span class="sk__tab"><i></i><i></i><i></i></span>
+      </div>`,
+    vision: pr => {
+      const labels = (pr.tags || []).slice(0, 3);
+      const boxes = [[14, 18, 34, 38], [56, 30, 30, 34], [30, 62, 26, 26]];
+      return `<div class="sk sk--vision">${boxes.map(([l, t, w, h], k) =>
+        `<span class="sk__box" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"><em>${esc(labels[k] || 'object')} ${(0.97 - k * 0.04).toFixed(2)}</em></span>`).join('')}</div>`;
+    },
+    dash: () => `<div class="sk sk--dash">
+        <span class="sk__kpis"><i></i><i></i><i></i></span>
+        <span class="sk__bars">${bars.map(h => `<i style="height:${h}%"></i>`).join('')}</span>
+        <svg class="sk__spark" viewBox="0 0 100 30" preserveAspectRatio="none"><polyline points="0,24 14,18 28,21 42,12 56,15 70,7 84,10 100,3"/></svg>
+      </div>`,
+    chat: pr => `<div class="sk sk--chat">
+        <span class="sk__msg sk__msg--me">${esc(pr.title)}?</span>
+        <span class="sk__msg"><i></i><i></i><i class="short"></i></span>
+        <span class="sk__msg sk__msg--me"><i class="short"></i></span>
+        <span class="sk__msg"><i></i><i class="short"></i></span>
+      </div>`,
+    web: pr => `<div class="sk sk--web">
+        <span class="sk__nav"><b>${esc(pr.title.split(/\s+/).slice(0, 2).join(' '))}</b><i></i><i></i><i></i></span>
+        <i class="sk__line sk__line--lg"></i><i class="sk__line"></i>
+        <span class="sk__cards"><i></i><i></i><i></i></span>
+      </div>`
+  };
+
+  /**
+   * mockup(project, index, { metric }) → HTML string
+   * images: daftar path foto yang sudah lengkap (images/projects/...)
+   */
+  window.mockup = (pr, i = 0, opts = {}) => {
+    const [c1, c2, c3] = PALETTES[i % PALETTES.length];
+    const kind = kindOf(pr);
+    const photos = [...new Set([pr.image, ...(pr.images || [])].filter(Boolean))];
+    let stage;
+    if (photos.length) {
+      const frame = kind === 'ios' ? tablet : browser;
+      stage = photos[1]
+        ? frame(img(photos[1]), 'mf--back') + frame(img(photos[0]), 'mf--front')
+        : frame(img(photos[0]), 'mf--solo');
+    } else if (kind === 'ios') {
+      stage = phone(sk.ios(pr, true), 'mf--back') + phone(sk.ios(pr, false), 'mf--front');
+    } else {
+      stage = browser(sk[kind](pr), 'mf--solo');
+    }
+    const metric = String(opts.metric || '').replace(/\*/g, '').trim();
+    const chip = metric ? `<span class="mock__chip"><i>✦</i>${esc(metric.length > 38 ? metric.slice(0, 36).trim() + '…' : metric)}</span>` : '';
+    return `<div class="mock mock--${kind}${photos.length ? ' has-photo' : ''}" style="--c1:${c1};--c2:${c2};--c3:${c3}">
+      <span class="mock__glow"></span><span class="mock__grid"></span>
+      <div class="mock__stage">${stage}</div>${chip}
+    </div>`;
+  };
+})();

@@ -270,6 +270,23 @@
           "en": "Bangkit ML Path"
         }
       }
+    ],
+    "cutout": "ayu-cutout.png",
+    "heroBadges": [
+      {
+        "value": "94.2%",
+        "label": {
+          "id": "mAP@50 · Terraloka",
+          "en": "mAP@50 · Terraloka"
+        }
+      },
+      {
+        "value": "Best 50",
+        "label": {
+          "id": "dari 600+ capstone · Bangkit",
+          "en": "of 600+ capstones · Bangkit"
+        }
+      }
     ]
   },
   "projects": [
@@ -943,7 +960,8 @@
         "swe",
         "ds",
         "qa"
-      ]
+      ],
+      "project": "p-kilau"
     },
     {
       "id": "e-goto",
@@ -960,7 +978,8 @@
       "roles": [
         "ds",
         "qa"
-      ]
+      ],
+      "project": "p-sahabat"
     },
     {
       "id": "e-vinix",
@@ -976,7 +995,8 @@
       },
       "roles": [
         "ds"
-      ]
+      ],
+      "project": "p-academic"
     },
     {
       "id": "e-bangkit",
@@ -992,7 +1012,8 @@
       },
       "roles": [
         "ds"
-      ]
+      ],
+      "project": "p-medisight"
     },
     {
       "id": "e-timedoor",
@@ -1008,7 +1029,8 @@
       },
       "roles": [
         "qa"
-      ]
+      ],
+      "project": "p-timedoor-qa"
     }
   ],
   "organizations": [

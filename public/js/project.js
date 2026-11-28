@@ -48,6 +48,7 @@
     const pr = d.profile || {};
     pr.avatar = at('images', pr.avatar);
     pr.aboutPhoto = at('images', pr.aboutPhoto);
+    pr.cutout = at('images', pr.cutout);
     return d;
   };
 
@@ -151,10 +152,8 @@
       impact.length && section(ui('story_impact'), list(impact))
     ].filter(Boolean).join('');
 
-    const cover = photos[0]
-      ? `<img src="${esc(photos[0])}" alt="${esc(pr.title)}">`
-      : placeholder(pr, pos);
-    const extra = photos.slice(1);
+    const cover = window.mockup(pr, pos, { metric: impact[0] });
+    const extra = photos;
 
     // Proyek lain: tiga berikutnya dalam urutan yang sama seperti di beranda
     const more = [];
@@ -175,7 +174,7 @@
       ${extra.length ? `
       <section class="pj__gallery">
         <h2>${esc(ui('story_gallery'))}</h2>
-        <div class="pj__strip">${extra.map((src, k) => `<figure><img src="${esc(src)}" alt="${esc(pr.title)} — ${k + 2}" loading="lazy"></figure>`).join('')}</div>
+        <div class="pj__strip">${extra.map((src, k) => `<figure><img src="${esc(src)}" alt="${esc(pr.title)} — ${k + 1}" loading="lazy"></figure>`).join('')}</div>
       </section>` : ''}
 
       ${more.length ? `
@@ -183,7 +182,7 @@
         <h2>${esc(ui('story_more'))}</h2>
         <div class="pj__cards">${more.map(([m, i]) => `
           <a class="pj__card" href="project.html?${query(m.id)}">
-            <span class="pj__card-img">${m.image || (m.images || [])[0] ? `<img src="${esc(m.image || m.images[0])}" alt="" loading="lazy">` : placeholder(m, i)}</span>
+            <span class="pj__card-img">${window.mockup(m, i)}</span>
             <span class="pj__card-title">${esc(m.title)}</span>
             <span class="pj__card-sub">${esc([tr(m.category), m.year].filter(Boolean).join(' · '))}</span>
           </a>`).join('')}</div>

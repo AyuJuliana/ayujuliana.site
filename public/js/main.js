@@ -61,6 +61,22 @@
     return main.length ? { main, rest } : { main: list, rest: [] };
   }
 
+  /* Ikon garis sederhana (hero & keahlian) */
+  const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const ICONS = {
+    github: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>',
+    ai: svg('<rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9.5 10.5h5v3h-5zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>'),
+    code: svg('<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>'),
+    qa: svg('<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.2 2.2 4.4-4.6"/>'),
+    design: svg('<path d="M4 20l4.2-1.1L19.5 7.6a2.1 2.1 0 0 0-3-3L5.1 15.8 4 20Z"/><path d="m14.5 6.5 3 3"/>'),
+    lang: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
+    spark: svg('<path d="M12 3c.8 5 3.9 8.1 9 9-5.1.9-8.2 4-9 9-.8-5-3.9-8.1-9-9 5.1-.9 8.2-4 9-9Z"/>')
+  };
+  const iconKey = label => /git\s*hub/i.test(label) ? 'github' : /linked\s*in/i.test(label) ? 'linkedin' : '';
+  const skillIcon = g => /data|ai|machine|ml/i.test(g) ? 'ai' : /software|engineer|program|develop/i.test(g) ? 'code'
+    : /quality|qa|test/i.test(g) ? 'qa' : /design|tool/i.test(g) ? 'design' : /lang|bahasa/i.test(g) ? 'lang' : 'spark';
+
   /* Halaman detail proyek: /project/<id>?lang=..&role=.. */
   const projectHref = pr => {
     const q = new URLSearchParams();
@@ -106,6 +122,7 @@
     const pr = d.profile || {};
     pr.avatar = at('images', pr.avatar);
     pr.aboutPhoto = at('images', pr.aboutPhoto);
+    pr.cutout = at('images', pr.cutout);
     return d;
   };
 
@@ -286,9 +303,14 @@
       if (document.fonts) document.fonts.ready.then(fitHero);
     }
 
-    const photo = p.heroPhoto !== false ? p.avatar : '';
+    const photo = p.heroPhoto !== false ? (p.cutout || p.avatar) : '';
     $('#heroPhoto').hidden = !photo;
+    $('#heroPhoto').classList.toggle('is-cutout', Boolean(p.cutout));
     if (photo) { $('#heroPhotoImg').src = photo; $('#heroPhotoImg').alt = p.name || ''; }
+    $('#heroNodes').innerHTML = (p.socials || []).filter(s => safeUrl(s.url) && ICONS[iconKey(s.label)]).slice(0, 3).map(s =>
+      `<a class="hp__node" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.label)}" data-cursor>${ICONS[iconKey(s.label)]}</a>`).join('');
+    $('#heroChips').innerHTML = (p.heroBadges || []).slice(0, 2).map(b =>
+      `<span class="hp__chip"><b>${esc(b.value)}</b><small>${esc(tr(b.label))}</small></span>`).join('');
     fitHero();
 
     // Peran: berganti-ganti (semua bidang) atau tetap (role dipilih)
@@ -359,7 +381,8 @@
       return `<span class="w${hl ? ' is-hl' : ''}">${esc(w.replace(/\*/g, ''))}</span>`;
     }).join(' ');
 
-    const aboutImg = p.aboutPhoto || p.avatar;
+    const aboutImg = p.aboutPhoto || p.cutout || p.avatar;
+    $('#avatar').classList.toggle('is-cutout', !p.aboutPhoto && Boolean(p.cutout));
     $('#avatar').innerHTML = aboutImg
       ? `<img src="${esc(aboutImg)}" alt="${esc(p.name || '')}" loading="lazy">`
       : `<span class="ph-initial">${esc((p.heroName || p.name || 'P').charAt(0))}</span>`;
@@ -394,32 +417,34 @@
   });
 
   /* ---------- Proyek ---------- */
+  const FIRST_PROJECTS = 6;
+  const metricOf = pr => String(tr(pr.impact) || '').split('\n').map(x => x.trim()).filter(Boolean)[0] || '';
+  const preview = (pr, i) => window.mockup(pr, i, { metric: metricOf(pr) });
+
   function renderProjects(all) {
-    const { main, rest } = split(all);
-    const list = expanded.projects ? [...main, ...rest] : main;
+    const ordered = [...split(all).main, ...split(all).rest];
+    const main = ordered.slice(0, FIRST_PROJECTS), rest = ordered.slice(FIRST_PROJECTS);
+    const list = expanded.projects ? ordered : main;
     projects = list;
-    $('#projectCount').textContent = String(main.length).padStart(2, '0');
+    $('#projectCount').textContent = String(ordered.length).padStart(2, '0');
     const ul = $('#projects');
     moreButton('projects', rest.length);
     if (!list.length) { ul.innerHTML = `<li class="empty">${esc(ui('projects_empty'))}</li>`; $('#filters').hidden = true; return; }
 
     ul.innerHTML = list.map((pr, i) => {
       const cat = tr(pr.category);
-      const sub = [pr.org, (pr.tags || []).slice(0, 4).join(' · ')].filter(Boolean).join(' — ');
-      const other = i >= main.length;
+      const sub = [cat, pr.year].filter(Boolean).join(' · ');
       return `
-      <li class="project reveal${other ? ' is-other' : ''}" data-cat="${esc(cat)}" data-collab="${pr.collaboration ? 1 : 0}">
-        <a class="project__btn" href="${esc(projectHref(pr))}" data-index="${i}" data-cursor="${esc(ui('view'))}">
-          <span class="project__thumb">${media(pr, i)}</span>
-          <span class="project__idx">${String(i + 1).padStart(2, '0')}</span>
-          <span class="project__title">${esc(pr.title)}${pr.featured ? `<span class="badge-star" title="${esc(ui('featured'))}">✦</span>` : ''}${pr.collaboration ? `<span class="badge-collab">${esc(ui('collab_badge'))}</span>` : ''}
-            ${sub ? `<small>${esc(sub)}</small>` : ''}
+      <li class="project reveal" data-cat="${esc(cat)}" data-collab="${pr.collaboration ? 1 : 0}">
+        <a class="pcard" href="${esc(projectHref(pr))}" data-cursor="${esc(ui('view'))}">
+          <span class="pcard__media">${preview(pr, i)}</span>
+          <span class="pcard__body">
+            <span class="pcard__text">
+              <span class="pcard__title">${esc(pr.title)}${pr.featured ? `<span class="badge-star" title="${esc(ui('featured'))}">✦</span>` : ''}</span>
+              <small>${esc(sub)}${pr.org ? ` — ${esc(pr.org)}` : ''}</small>
+            </span>
+            <span class="pcard__arrow" aria-hidden="true">↗</span>
           </span>
-          <span class="project__row">
-            <span class="project__cat">${esc(cat)}</span>
-            <span class="project__year">${esc(pr.year || '')}</span>
-          </span>
-          <span class="project__arrow" aria-hidden="true">→</span>
         </a>
       </li>`;
     }).join('');
@@ -453,40 +478,6 @@
     applyFilter();
   });
 
-  if (finePointer) {
-    const ul = $('#projects'), preview = $('#preview'), inner = $('.work__preview-inner', preview);
-    let x = 0, y = 0, cx = 0, cy = 0, raf = null, current = -1, row = null;
-    // Pin the preview in the empty gap left of the category column, centred on the hovered row,
-    // so it never covers the project's title.
-    const target = () => {
-      const w = preview.offsetWidth, h = preview.offsetHeight;
-      const r = row.getBoundingClientRect();
-      const cat = $('.project__cat', row)?.getBoundingClientRect();
-      x = Math.max((cat && cat.width ? cat.left : r.right - 220) - w - 32, 12);
-      y = Math.min(Math.max(r.top + r.height / 2 - h / 2, 12), innerHeight - h - 12);
-    };
-    const loop = () => {
-      if (row) target();
-      cx += (x - cx) * 0.18; cy += (y - cy) * 0.18;
-      preview.style.translate = `${cx}px ${cy}px`;
-      raf = requestAnimationFrame(loop);
-    };
-    ul.addEventListener('mouseover', e => {
-      const btn = e.target.closest('.project__btn');
-      if (!btn) return;
-      const i = +btn.dataset.index;
-      if (i !== current || !inner.innerHTML) { inner.innerHTML = media(projects[i], i); current = i; }
-      row = btn;
-      if (!raf) { target(); cx = x; cy = y; loop(); }
-      preview.classList.add('is-on');
-    });
-    ul.addEventListener('mouseleave', () => {
-      preview.classList.remove('is-on');
-      cancelAnimationFrame(raf); raf = null;
-      current = -1; row = null; inner.innerHTML = '';
-    });
-  }
-
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
   /* ---------- Pengalaman, organisasi, pendidikan ---------- */
@@ -499,7 +490,8 @@
     moreButton('experiences', rest.length);
     renderTimeline($('#experiences'), exps, e => ({
       when: `${esc(fmtMonth(e.start))} — ${e.current ? present : esc(fmtMonth(e.end))}`,
-      title: e.role, sub: [e.company, e.location].filter(Boolean).join(' · '), desc: tr(e.description)
+      title: e.role, sub: [e.company, e.location].filter(Boolean).join(' · '), desc: tr(e.description),
+      media: expMedia(e)
     }), main.length);
     const orgs = shown('organizations') ? (data.organizations || []) : [];
     $('#orgWrap').hidden = !orgs.length;
@@ -515,6 +507,15 @@
     }));
   }
 
+  // Pengalaman → preview proyek terkait (field "project" di data)
+  function expMedia(e) {
+    const all = data.projects || [];
+    const k = all.findIndex(p => p.id === e.project);
+    if (k < 0) return '';
+    const pr = all[k];
+    return `<a class="exp__media" href="${esc(projectHref(pr))}" data-cursor="${esc(ui('view'))}">${preview(pr, k)}<span>${esc(pr.title)} ↗</span></a>`;
+  }
+
   function renderTimeline(el, list, map, mainCount = Infinity) {
     el.innerHTML = list.map((item, i) => {
       const m = map(item);
@@ -524,7 +525,7 @@
         : `<p class="exp__desc">${esc(bullets[0] || '')}</p>`;
       return `<li class="exp__item reveal${i >= mainCount ? ' is-other' : ''}">
         <div class="exp__when">${m.when}</div>
-        <div><h3 class="exp__role">${esc(m.title)}</h3>${m.sub ? `<div class="exp__company">${esc(m.sub)}</div>` : ''}${m.extra || ''}</div>
+        <div><h3 class="exp__role">${esc(m.title)}</h3>${m.sub ? `<div class="exp__company">${esc(m.sub)}</div>` : ''}${m.extra || ''}${m.media || ''}</div>
         ${desc}
       </li>`;
     }).join('');
@@ -568,6 +569,7 @@
       const allOther = role && items.every(s => !fits(s));
       return `
       <div class="skill-group reveal${allOther ? ' is-other' : ''}">
+        <span class="skill-group__icon" aria-hidden="true">${ICONS[skillIcon(g)]}</span>
         <h3>${esc(g)}<span>${String(items.length).padStart(2, '0')}</span></h3>
         <div class="chips">${items.map(s => `<span class="chip${role && !fits(s) ? ' chip--dim' : ''}">${esc(s.name)}</span>`).join('')}</div>
       </div>`;
