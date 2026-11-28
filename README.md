@@ -1,1 +1,179 @@
-# My Portofolio
+# Portofolio Ayu Juliana
+
+Situs portofolio pribadi + CV, dipublikasikan dengan **GitHub Pages**.
+
+- Situs: https://ayujuliana.github.io/ayujuliana.site/
+- CV: https://ayujuliana.github.io/ayujuliana.site/public/cv.html
+
+Situs ini **statis**: tidak ada server, database, atau panel admin. Semua isi diambil dari dua file data (JSON) dan folder foto. Untuk mengubah isi, edit file-nya lalu push ke GitHub. Situs terbarui sendiri dalam 1–2 menit.
+
+---
+
+## Struktur file
+
+```
+portfolio/
+├── public/                    ← SEMUA yang tampil di situs ada di sini
+│   ├── index.html             Halaman utama (beranda)
+│   ├── project.html           Halaman detail proyek (?id=p-kilau, dst.)
+│   ├── cv.html                Halaman CV (bisa dicetak / disimpan PDF)
+│   │
+│   ├── data/
+│   │   ├── portfolio.json     ★ Isi website: profil, proyek, pengalaman,
+│   │   │                        sertifikat, keahlian, teks tombol (ID & EN)
+│   │   └── cv.json            ★ Isi CV
+│   │
+│   ├── images/
+│   │   ├── ayu.png            ★ Foto profil asli
+│   │   ├── ayu-cutout.png     ★ Foto profil tanpa latar (dipakai di bagian About)
+│   │   └── projects/          ★ Foto/screenshot proyek, satu folder per proyek
+│   │       ├── kilau/         1.jpg, 2.jpg
+│   │       ├── sahabat/       1.jpg
+│   │       ├── althead/       1.jpg
+│   │       ├── timedoor-qa/   1.jpg, 2.jpg
+│   │       ├── terraloka/     (masih kosong)
+│   │       └── ...            gestify, medisight, academic, dll.
+│   │
+│   ├── css/style.css          Semua tampilan (warna, ukuran, animasi)
+│   └── js/
+│       ├── main.js            Logika beranda (membaca portfolio.json)
+│       ├── project.js         Logika halaman detail proyek
+│       ├── mockup.js          Membuat preview proyek (bingkai iPhone/iPad/
+│       │                        browser + latar gradien) dari foto proyek
+│       └── cv.js              Logika halaman CV (membaca cv.json)
+│
+├── index.html                 Mengarahkan pengunjung ke folder public/
+├── .github/workflows/pages.yml  Otomatis publikasi ke GitHub Pages saat push
+├── .nojekyll                  Supaya GitHub tidak mengubah README jadi halaman
+└── README.md                  File ini
+```
+
+File bertanda ★ adalah yang biasanya kamu ubah. Kamu **tidak perlu** menyentuh file `.css` atau `.js` untuk mengubah isi.
+
+**File lama (tidak dipakai lagi):** `server.js`, `lib/`, `public/admin/`, `public/uploads/`, `data/`, `vercel.json`, `.vercelignore`, `.env.example`, `package.json`. Ini sisa versi Vercel + panel admin. Boleh dibiarkan atau dihapus; situs tetap jalan.
+
+---
+
+## Mengganti foto profil
+
+1. Siapkan foto baru. Hasil paling bagus: latar polos, badan terlihat sampai pinggang, ukuran minimal 1000 px.
+2. Simpan dengan nama **`ayu.png`** di `public/images/` (timpa yang lama).
+3. Foto di bagian About memakai versi **tanpa latar**: `ayu-cutout.png`. Buat versinya dengan salah satu cara:
+   - Mac: buka foto di **Preview** → klik ikon pensil (Markup) → **Remove Background** (atau di Finder: klik kanan foto → *Quick Actions* → **Remove Background**). Simpan sebagai PNG.
+   - Atau pakai situs seperti remove.bg.
+   - Simpan hasilnya sebagai **`ayu-cutout.png`** di `public/images/`, potong supaya tidak banyak ruang kosong di sekitar badan.
+4. Commit & push (lihat bagian paling bawah).
+
+Kalau kamu tidak punya versi tanpa latar, hapus baris `"cutout": "ayu-cutout.png",` di `public/data/portfolio.json`. Situs akan memakai `ayu.png` biasa dalam bingkai kotak.
+
+---
+
+## Menambah / mengganti foto proyek
+
+1. Taruh screenshot di folder proyeknya: `public/images/projects/<folder>/`
+   Contoh: `public/images/projects/terraloka/1.png`
+   - Nama folder = id proyek tanpa `p-` (proyek `p-terraloka` → folder `terraloka`).
+   - Nama file **tanpa spasi**: `1.png`, `home.jpg`, `detail-screen.png`.
+   - Format `.jpg`, `.png`, atau `.webp`, sebaiknya di bawah 1 MB per foto.
+2. Buka `public/data/portfolio.json`, cari proyeknya (misalnya `"id": "p-terraloka"`), lalu isi `"images"`:
+
+   ```json
+   "images": ["1.png", "2.png"],
+   ```
+
+   - Cukup tulis **nama file saja**, folder ditambahkan otomatis.
+   - **Foto pertama** tampil paling depan di kartu proyek. **Foto kedua** tampil miring di belakangnya, jadi kartunya terlihat seperti mockup yang diedit.
+   - Semua foto juga muncul di galeri halaman detail proyek.
+3. Commit & push.
+
+**Bingkai yang dipakai otomatis:**
+
+| Kategori proyek (`"category"`) | Bingkai |
+| --- | --- |
+| `iOS App` | iPad (screenshot landscape) |
+| lainnya (Web App, Data, ML, …) | jendela browser |
+
+Proyek **tanpa foto** tetap tampil rapi: situs membuat preview tampilan sesuai kategorinya (dua iPhone, dashboard grafik, kotak deteksi objek, chat, atau halaman web).
+
+Tips screenshot yang bagus: ambil layar penuh aplikasi/website tanpa notifikasi; untuk iOS, ambil dari Simulator atau iPad dalam posisi landscape.
+
+---
+
+## Menambah proyek baru
+
+Di `public/data/portfolio.json`, salin satu blok proyek di bagian `"projects"` lalu ubah isinya:
+
+```json
+{
+  "id": "p-namaproyek",
+  "title": "Nama Proyek",
+  "category": { "id": "iOS App", "en": "iOS App" },
+  "year": "2026",
+  "org": "Apple Developer Academy",
+  "description": { "id": "Ringkasan singkat…", "en": "Short summary…" },
+  "team": { "id": "Peran saya", "en": "My role" },
+  "url": "https://link-demo-atau-app-store",
+  "repo": "https://github.com/…",
+  "tags": ["Swift", "SwiftUI"],
+  "featured": true,
+  "collaboration": true,
+  "background": { "id": "Latar belakang…", "en": "Background…" },
+  "contribution": { "id": "Poin 1\nPoin 2", "en": "Point 1\nPoint 2" },
+  "impact": { "id": "Hasil 1\nHasil 2", "en": "Result 1\nResult 2" },
+  "images": [],
+  "roles": [],
+  "image": ""
+}
+```
+
+- Urutan di file = urutan di situs. Beranda menampilkan 6 proyek pertama, sisanya lewat tombol "tampilkan lainnya".
+- `\n` = baris baru (jadi poin terpisah). `*kata*` = disorot hijau.
+- Baris pertama `"impact"` muncul sebagai label kecil di kartu proyek.
+- Buat folder fotonya: `public/images/projects/namaproyek/`.
+
+**Preview di bagian Pengalaman:** setiap pengalaman bisa menampilkan preview satu proyek. Di `"experiences"`, isi `"project": "p-kilau"` (id proyeknya).
+
+---
+
+## Mengubah CV
+
+Edit `public/data/cv.json`.
+
+- Link ditulis `[Teks](https://alamat)`, misalnya `[GitHub](https://github.com/…)`.
+- Link yang alamatnya kosong, seperti `[Journal]()`, tidak ditampilkan.
+- `**teks**` = tebal.
+
+---
+
+## Mengubah teks lain
+
+Semua di `public/data/portfolio.json`:
+
+- `"profile"`: nama, jabatan (`role`), jabatan yang bergantian di hero (`roles`), tagline, tentang saya (`about`), angka di About (`stats`), email, sosial media (`socials`; LinkedIn & GitHub juga tampil sebagai tombol ikon di samping tombol CV).
+- `"experiences"`, `"organizations"`, `"education"`, `"certifications"`, `"skills"`.
+- `"ui"`: teks tombol dan judul bagian, dalam bahasa Indonesia (`id`) dan Inggris (`en`).
+
+Setelah mengedit JSON, pastikan tanda koma dan kutip tetap benar. Kalau situs tiba-tiba kosong, biasanya ada koma yang kurang atau berlebih. Cek di https://jsonlint.com.
+
+---
+
+## Melihat situs di laptop sebelum push
+
+```bash
+cd public
+python3 -m http.server 8000
+```
+
+Lalu buka http://localhost:8000 (tekan Ctrl+C di terminal untuk berhenti).
+
+---
+
+## Publikasi (commit & push)
+
+```bash
+git add .
+git commit -m "update foto proyek"
+git push origin main
+```
+
+Tunggu 1–2 menit, lalu buka situsnya dan tekan **Cmd+Shift+R** supaya browser tidak memakai versi lama. Progres publikasi bisa dilihat di tab **Actions** di GitHub.

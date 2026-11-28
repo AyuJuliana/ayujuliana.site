@@ -173,7 +173,7 @@
     setTimeout(() => {
       render();
       document.body.classList.remove('is-switching');
-      showToast(`${role ? role.icon + ' ' + tr(role.name) : '✦ ' + ui('role_general')}`);
+      showToast(`${role ? role.icon + ' ' + tr(role.name) : ui('role_general')}`);
     }, reduceMotion ? 0 : 160);
   }
 
@@ -262,7 +262,7 @@
 
   function renderRoleSwitch() {
     const roles = data.roles || [];
-    const opts = [{ id: '', icon: '✦', label: ui('role_general') }, ...roles.map(r => ({ id: r.id, icon: r.icon || '•', label: tr(r.name) }))];
+    const opts = [{ id: '', icon: '•', label: ui('role_general') }, ...roles.map(r => ({ id: r.id, icon: r.icon || '•', label: tr(r.name) }))];
     $$('[data-role-switch]').forEach(box => {
       box.innerHTML = opts.map(o => {
         const on = (role ? role.id : '') === o.id;
@@ -303,21 +303,10 @@
       if (document.fonts) document.fonts.ready.then(fitHero);
     }
 
-    const photo = p.heroPhoto !== false ? (p.cutout || p.avatar) : '';
-    $('#heroPhoto').hidden = !photo;
-    $('#heroPhoto').classList.toggle('is-cutout', Boolean(p.cutout));
-    if (photo) { $('#heroPhotoImg').src = photo; $('#heroPhotoImg').alt = p.name || ''; }
-    $('#heroNodes').innerHTML = (p.socials || []).filter(s => safeUrl(s.url) && ICONS[iconKey(s.label)]).slice(0, 3).map(s =>
-      `<a class="hp__node" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${esc(s.label)}" data-cursor>${ICONS[iconKey(s.label)]}</a>`).join('');
-    $('#heroChips').innerHTML = (p.heroBadges || []).slice(0, 2).map(b =>
-      `<span class="hp__chip"><b>${esc(b.value)}</b><small>${esc(tr(b.label))}</small></span>`).join('');
+    // LinkedIn & GitHub sebagai tombol ikon di samping tombol CV
+    $('#heroSocials').innerHTML = (p.socials || []).filter(x => safeUrl(x.url) && ICONS[iconKey(x.label)]).map(x =>
+      `<a class="hero__social" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.label)}" title="${esc(x.label)}" data-cursor>${ICONS[iconKey(x.label)]}</a>`).join('');
     fitHero();
-
-    // Peran: berganti-ganti (semua bidang) atau tetap (role dipilih)
-    const roles = role ? [tr(role.headline) || tr(role.name)] : (p.roles || []).filter(Boolean);
-    $('#heroRoles').hidden = !roles.length;
-    $('#rolesBox').innerHTML = roles.map((r, i) => `<span class="role${i === 0 ? ' is-on' : ''}">${esc(r)}</span>`).join('');
-    roleIndex = 0;
 
     const cv = cvUrl();
     $('#heroCv').href = cv;
@@ -440,7 +429,7 @@
           <span class="pcard__media">${preview(pr, i)}</span>
           <span class="pcard__body">
             <span class="pcard__text">
-              <span class="pcard__title">${esc(pr.title)}${pr.featured ? `<span class="badge-star" title="${esc(ui('featured'))}">✦</span>` : ''}</span>
+              <span class="pcard__title">${esc(pr.title)}</span>
               <small>${esc(sub)}${pr.org ? ` — ${esc(pr.org)}` : ''}</small>
             </span>
             <span class="pcard__arrow" aria-hidden="true">↗</span>
@@ -453,7 +442,7 @@
     const hasCollab = list.some(p => p.collaboration);
     const filters = $('#filters');
     const opts = [{ v: '', l: ui('filter_all') }];
-    if (hasCollab) opts.push({ v: '__collab', l: '✦ ' + ui('filter_collab') });
+    if (hasCollab) opts.push({ v: '__collab', l: ui('filter_collab') });
     cats.forEach(c => opts.push({ v: c, l: c }));
     if (!opts.some(o => o.v === activeFilter)) activeFilter = '';
     filters.innerHTML = opts.map(o =>

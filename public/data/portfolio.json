@@ -78,7 +78,7 @@
       "form_ph_message": "Ceritakan proyek atau peluangnya…",
       "form_send": "Kirim pesan",
       "form_sending": "Mengirim…",
-      "form_ok": "Terima kasih! Pesanmu sudah terkirim ✦",
+      "form_ok": "Terima kasih! Pesanmu sudah terkirim.",
       "form_err": "Lengkapi nama, email yang valid, dan pesan ya.",
       "footer_made": "Dibuat dengan ungu & hijau",
       "back_top": "Kembali ke atas ↑",
@@ -162,7 +162,7 @@
       "form_ph_message": "Tell me about the project or opportunity…",
       "form_send": "Send message",
       "form_sending": "Sending…",
-      "form_ok": "Thank you! Your message has been sent ✦",
+      "form_ok": "Thank you! Your message has been sent.",
       "form_err": "Please fill in your name, a valid email, and a message.",
       "footer_made": "Made with purple & green",
       "back_top": "Back to top ↑",
@@ -271,23 +271,7 @@
         }
       }
     ],
-    "cutout": "ayu-cutout.png",
-    "heroBadges": [
-      {
-        "value": "94.2%",
-        "label": {
-          "id": "mAP@50 · Terraloka",
-          "en": "mAP@50 · Terraloka"
-        }
-      },
-      {
-        "value": "Best 50",
-        "label": {
-          "id": "dari 600+ capstone · Bangkit",
-          "en": "of 600+ capstones · Bangkit"
-        }
-      }
-    ]
+    "cutout": "ayu-cutout.png"
   },
   "projects": [
     {

@@ -85,7 +85,7 @@
       stage = browser(sk[kind](pr), 'mf--solo');
     }
     const metric = String(opts.metric || '').replace(/\*/g, '').trim();
-    const chip = metric ? `<span class="mock__chip"><i>✦</i>${esc(metric.length > 38 ? metric.slice(0, 36).trim() + '…' : metric)}</span>` : '';
+    const chip = metric ? `<span class="mock__chip"><i></i>${esc(metric.length > 38 ? metric.slice(0, 36).trim() + '…' : metric)}</span>` : '';
     return `<div class="mock mock--${kind}${photos.length ? ' has-photo' : ''}" style="--c1:${c1};--c2:${c2};--c3:${c3}">
       <span class="mock__glow"></span><span class="mock__grid"></span>
       <div class="mock__stage">${stage}</div>${chip}
