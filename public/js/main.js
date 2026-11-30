@@ -119,12 +119,14 @@
       p.image = at(dir, p.image);
       p.images = (p.images || []).map(f => at(dir, f));
     });
-    (d.organizations || []).forEach(o => {
-      const dir = `images/organizations/${String(o.id).replace(/^o-/, '')}`;
+    const withEntryPhotos = (list, folder, prefix) => (list || []).forEach(o => {
+      const dir = `images/${folder}/${String(o.id).replace(prefix, '')}`;
       o.photos = (o.images || []).map(x => typeof x === 'string' ? { src: at(dir, x) } : { src: at(dir, x.file), caption: x.caption });
       o.images = o.photos.map(x => x.src);
       o.logo = at(dir, o.logo);
     });
+    withEntryPhotos(d.organizations, 'organizations', /^o-/);
+    withEntryPhotos(d.experiences, 'experiences', /^e-/);
     const pr = d.profile || {};
     pr.avatar = at('images', pr.avatar);
     pr.aboutPhoto = at('images', pr.aboutPhoto);
@@ -483,11 +485,13 @@
     const exps = expanded.experiences ? [...main, ...rest] : main;
     $('#experiences').hidden = !exps.length;
     moreButton('experiences', rest.length);
+    expList = exps;
     renderTimeline($('#experiences'), exps, e => ({
-      when: `${esc(fmtMonth(e.start))} — ${e.current ? present : esc(fmtMonth(e.end))}`,
-      title: e.role, sub: [e.company, e.location].filter(Boolean).join(' · '), desc: tr(e.description),
-      media: expMedia(e)
+      when: `${esc(fmtMonth(e.start))} — ${e.current ? present : esc(fmtMonth(e.end))}${entryLogo(e)}`,
+      title: tr(e.role), sub: [e.company, e.location].filter(Boolean).join(' · '), desc: tr(e.description),
+      media: orgPhotos(e) + expMedia(e)
     }), main.length);
+    makeClickable('#experiences', 'exp');
     const orgs = shown('organizations') ? (data.organizations || []) : [];
     $('#orgWrap').hidden = !orgs.length;
     // Organisasi: baris seperti pengalaman, dengan foto kecil di bawah nama organisasi
@@ -497,20 +501,25 @@
       title: tr(o.role), sub: o.company, desc: tr(o.description), media: orgPhotos(o)
     }));
     // seluruh baris bisa diklik → detail mengambang
-    $$('#organizations .exp__item').forEach((li, i) => {
-      li.classList.add('is-clickable');
-      li.dataset.org = i;
-      li.tabIndex = 0;
-      li.setAttribute('role', 'button');
-      li.setAttribute('aria-haspopup', 'dialog');
-      li.children[1].insertAdjacentHTML('beforeend', `<span class="org__more">${esc(ui('org_details') || 'Details')} →</span>`);
-    });
+    makeClickable('#organizations', 'org');
     const edu = shown('education') ? (data.education || []) : [];
     $('#eduWrap').hidden = !edu.length;
     renderTimeline($('#education'), edu, e => ({
       when: `${esc(fmtMonth(e.start))} — ${e.end ? esc(fmtMonth(e.end)) : present}`,
       title: tr(e.degree), sub: e.school, desc: tr(e.description), extra: e.gpa ? `<span class="exp__gpa">GPA ${esc(e.gpa)}</span>` : ''
     }));
+  }
+
+  // Seluruh baris bisa diklik → detail mengambang (dipakai Experience & Organisasi)
+  function makeClickable(sel, key) {
+    $$(`${sel} .exp__item`).forEach((li, i) => {
+      li.classList.add('is-clickable');
+      li.dataset[key] = i;
+      li.tabIndex = 0;
+      li.setAttribute('role', 'button');
+      li.setAttribute('aria-haspopup', 'dialog');
+      li.children[1].insertAdjacentHTML('beforeend', `<span class="org__more">${esc(ui('org_details') || 'Details')} →</span>`);
+    });
   }
 
   // Foto organisasi: deretan foto kecil, klik untuk melihat ukuran penuh
@@ -522,6 +531,7 @@
   }
 
   // Logo organisasi (atau singkatannya kalau belum ada file logo)
+  const entryLogo = o => orgLogo(o);
   function orgLogo(o) {
     if (o.logo) return `<span class="org__logo"><img src="${esc(o.logo)}" alt="${esc(o.company || '')}" loading="lazy"></span>`;
     const name = String(o.company || '').split('—')[0];
@@ -530,11 +540,13 @@
   }
 
   /* ---------- Detail organisasi (dialog mengambang) ---------- */
-  let orgList = [];
+  let orgList = [], expList = [];
   const orgModal = $('#orgModal');
-  function openOrg(i) {
-    const o = orgList[i];
+  function openOrg(i, list = orgList) {
+    const o = list[i];
     if (!o) return;
+    const projs = projectsOf(o);
+    const sub = [o.company, o.location].filter(Boolean).join(' · ');
     const present = esc(ui('present'));
     const photos = (o.photos || []).filter(x => x.src);
     const points = String(tr(o.description) || '').split('\n').map(x => x.trim()).filter(Boolean);
@@ -554,11 +566,13 @@
           <div>
             <div class="omodal__when mono">${esc(fmtMonth(o.start))} — ${o.end ? esc(fmtMonth(o.end)) : present}</div>
             <h3 class="omodal__title" id="orgModalTitle">${esc(tr(o.role))}</h3>
-            ${o.company ? `<div class="omodal__org">${esc(o.company)}</div>` : ''}
+            ${sub ? `<div class="omodal__org">${esc(sub)}</div>` : ''}
           </div>
         </div>
         ${details.map(p => `<p>${esc(p)}</p>`).join('')}
         ${points.length ? `<h4>${esc(ui('org_did') || 'What I did')}</h4><ul class="omodal__list">${points.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+        ${projs.length ? `<h4>${esc(ui('exp_projects') || 'Related projects')}</h4><ul class="omodal__list omodal__projects">${projs.map(pr =>
+          `<li><a href="${esc(projectHref(pr))}">${esc(pr.title)} ↗</a></li>`).join('')}</ul>` : ''}
       </div>`;
     document.body.classList.add('modal-open');
     orgModal.showModal();
@@ -585,22 +599,28 @@
   orgModal.addEventListener('close', () => document.body.classList.remove('modal-open'));
   $('#orgModalClose').addEventListener('click', closeOrg);
   orgModal.addEventListener('click', e => { if (e.target === orgModal) closeOrg(); });   // klik di luar panel
-  $('#organizations').addEventListener('click', e => {
-    const li = e.target.closest('[data-org]');
-    if (li) openOrg(+li.dataset.org);
-  });
-  $('#organizations').addEventListener('keydown', e => {
-    const li = e.target.closest('[data-org]');
-    if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openOrg(+li.dataset.org); }
+  [['#organizations', 'org', () => orgList], ['#experiences', 'exp', () => expList]].forEach(([sel, key, getList]) => {
+    $(sel).addEventListener('click', e => {
+      if (e.target.closest('a')) return;                       // link proyek tetap jalan biasa
+      const li = e.target.closest(`[data-${key}]`);
+      if (li) openOrg(+li.dataset[key], getList());
+    });
+    $(sel).addEventListener('keydown', e => {
+      const li = e.target.closest(`[data-${key}]`);
+      if (li && li === e.target && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openOrg(+li.dataset[key], getList()); }
+    });
   });
 
   // Pengalaman → preview proyek terkait (field "project" di data)
+  // Satu pengalaman boleh punya banyak proyek: "projects": ["p-a", "p-b"] (atau "project": "p-a")
+  function projectsOf(e) {
+    const ids = [].concat(e.projects || [], e.project || []).filter(Boolean);
+    return [...new Set(ids)].map(id => (data.projects || []).find(p => p.id === id)).filter(Boolean);
+  }
   function expMedia(e) {
     const all = data.projects || [];
-    const k = all.findIndex(p => p.id === e.project);
-    if (k < 0) return '';
-    const pr = all[k];
-    return `<a class="exp__media" href="${esc(projectHref(pr))}" data-cursor="${esc(ui('view'))}">${preview(pr, k)}<span>${esc(pr.title)} ↗</span></a>`;
+    const items = projectsOf(e).map(pr => `<a class="exp__media" href="${esc(projectHref(pr))}" data-cursor="${esc(ui('view'))}">${preview(pr, all.indexOf(pr))}<span>${esc(pr.title)} ↗</span></a>`);
+    return items.length ? `<div class="exp__projects">${items.join('')}</div>` : '';
   }
 
   function renderTimeline(el, list, map, mainCount = Infinity) {

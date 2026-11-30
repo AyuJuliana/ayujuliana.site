@@ -117,7 +117,8 @@
       "story_links": "Tautan",
       "story_more": "Proyek lainnya",
       "org_details": "Lihat detail",
-      "org_did": "Yang saya kerjakan"
+      "org_did": "Yang saya kerjakan",
+      "exp_projects": "Proyek terkait"
     },
     "en": {
       "nav_about": "About",
@@ -203,7 +204,8 @@
       "story_links": "Links",
       "story_more": "More work",
       "org_details": "View details",
-      "org_did": "What I did"
+      "org_did": "What I did",
+      "exp_projects": "Related projects"
     }
   },
   "profile": {
@@ -949,7 +951,14 @@
         "ds",
         "qa"
       ],
-      "project": "p-kilau"
+      "project": "p-kilau",
+      "short": "ADA",
+      "logo": "",
+      "images": [],
+      "details": {
+        "id": "",
+        "en": ""
+      }
     },
     {
       "id": "e-goto",
@@ -967,7 +976,14 @@
         "ds",
         "qa"
       ],
-      "project": "p-sahabat"
+      "project": "p-sahabat",
+      "short": "GoTo",
+      "logo": "",
+      "images": [],
+      "details": {
+        "id": "",
+        "en": ""
+      }
     },
     {
       "id": "e-vinix",
@@ -984,7 +1000,14 @@
       "roles": [
         "ds"
       ],
-      "project": "p-academic"
+      "project": "p-academic",
+      "short": "VNX",
+      "logo": "",
+      "images": [],
+      "details": {
+        "id": "",
+        "en": ""
+      }
     },
     {
       "id": "e-bangkit",
@@ -1001,7 +1024,14 @@
       "roles": [
         "ds"
       ],
-      "project": "p-medisight"
+      "project": "p-medisight",
+      "short": "BKT",
+      "logo": "",
+      "images": [],
+      "details": {
+        "id": "",
+        "en": ""
+      }
     },
     {
       "id": "e-timedoor",
@@ -1018,7 +1048,14 @@
       "roles": [
         "qa"
       ],
-      "project": "p-timedoor-qa"
+      "project": "p-timedoor-qa",
+      "short": "TDR",
+      "logo": "",
+      "images": [],
+      "details": {
+        "id": "",
+        "en": ""
+      }
     }
   ],
   "organizations": [

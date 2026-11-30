@@ -1141,3 +1141,10 @@ body.modal-open { overflow: hidden; }
 .omodal__dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: rgba(244,239,252,.28); transition: width .3s, background .3s; }
 .omodal__dots button.is-on { width: 22px; background: var(--ink); }
 .omodal__dots span { margin-left: 8px; font-size: .72rem; color: var(--muted); }
+
+/* ---------- Pengalaman: banyak proyek dalam satu pengalaman ---------- */
+.exp__projects { display: flex; flex-wrap: wrap; gap: 12px; }
+.exp__projects .exp__media { flex: 0 1 300px; margin-top: 16px; }
+.org__photos + .exp__projects .exp__media { margin-top: 14px; }
+.omodal__projects a { color: var(--lilac); }
+.omodal__projects a:hover { color: var(--green); }
