@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Portfolio</title>
+  <title>Ayu Juliana</title>
   <meta name="description" content="Portfolio — projects, experience, certifications, and contact.">
   <meta name="theme-color" content="#0c0812">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='31' fill='%2317131f'/><text x='32' y='42' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23f1ece4'>aj</text></svg>">
+  <link rel="icon" type="image/png" href="images/favicon.png?v=1">
+  <link rel="apple-touch-icon" href="images/favicon.png?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261201za">
 </head>
 <body class="is-loading">
   <a class="skip" href="#about">Skip to content</a>
@@ -30,7 +31,7 @@
   <!-- Navigasi -->
   <header class="nav">
     <a href="#top" class="nav__logo" aria-label="Top">
-      <span class="nav__mark" aria-hidden="true">aj</span><span data-bind="heroName">Portfolio</span>
+      <span data-bind="heroName">Portfolio</span>
     </a>
     <nav class="nav__links" aria-label="Main">
       <a href="#about" data-cursor data-i18n="nav_about" data-section="about"></a>
@@ -70,6 +71,7 @@
           <span class="hero__line"></span>
           <span class="hero__line hero__line--accent"></span>
         </h1>
+        <figure class="hero__photo" id="heroPhoto" hidden></figure>
       </div>
       <div class="hero__bottom">
         <div class="hero__intro">
@@ -127,25 +129,31 @@
       <button class="more" type="button" data-more="projects" hidden></button>
     </section>
 
-    <!-- PENGALAMAN -->
-    <section class="section exp" id="experience">
-      <div class="section__label reveal"><span class="mono">(03)</span><span data-i18n="exp_label"></span></div>
-      <h2 class="section__title reveal" data-i18n="exp_title"></h2>
+    <!-- MAGANG / PENGALAMAN -->
+    <section class="section exp exp--intern" id="experience">
+      <div class="section__label reveal"><span class="mono">(03)</span><i class="section__icon" aria-hidden="true">💼</i><span data-i18n="exp_label"></span></div>
+      <h2 class="section__title reveal"><span data-i18n="exp_title"></span><sup id="expCount">0</sup></h2>
       <ol class="exp__list" id="experiences"></ol>
       <button class="more" type="button" data-more="experiences" hidden></button>
-      <div id="orgWrap">
-        <h3 class="exp__sub reveal" data-i18n="org_title"></h3>
-        <ol class="exp__list" id="organizations"></ol>
-      </div>
-      <div id="eduWrap">
-        <h3 class="exp__sub reveal" data-i18n="edu_title"></h3>
-        <ol class="exp__list" id="education"></ol>
-      </div>
+    </section>
+
+    <!-- ORGANISASI -->
+    <section class="section exp exp--org" id="orgSection">
+      <div class="section__label reveal"><span class="mono">(04)</span><i class="section__icon" aria-hidden="true">🤝</i><span data-i18n="org_label"></span></div>
+      <h2 class="section__title reveal"><span data-i18n="org_title"></span><sup id="orgCount">0</sup></h2>
+      <ol class="exp__list" id="organizations"></ol>
+    </section>
+
+    <!-- PENDIDIKAN -->
+    <section class="section exp exp--edu" id="eduSection">
+      <div class="section__label reveal"><span class="mono">(05)</span><i class="section__icon" aria-hidden="true">🎓</i><span data-i18n="edu_label"></span></div>
+      <h2 class="section__title reveal"><span data-i18n="edu_title"></span><sup id="eduCount">0</sup></h2>
+      <ol class="exp__list" id="education"></ol>
     </section>
 
     <!-- SERTIFIKASI -->
     <section class="section certs" id="certifications">
-      <div class="section__label reveal"><span class="mono">(04)</span><span data-i18n="cert_label"></span></div>
+      <div class="section__label reveal"><span class="mono">(06)</span><span data-i18n="cert_label"></span></div>
       <h2 class="section__title section__title--sm reveal" data-i18n="cert_title"></h2>
       <div class="certs__grid" id="certs"></div>
       <button class="more" type="button" data-more="certs" hidden></button>
@@ -153,7 +161,7 @@
 
     <!-- KEAHLIAN -->
     <section class="section skills" id="skills">
-      <div class="section__label reveal"><span class="mono">(05)</span><span data-i18n="skills_label"></span></div>
+      <div class="section__label reveal"><span class="mono">(07)</span><span data-i18n="skills_label"></span></div>
       <div class="skills__grid" id="skillsGrid"></div>
       <button class="more" type="button" data-more="skills" hidden></button>
     </section>
@@ -161,7 +169,7 @@
     <!-- KONTAK -->
     <section class="section contact" id="contact">
       <div class="contact__glow"></div>
-      <div class="section__label reveal"><span class="mono">(06)</span><span data-i18n="contact_label"></span></div>
+      <div class="section__label reveal"><span class="mono">(08)</span><span data-i18n="contact_label"></span></div>
       <h2 class="contact__title reveal">
         <span data-i18n="contact_title1"></span>
         <span class="contact__title-accent" data-i18n="contact_title2"></span>
@@ -206,7 +214,8 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/mockup.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/mockup.js?v=20261201za"></script>
+  <script src="js/main.js?v=20261201za"></script>
+  <script src="js/motion.js?v=20261201za"></script>
 </body>
 </html>

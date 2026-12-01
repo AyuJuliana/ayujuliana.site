@@ -127,10 +127,16 @@
     });
     withEntryPhotos(d.organizations, 'organizations', /^o-/);
     withEntryPhotos(d.experiences, 'experiences', /^e-/);
+    withEntryPhotos(d.education, 'education', /^ed-/);
     const pr = d.profile || {};
     pr.avatar = at('images', pr.avatar);
     pr.aboutPhoto = at('images', pr.aboutPhoto);
+    pr.aboutPhoto2 = at('images', pr.aboutPhoto2);
     pr.cutout = at('images', pr.cutout);
+    pr.icon = at('images', pr.icon);
+    pr.icon2 = at('images', pr.icon2);
+    pr.heroPhoto = at('images', pr.heroPhoto);
+    if (window.navIcon) window.navIcon(pr.icon, pr.icon2);
     return d;
   };
 
@@ -193,15 +199,7 @@
     if (t.purpleDeep) root.setProperty('--purple-deep', t.purpleDeep);
     if (t.green) root.setProperty('--green', t.green);
     if (t.bg) { root.setProperty('--bg', t.bg); $('meta[name=theme-color]').content = t.bg; }
-    if (s.font && FONT_URL[s.font]) {
-      if (s.font !== 'Plus Jakarta Sans') {
-        const link = document.createElement('link');
-        link.rel = 'stylesheet';
-        link.href = `https://fonts.googleapis.com/css2?family=${FONT_URL[s.font]}&display=swap`;
-        document.head.append(link);
-      }
-      root.setProperty('--font-display', `'${s.font}'`);
-    }
+    /* font dikunci: hanya Instrument Serif + DM Sans (pengaturan font admin diabaikan) */
   }
 
   /* ---------- Render semua (dipanggil ulang saat ganti bahasa / role) ---------- */
@@ -216,12 +214,7 @@
       const el = document.getElementById(k);
       if (el) el.hidden = !shown(k);
     });
-    const expOn = shown('experience') || shown('organizations') || shown('education');
-    $('#experience').hidden = !expOn;
-    $$('[data-section]').forEach(a => {
-      const k = a.dataset.section;
-      a.hidden = k === 'experience' ? !expOn : !shown(k);
-    });
+    $$('[data-section]').forEach(a => { a.hidden = !shown(a.dataset.section); });
 
     $$('[data-i18n]').forEach(el => { el.textContent = ui(el.dataset.i18n); });
     $$('[data-i18n-ph]').forEach(el => { el.placeholder = ui(el.dataset.i18nPh); });
@@ -230,7 +223,7 @@
     const headline = role ? (tr(role.headline) || tr(role.name)) : tr(p.role);
     const display = { name: p.name, heroName: p.heroName || p.name, role: headline, tagline: tr(p.tagline), location: tr(p.location) };
     $$('[data-bind]').forEach(el => { el.textContent = display[el.dataset.bind] || ''; });
-    document.title = `${display.heroName || 'Portfolio'} — ${headline || ui('hero_portfolio')}`;
+    document.title = `${display.tabName || 'Ayu Juliana'} — ${headline || ui('hero_portfolio')}`;
     $('#year').textContent = $('#footYear').textContent = new Date().getFullYear();
 
     const status = $('#navStatus');
@@ -311,6 +304,11 @@
       if (document.fonts) document.fonts.ready.then(fitHero);
     }
 
+    // Foto di hero
+    const hp = $('#heroPhoto');
+    if (hp) hp.hidden = !p.heroPhoto;
+    if (p.heroPhoto && !hp.firstElementChild) hp.innerHTML = `<img src="${esc(p.heroPhoto)}" alt="${esc(p.name || '')}"><span class="hero__sticker" aria-hidden="true">✦</span>`;
+
     // LinkedIn & GitHub sebagai tombol ikon di samping tombol CV
     $('#heroSocials').innerHTML = (p.socials || []).filter(x => safeUrl(x.url) && ICONS[iconKey(x.label)]).map(x =>
       `<a class="hero__social" href="${esc(x.url)}" target="_blank" rel="noopener" aria-label="${esc(x.label)}" title="${esc(x.label)}" data-cursor>${ICONS[iconKey(x.label)]}</a>`).join('');
@@ -361,11 +359,67 @@
     });
     if (!widest) return;
     const maxByHeight = innerHeight * (innerWidth < 640 ? 0.12 : 0.16);
-    const maxPx = innerWidth < 640 ? 80 : 132;
+    const maxPx = innerWidth < 640 ? 96 : 168;
     title.style.fontSize = Math.min((avail / widest) * 100 * 0.98, maxByHeight, maxPx) + 'px';
+    placeBuddy();
+  }
+
+  /* Foto kecil yang menggantung di samping nama besar — bisa ditarik kiri-kanan */
+  function placeBuddy() {
+    const title = $('#heroTitle');
+    const src = data?.profile?.icon2;
+    const first = $('.hero__line', title);
+    const last = first && first.lastElementChild;
+    let b = $('#heroBuddy');
+    if (!src || !last) { if (b) b.hidden = true; return; }
+    if (!b) {
+      b = document.createElement('i');
+      b.id = 'heroBuddy'; b.className = 'hero__buddy'; b.setAttribute('aria-hidden', 'true');
+      b.innerHTML = `<img src="${esc(src)}" alt="" draggable="false"><span class="hero__snack">🍿</span>`;
+      title.appendChild(b);
+      if (window.swingify) window.swingify(b);
+    }
+    b.hidden = false;
+    const fs = parseFloat(getComputedStyle(title).fontSize) || 80;
+    const tr_ = title.getBoundingClientRect();
+    const right = el => el.getBoundingClientRect().right - tr_.left;
+    const lines = [...title.querySelectorAll('.hero__line')].map(l => l.lastElementChild).filter(Boolean);
+    const nameRight = Math.max(...lines.map(right));       // sisi kanan seluruh nama
+    const roleEl = document.querySelector('.hero__meta > span:last-child');
+    const rr = roleEl ? roleEl.getBoundingClientRect() : null;
+    // selalu menggantung tepat di tengah tulisan peran
+    const cx = rr ? (rr.left + rr.right) / 2 - tr_.left : title.clientWidth / 2;
+    const roleBottom = rr ? rr.bottom - tr_.top : -fs;      // relatif terhadap atas judul
+    let size = Math.min(fs * 1.5, 300), top, str;
+    const sideRoom = cx - nameRight - fs * 0.3;            // ruang di kiri tengah-foto sampai nama
+    if (sideRoom >= size / 2) {
+      // layar lebar: foto di kanan nama, sejajar tengah judul
+      top = Math.max(fs * 0.2, (tr_.height - size) / 2);
+      str = Math.max(34, top - roleBottom - 10);
+    } else {
+      // layar sempit: foto menggantung di ruang antara tulisan peran dan nama
+      const gap = -roleBottom;                              // jarak vertikal peran → atas judul
+      str = Math.min(70, Math.max(30, gap * 0.28));
+      size = Math.max(48, Math.min(size, gap - str - 24, title.clientWidth * 0.4));
+      top = roleBottom + str + 10;
+    }
+    b.style.setProperty('--s', size.toFixed(1) + 'px');
+    b.style.setProperty('--str', str.toFixed(1) + 'px');
+    b.style.left = (cx - size / 2).toFixed(1) + 'px';
+    b.style.top = top.toFixed(1) + 'px';
   }
 
   /* ---------- Tentang ---------- */
+  // kartu foto bisa di-flip: klik / ketuk / Enter / Spasi
+  const flipCard = () => {
+    const av = $('#avatar');
+    if (!av.classList.contains('is-flippable')) return;
+    av.classList.add('has-flipped');
+    av.classList.toggle('is-flipped');
+  };
+  $('#avatar').addEventListener('click', flipCard);
+  $('#avatar').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipCard(); } });
+
   function renderAbout(p) {
     // Ringkasan role (kalau diisi) menggantikan "Tentang saya"
     const text = (role && tr(role.summary)) || tr(p.about);
@@ -380,9 +434,25 @@
 
     const aboutImg = p.aboutPhoto || p.cutout || p.avatar;
     $('#avatar').classList.toggle('is-cutout', !p.aboutPhoto && Boolean(p.cutout));
-    $('#avatar').innerHTML = aboutImg
+    const av = $('#avatar');
+    const canFlip = Boolean(aboutImg && p.aboutPhoto2);
+    av.classList.toggle('is-flippable', canFlip);
+    if (canFlip) { av.setAttribute('role', 'button'); av.tabIndex = 0; av.setAttribute('aria-label', lang === 'id' ? 'Balik kartu foto' : 'Flip photo card'); }
+    else { av.removeAttribute('role'); av.removeAttribute('tabindex'); av.removeAttribute('aria-label'); }
+    $('#avatar').innerHTML = canFlip
+      ? `<div class="flip"><div class="flip__face flip__front"><img src="${esc(aboutImg)}" alt="${esc(p.name || '')}" loading="lazy"></div>
+          <div class="flip__face flip__back"><img src="${esc(p.aboutPhoto2)}" alt="" loading="lazy">${tr(p.aboutPhoto2Caption) ? `<span class="flip__cap">${esc(tr(p.aboutPhoto2Caption))}</span>` : ''}</div></div>
+          <span class="flip__hint" aria-hidden="true">↻ ${lang === 'id' ? 'Balik' : 'Flip'}</span>`
+      : aboutImg
       ? `<img src="${esc(aboutImg)}" alt="${esc(p.name || '')}" loading="lazy">`
       : `<span class="ph-initial">${esc((p.heroName || p.name || 'P').charAt(0))}</span>`;
+
+    // stiker kecil di atas foto supaya sisi kanan tidak kosong
+    if (aboutImg) {
+      const open = lang === 'id' ? 'Terbuka untuk peluang' : 'Open to opportunities';
+      const tags = [tr(p.location) && ['📍', tr(p.location)], ['📊', (p.roles || [])[1]], ['✨', (p.roles || [])[0]]].filter(t => t && t[1]);
+      $('#avatar').insertAdjacentHTML('beforeend', tags.map((t, i) => `<span class="about__tag about__tag--${i + 1}"><i>${t[0]}</i>${esc(t[1])}</span>`).join(''));
+    }
 
     $('#stats').innerHTML = (p.stats || []).map(s =>
       `<div class="stat reveal"><b>${esc(s.value)}</b><span>${esc(tr(s.label))}</span></div>`).join('');
@@ -483,7 +553,9 @@
     const all = shown('experience') ? (data.experiences || []) : [];
     const { main, rest } = split(all);
     const exps = expanded.experiences ? [...main, ...rest] : main;
+    $('#experience').hidden = !all.length;
     $('#experiences').hidden = !exps.length;
+    $('#expCount').textContent = String(all.length).padStart(2, '0');
     moreButton('experiences', rest.length);
     expList = exps;
     renderTimeline($('#experiences'), exps, e => ({
@@ -493,7 +565,8 @@
     }), main.length);
     makeClickable('#experiences', 'exp');
     const orgs = shown('organizations') ? (data.organizations || []) : [];
-    $('#orgWrap').hidden = !orgs.length;
+    $('#orgSection').hidden = !orgs.length;
+    $('#orgCount').textContent = String(orgs.length).padStart(2, '0');
     // Organisasi: baris seperti pengalaman, dengan foto kecil di bawah nama organisasi
     orgList = orgs;
     renderTimeline($('#organizations'), orgs, o => ({
@@ -503,9 +576,10 @@
     // seluruh baris bisa diklik → detail mengambang
     makeClickable('#organizations', 'org');
     const edu = shown('education') ? (data.education || []) : [];
-    $('#eduWrap').hidden = !edu.length;
+    $('#eduSection').hidden = !edu.length;
+    $('#eduCount').textContent = String(edu.length).padStart(2, '0');
     renderTimeline($('#education'), edu, e => ({
-      when: `${esc(fmtMonth(e.start))} — ${e.end ? esc(fmtMonth(e.end)) : present}`,
+      when: `${esc(fmtMonth(e.start))} — ${e.end ? esc(fmtMonth(e.end)) : present}${orgLogo({ ...e, company: e.school })}`,
       title: tr(e.degree), sub: e.school, desc: tr(e.description), extra: e.gpa ? `<span class="exp__gpa">GPA ${esc(e.gpa)}</span>` : ''
     }));
   }
@@ -678,7 +752,7 @@
       <div class="skill-group reveal${allOther ? ' is-other' : ''}">
         <span class="skill-group__icon" aria-hidden="true">${ICONS[skillIcon(g)]}</span>
         <h3>${esc(g)}<span>${String(items.length).padStart(2, '0')}</span></h3>
-        <div class="chips">${items.map(s => `<span class="chip${role && !fits(s) ? ' chip--dim' : ''}">${esc(s.name)}</span>`).join('')}</div>
+        <div class="chips">${items.map((s, ci) => `<span class="chip${role && !fits(s) ? ' chip--dim' : ''}" style="--i:${ci}"><span class="chip__logo">${s.icon ? `<img class="chip__ico" src="https://cdn.simpleicons.org/${esc(s.icon)}/dccffd" alt="" loading="lazy" onerror="this.replaceWith(document.createTextNode('${esc(s.name).charAt(0)}'))">` : esc(s.name).charAt(0)}</span><span class="chip__name">${esc(s.name)}</span></span>`).join('')}</div>
       </div>`;
     }).join('');
     if (!all.length) $('#skills').hidden = true;
@@ -836,12 +910,13 @@
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
   function updateSpy() {
-    const ids = ['about', 'work', 'experience', 'certifications', 'contact'];
+    const ids = ['about', 'work', 'experience', 'orgSection', 'eduSection', 'certifications', 'contact'];
     let cur = '';
     for (const id of ids) {
       const el = document.getElementById(id);
       if (el && !el.hidden && el.getBoundingClientRect().top < innerHeight * 0.4) cur = id;
     }
+    if (cur === 'orgSection' || cur === 'eduSection') cur = 'experience';
     $$('.nav__links a').forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + cur));
   }
 

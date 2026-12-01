@@ -130,6 +130,15 @@ Tips screenshot yang bagus: ambil layar penuh aplikasi/website tanpa notifikasi;
 
 ---
 
+## Experience: logo, foto, detail, dan banyak proyek
+
+Baris Experience sekarang sama seperti Organisasi: ada logo bulat di bawah tanggal, foto kecil, dan klik baris untuk membuka detail.
+
+- Foto/logo taruh di `public/images/experiences/<id tanpa e->/` (contoh: `experiences/apple/1.jpg`, `logo.png`).
+- Di `"experiences"` isi `"logo"`, `"short"`, `"images"` dan `"details"` persis seperti organisasi.
+- **Banyak proyek dalam satu pengalaman:** `"projects": ["p-kilau", "p-gestify"]` (field lama `"project"` tetap bisa dipakai). Semuanya tampil sebagai preview di baris dan sebagai daftar "Proyek terkait" di detail.
+
+
 ## Menambah proyek baru
 
 Di `public/data/portfolio.json`, salin satu blok proyek di bagian `"projects"` lalu ubah isinya:

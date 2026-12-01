@@ -29,6 +29,8 @@
     `<div class="mf mf--browser ${cls}"><i class="mf__bar"><b></b><b></b><b></b><span></span></i><div class="mf__screen">${inner}</div></div>`;
   const tablet = (inner, cls = '') => `<div class="mf mf--tablet ${cls}"><div class="mf__screen">${inner}</div></div>`;
   const phone = (inner, cls = '') => `<div class="mf mf--phone ${cls}"><i class="mf__island"></i><div class="mf__screen">${inner}</div></div>`;
+  // HP Android: bezel tipis + kamera punch-hole
+  const android = (inner, cls = '') => `<div class="mf mf--phone mf--android ${cls}"><i class="mf__punch"></i><div class="mf__screen">${inner}</div></div>`;
   const img = src => `<img src="${esc(src)}" alt="" loading="lazy">`;
 
   // ---- preview UI buatan (untuk proyek tanpa screenshot) ----
@@ -74,7 +76,11 @@
     const kind = kindOf(pr);
     const photos = [...new Set([pr.image, ...(pr.images || [])].filter(Boolean))];
     let stage;
-    if (photos.length) {
+    if (photos.length && pr.device === 'android') {
+      const shots = photos.slice(0, 3);
+      const pos = shots.length === 1 ? ['mf--a-solo'] : shots.length === 2 ? ['mf--a-left mf--a-pair', 'mf--a-right mf--a-pair'] : ['mf--a-center', 'mf--a-left', 'mf--a-right'];
+      stage = shots.map((src, k) => android(img(src), pos[k])).reverse().join('');
+    } else if (photos.length) {
       const frame = kind === 'ios' ? tablet : browser;
       stage = photos[1]
         ? frame(img(photos[1]), 'mf--back') + frame(img(photos[0]), 'mf--front')
@@ -91,4 +97,47 @@
       <div class="mock__stage">${stage}</div>${chip}
     </div>`;
   };
+
+  // Foto kecil di logo navigasi (+ favicon) — dipakai beranda & halaman proyek.
+  // src = ikon berkedip di kiri, buddy = foto di samping nama yang bisa ditarik kiri-kanan.
+  window.navIcon = () => {};   // favicon kini file tetap: images/favicon.png
+
+  window.swingify = el => swing(el);
+
+  // Tarik ke kanan/kiri → memantul balik seperti pegas (fisika sederhana)
+  function swing(el) {
+    let x = 0, v = 0, drag = false, off = 0, last = 0, moved = false, raf = 0;
+    // menggantung di tali: berayun (rotasi) mengelilingi titik gantung, searah dengan kursor
+    const apply = () => {
+      const str = parseFloat(getComputedStyle(el).getPropertyValue('--str')) || 0;
+      const L = Math.max(60, str + el.offsetHeight / 2);
+      const a = -Math.asin(Math.max(-0.95, Math.min(0.95, x / L))) * 180 / Math.PI;
+      el.style.transform = str ? `rotate(${a.toFixed(2)}deg)` : `translateX(${x.toFixed(2)}px)`;
+    };
+    const loop = () => {
+      if (!drag) {
+        v = (v - 0.14 * x) * 0.9; x += v;
+        if (Math.abs(x) < 0.05 && Math.abs(v) < 0.05) { x = v = 0; apply(); raf = 0; return; }
+      }
+      apply();
+      raf = requestAnimationFrame(loop);
+    };
+    const run = () => { if (!raf) raf = requestAnimationFrame(loop); };
+    el.addEventListener('pointerdown', e => {
+      drag = true; moved = false; off = e.clientX - x; last = x;
+      el.setPointerCapture(e.pointerId); el.classList.add('is-drag'); run(); e.preventDefault();
+    });
+    el.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const dx = e.clientX - off;
+      if (Math.abs(dx) > 3) moved = true;
+      x = 80 * Math.tanh(dx / 80);   // makin jauh makin berat
+      v = x - last; last = x;
+    });
+    const up = () => { if (!drag) return; drag = false; el.classList.remove('is-drag'); if (!moved) v = 12; run(); };
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    el.addEventListener('pointerenter', () => { if (!drag && !raf) { v = 5; run(); } });
+    el.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); });
+  }
 })();

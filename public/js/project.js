@@ -49,6 +49,9 @@
     pr.avatar = at('images', pr.avatar);
     pr.aboutPhoto = at('images', pr.aboutPhoto);
     pr.cutout = at('images', pr.cutout);
+    pr.icon = at('images', pr.icon);
+    pr.icon2 = at('images', pr.icon2);
+    if (window.navIcon) window.navIcon(pr.icon, pr.icon2);
     return d;
   };
 
@@ -70,13 +73,7 @@
     if (t.purpleDeep) root.setProperty('--purple-deep', t.purpleDeep);
     if (t.green) root.setProperty('--green', t.green);
     if (t.bg) { root.setProperty('--bg', t.bg); $('meta[name=theme-color]').content = t.bg; }
-    if (s.font && FONT_URL[s.font]) {
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = `https://fonts.googleapis.com/css2?family=${FONT_URL[s.font]}&display=swap`;
-      document.head.append(link);
-      root.setProperty('--font-display', `'${s.font}'`);
-    }
+    /* font dikunci: hanya Instrument Serif + DM Sans (pengaturan font admin diabaikan) */
   }
 
   const query = (id = projectId) => {
@@ -119,7 +116,7 @@
       main.innerHTML = `<p class="pj__empty">${esc(ui('story_notfound') || 'Project not found.')}</p>`;
       return;
     }
-    document.title = `${pr.title} — ${p.name || ''}`.replace(/ — $/, '');
+    document.title = `${pr.title} — ${p.tabName || 'Ayu Juliana'}`;
 
     const cat = tr(pr.category), team = tr(pr.team);
     const summary = tr(pr.description), background = tr(pr.background);
@@ -174,7 +171,9 @@
       ${extra.length ? `
       <section class="pj__gallery">
         <h2>${esc(ui('story_gallery'))}</h2>
-        <div class="pj__strip">${extra.map((src, k) => `<figure><img src="${esc(src)}" alt="${esc(pr.title)} — ${k + 1}" loading="lazy"></figure>`).join('')}</div>
+        <div class="pj__strip${pr.device === 'android' ? ' pj__strip--phone' : ''}">${extra.map((src, k) => pr.device === 'android'
+          ? `<figure class="pj__phone"><i class="pj__punch"></i><img src="${esc(src)}" alt="${esc(pr.title)} — ${k + 1}" loading="lazy"></figure>`
+          : `<figure><img src="${esc(src)}" alt="${esc(pr.title)} — ${k + 1}" loading="lazy"></figure>`).join('')}</div>
       </section>` : ''}
 
       ${more.length ? `

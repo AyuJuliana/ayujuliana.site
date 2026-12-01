@@ -18,7 +18,6 @@
       "green": "#b4f461",
       "bg": "#0c0812"
     },
-    "font": "Plus Jakarta Sans",
     "sections": {
       "marquee": true,
       "about": true,
@@ -36,7 +35,7 @@
     "id": {
       "nav_about": "Tentang",
       "nav_work": "Karya",
-      "nav_experience": "Pengalaman",
+      "nav_experience": "Magang",
       "nav_certs": "Sertifikasi",
       "nav_contact": "Kontak",
       "status_available": "Terbuka untuk peluang",
@@ -57,8 +56,8 @@
       "project_live": "Lihat proyek",
       "project_code": "Kode sumber",
       "projects_empty": "Proyek akan segera hadir.",
-      "exp_label": "Perjalanan",
-      "exp_title": "Pengalaman",
+      "exp_label": "Pengalaman kerja",
+      "exp_title": "Magang",
       "org_title": "Organisasi",
       "edu_title": "Pendidikan",
       "present": "Sekarang",
@@ -118,12 +117,14 @@
       "story_more": "Proyek lainnya",
       "org_details": "Lihat detail",
       "org_did": "Yang saya kerjakan",
-      "exp_projects": "Proyek terkait"
+      "exp_projects": "Proyek terkait",
+      "org_label": "Komunitas",
+      "edu_label": "Belajar"
     },
     "en": {
       "nav_about": "About",
       "nav_work": "Work",
-      "nav_experience": "Experience",
+      "nav_experience": "Internships",
       "nav_certs": "Certifications",
       "nav_contact": "Contact",
       "status_available": "Open to opportunities",
@@ -144,8 +145,8 @@
       "project_live": "View project",
       "project_code": "Source code",
       "projects_empty": "Projects coming soon.",
-      "exp_label": "Journey",
-      "exp_title": "Experience",
+      "exp_label": "Work experience",
+      "exp_title": "Internships",
       "org_title": "Organizations",
       "edu_title": "Education",
       "present": "Present",
@@ -205,20 +206,21 @@
       "story_more": "More work",
       "org_details": "View details",
       "org_did": "What I did",
-      "exp_projects": "Related projects"
+      "exp_projects": "Related projects",
+      "org_label": "Community",
+      "edu_label": "Learning"
     }
   },
   "profile": {
     "name": "Ni Komang Ayu Juliana",
-    "heroName": "Ayu Juliana",
+    "heroName": "Ni Komang Ayu Juliana",
     "role": {
-      "id": "Machine Learning Engineer & iOS Developer",
-      "en": "Machine Learning Engineer & iOS Developer"
+      "id": "Machine Learning Engineer & Data Scientist",
+      "en": "Machine Learning Engineer & Data Scientist"
     },
     "roles": [
       "Machine Learning Engineer",
-      "Data Scientist",
-      "iOS Developer"
+      "Data Scientist"
     ],
     "tagline": {
       "id": "Mengubah data menjadi insight, dan ide menjadi aplikasi yang bermakna.",
@@ -277,7 +279,16 @@
         }
       }
     ],
-    "cutout": "ayu-cutout.png"
+    "cutout": "ayu-cutout.png",
+    "aboutPhoto": "profile-about-3.jpg",
+    "icon": "profile-icon.jpg",
+    "icon2": "favicon.png",
+    "aboutPhoto2": "profile-about-back.jpg",
+    "aboutPhoto2Caption": {
+      "id": "Sahabat-AI × Indosat",
+      "en": "Sahabat-AI × Indosat"
+    },
+    "tabName": "Ayu Juliana"
   },
   "projects": [
     {
@@ -514,7 +525,13 @@
         "id": "*Best 50* Capstone dari 600+ proyek\nLulus Bangkit dengan predikat *Distinction*, 10% teratas Machine Learning Path\nModel ML end-to-end yang di-deploy ke aplikasi mobile",
         "en": "*Best 50* Capstone out of 600+ projects\nGraduated Bangkit with *Distinction*, top 10% of the Machine Learning Path\nAn end-to-end ML model deployed to a mobile app"
       },
-      "images": []
+      "images": [
+        "1.png",
+        "2.jpeg",
+        "3.png",
+        "4.png"
+      ],
+      "device": "android"
     },
     {
       "id": "p-academic",
@@ -562,7 +579,12 @@
         "id": "Masuk *Top 5 Best Teams*\nData akademik mentah menjadi dashboard dan rekomendasi yang mudah dipahami\nSegmentasi K-Means membantu melihat pola antar kelompok",
         "en": "Recognized among the *Top 5 Best Teams*\nRaw academic data turned into an easy-to-read dashboard and recommendations\nK-Means segmentation reveals patterns across groups"
       },
-      "images": []
+      "images": [
+        "1.png",
+        "2.png",
+        "3.png",
+        "4.png"
+      ]
     },
     {
       "id": "p-thesis",
@@ -655,7 +677,10 @@
         "id": "Mengidentifikasi pelanggan bernilai tinggi lewat analisis RFM\nDashboard interaktif yang membuat insight mudah dieksplorasi",
         "en": "Identified high-value customers through RFM analysis\nAn interactive dashboard that makes the insights easy to explore"
       },
-      "images": []
+      "images": [
+        "1.png",
+        "2.png"
+      ]
     },
     {
       "id": "p-tomato",
@@ -837,7 +862,10 @@
         "en": "Faster basic accessibility checks\nSupports QA and SEO before a page goes live"
       },
       "images": [
-        "1.jpg"
+        "1.jpg",
+        "2.png",
+        "3.png",
+        "4.png"
       ]
     },
     {
@@ -1078,7 +1106,7 @@
         "id": "",
         "en": ""
       },
-      "logo": "",
+      "logo": "logo.png",
       "short": "HMIF"
     },
     {
@@ -1156,7 +1184,8 @@
         "id": "Konsentrasi Text Mining & NLP. Skripsi: Analisis Sentimen Ulasan Pengguna Bank Digital dengan Bi-LSTM dan GloVe. Mata kuliah: AI, Machine Learning, Rekayasa Perangkat Lunak, Basis Data, Pemrograman Web, IMK.",
         "en": "Concentration in Text Mining & NLP. Thesis: Sentiment Analysis of Digital Bank User Reviews using Bi-LSTM and GloVe. Coursework: AI, Machine Learning, Software Engineering, Database Systems, Web Programming, HCI."
       },
-      "roles": []
+      "roles": [],
+      "short": "UNUD"
     }
   ],
   "certifications": [
@@ -1261,7 +1290,8 @@
       "roles": [
         "ds",
         "swe"
-      ]
+      ],
+      "icon": "python"
     },
     {
       "id": "s2",
@@ -1272,7 +1302,8 @@
       },
       "roles": [
         "ds"
-      ]
+      ],
+      "icon": "pandas"
     },
     {
       "id": "s3",
@@ -1283,7 +1314,8 @@
       },
       "roles": [
         "ds"
-      ]
+      ],
+      "icon": "scikitlearn"
     },
     {
       "id": "s4",
@@ -1294,7 +1326,8 @@
       },
       "roles": [
         "ds"
-      ]
+      ],
+      "icon": "tensorflow"
     },
     {
       "id": "s5",
@@ -1305,7 +1338,8 @@
       },
       "roles": [
         "ds"
-      ]
+      ],
+      "icon": "huggingface"
     },
     {
       "id": "s6",
@@ -1316,7 +1350,8 @@
       },
       "roles": [
         "ds"
-      ]
+      ],
+      "icon": "opencv"
     },
     {
       "id": "s7",
@@ -1327,7 +1362,8 @@
       },
       "roles": [
         "ds"
-      ]
+      ],
+      "icon": "streamlit"
     },
     {
       "id": "s8",
@@ -1338,7 +1374,8 @@
       },
       "roles": [
         "ds"
-      ]
+      ],
+      "icon": "looker"
     },
     {
       "id": "s9",
@@ -1349,7 +1386,8 @@
       },
       "roles": [
         "swe"
-      ]
+      ],
+      "icon": "swift"
     },
     {
       "id": "s10",
@@ -1360,7 +1398,8 @@
       },
       "roles": [
         "swe"
-      ]
+      ],
+      "icon": "apple"
     },
     {
       "id": "s11",
@@ -1371,22 +1410,48 @@
       },
       "roles": [
         "swe"
-      ]
+      ],
+      "icon": "applemusic"
     },
     {
-      "id": "s12",
-      "name": "Java · C · C++",
+      "id": "s12-1",
+      "name": "Java",
       "group": {
         "id": "Software Engineering",
         "en": "Software Engineering"
       },
       "roles": [
         "swe"
-      ]
+      ],
+      "icon": "openjdk"
     },
     {
-      "id": "s13",
-      "name": "HTML · CSS · JavaScript",
+      "id": "s12-2",
+      "name": "C",
+      "group": {
+        "id": "Software Engineering",
+        "en": "Software Engineering"
+      },
+      "roles": [
+        "swe"
+      ],
+      "icon": "c"
+    },
+    {
+      "id": "s12-3",
+      "name": "C++",
+      "group": {
+        "id": "Software Engineering",
+        "en": "Software Engineering"
+      },
+      "roles": [
+        "swe"
+      ],
+      "icon": "cplusplus"
+    },
+    {
+      "id": "s13-1",
+      "name": "HTML",
       "group": {
         "id": "Software Engineering",
         "en": "Software Engineering"
@@ -1394,7 +1459,34 @@
       "roles": [
         "swe",
         "qa"
-      ]
+      ],
+      "icon": "html5"
+    },
+    {
+      "id": "s13-2",
+      "name": "CSS",
+      "group": {
+        "id": "Software Engineering",
+        "en": "Software Engineering"
+      },
+      "roles": [
+        "swe",
+        "qa"
+      ],
+      "icon": "css"
+    },
+    {
+      "id": "s13-3",
+      "name": "JavaScript",
+      "group": {
+        "id": "Software Engineering",
+        "en": "Software Engineering"
+      },
+      "roles": [
+        "swe",
+        "qa"
+      ],
+      "icon": "javascript"
     },
     {
       "id": "s14",
@@ -1405,7 +1497,8 @@
       },
       "roles": [
         "swe"
-      ]
+      ],
+      "icon": "laravel"
     },
     {
       "id": "s15",
@@ -1417,7 +1510,8 @@
       "roles": [
         "swe",
         "ds"
-      ]
+      ],
+      "icon": "supabase"
     },
     {
       "id": "s16",
@@ -1426,7 +1520,8 @@
         "id": "Software Engineering",
         "en": "Software Engineering"
       },
-      "roles": []
+      "roles": [],
+      "icon": "github"
     },
     {
       "id": "s17",
@@ -1481,7 +1576,8 @@
       },
       "roles": [
         "swe"
-      ]
+      ],
+      "icon": "figma"
     },
     {
       "id": "s22",
@@ -1492,7 +1588,8 @@
       },
       "roles": [
         "swe"
-      ]
+      ],
+      "icon": "xcode"
     },
     {
       "id": "s23",
@@ -1503,7 +1600,8 @@
       },
       "roles": [
         "ds"
-      ]
+      ],
+      "icon": "googlecolab"
     },
     {
       "id": "s24",
@@ -1512,7 +1610,8 @@
         "id": "Desain & Tools",
         "en": "Design & Tools"
       },
-      "roles": []
+      "roles": [],
+      "icon": "jira"
     },
     {
       "id": "s25",
@@ -1521,7 +1620,8 @@
         "id": "Desain & Tools",
         "en": "Design & Tools"
       },
-      "roles": []
+      "roles": [],
+      "icon": "zapier"
     },
     {
       "id": "s26",
