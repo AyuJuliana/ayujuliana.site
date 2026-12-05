@@ -131,7 +131,6 @@
     const pr = d.profile || {};
     pr.avatar = at('images', pr.avatar);
     pr.aboutPhoto = at('images', pr.aboutPhoto);
-    pr.aboutPhoto2 = at('images', pr.aboutPhoto2);
     pr.cutout = at('images', pr.cutout);
     pr.icon = at('images', pr.icon);
     pr.icon2 = at('images', pr.icon2);
@@ -410,15 +409,62 @@
   }
 
   /* ---------- Tentang ---------- */
-  // kartu foto bisa di-flip: klik / ketuk / Enter / Spasi
-  const flipCard = () => {
-    const av = $('#avatar');
-    if (!av.classList.contains('is-flippable')) return;
-    av.classList.add('has-flipped');
-    av.classList.toggle('is-flipped');
+  // Memoji beranimasi: berkedip + senyum memperlihatkan gigi. Koordinat SVG = piksel foto (665×821).
+  // Bentuk mulut/gigi: tepi atas mengikuti garis bibir; tepi bawah = tepi atas (tertutup) → turun (terbuka).
+  const MOUTH_TOP = '250 360 C268 380 300 394 335 395 C358 396 375 391 385 384';
+  const MOUTH_SHUT = '375 391 358 396 335 395 C300 394 268 380 250 360 Z';
+  const MOUTH_OPEN = '377 398 358 409 335 409 C300 409 268 388 250 360 Z';
+  const TEETH_TOP = '270 377 C284 389 308 395 335 396 C354 397 367 394 374 390';
+  const TEETH_SHUT = '367 394 354 397 335 396 C308 395 284 389 270 377 Z';
+  const TEETH_OPEN = '369 400 354 406 335 406 C306 406 280 393 270 377 Z';
+  const smile = (top, shut, open) => {
+    const d = b => `M${top} C${b}`;
+    return `d="${d(shut)}"><animate attributeName="d" dur="7s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.30;.38;.78;.86;1"
+      keySplines=".4 0 .2 1;.4 0 .2 1;0 0 1 1;.4 0 .2 1;0 0 1 1" values="${[shut, shut, open, open, shut, shut].map(d).join(';')}"/>`;
   };
-  $('#avatar').addEventListener('click', flipCard);
-  $('#avatar').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flipCard(); } });
+  const MEMOJI_SVG = `<svg class="memoji__fx" viewBox="0 0 665 821" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="mjTeeth" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d9cdc4"/><stop offset=".3" stop-color="#fffdf9"/><stop offset="1" stop-color="#f0e8de"/>
+      </linearGradient>
+      <linearGradient id="mjMouth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f2224"/><stop offset="1" stop-color="#7a3a37"/></linearGradient>
+      <filter id="mjSoft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.8"/></filter>
+      <clipPath id="mjClip"><path ${smile(TEETH_TOP, TEETH_SHUT, TEETH_OPEN)}</path></clipPath>
+    </defs>
+    <g transform="rotate(19 260 269)"><g class="mj-eye">
+      <ellipse class="mj-lid" cx="260" cy="268" rx="47" ry="26" filter="url(#mjSoft)"/>
+      <path class="mj-lash" d="M222 270 Q260 290 298 270"/>
+    </g></g>
+    <g transform="rotate(5 406 300)"><g class="mj-eye">
+      <ellipse class="mj-lid" cx="406" cy="299" rx="44" ry="27" filter="url(#mjSoft)"/>
+      <path class="mj-lash" d="M368 300 Q406 320 444 300"/>
+    </g></g>
+    <path fill="url(#mjMouth)" ${smile(MOUTH_TOP, MOUTH_SHUT, MOUTH_OPEN)}</path>
+    <path fill="url(#mjTeeth)" ${smile(TEETH_TOP, TEETH_SHUT, TEETH_OPEN)}</path>
+    <g class="mj-gaps" clip-path="url(#mjClip)"><path d="M293 372 L297 412 M314 380 L316 412 M335 384 L335 412 M356 384 L354 412"/></g>
+  </svg>`;
+  // warna kelopak = warna kulit di atas tiap mata (diambil dari foto), supaya menyatu
+  function tintLids(av) {
+    const img = av.querySelector('img');
+    const paint = () => {
+      try {
+        const cv = document.createElement('canvas');
+        cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+        const ctx = cv.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(img, 0, 0);
+        const k = img.naturalWidth / 665;
+        const lids = av.querySelectorAll('.mj-lid');
+        [[257, 233], [407, 268]].forEach(([x, y], i) => {
+          const d = ctx.getImageData(Math.round(x * k) - 2, Math.round(y * k) - 2, 5, 5).data;
+          let r = 0, g = 0, b = 0;
+          for (let j = 0; j < d.length; j += 4) { r += d[j]; g += d[j + 1]; b += d[j + 2]; }
+          const n = d.length / 4;
+          lids[i].style.fill = `rgb(${Math.round(r / n)},${Math.round(g / n)},${Math.round(b / n)})`;
+        });
+      } catch { /* biarkan warna bawaan CSS */ }
+    };
+    if (img.complete && img.naturalWidth) paint(); else img.addEventListener('load', paint, { once: true });
+  }
 
   function renderAbout(p) {
     // Ringkasan role (kalau diisi) menggantikan "Tentang saya"
@@ -433,19 +479,16 @@
     }).join(' ');
 
     const aboutImg = p.aboutPhoto || p.cutout || p.avatar;
-    $('#avatar').classList.toggle('is-cutout', !p.aboutPhoto && Boolean(p.cutout));
     const av = $('#avatar');
-    const canFlip = Boolean(aboutImg && p.aboutPhoto2);
-    av.classList.toggle('is-flippable', canFlip);
-    if (canFlip) { av.setAttribute('role', 'button'); av.tabIndex = 0; av.setAttribute('aria-label', lang === 'id' ? 'Balik kartu foto' : 'Flip photo card'); }
-    else { av.removeAttribute('role'); av.removeAttribute('tabindex'); av.removeAttribute('aria-label'); }
-    $('#avatar').innerHTML = canFlip
-      ? `<div class="flip"><div class="flip__face flip__front"><img src="${esc(aboutImg)}" alt="${esc(p.name || '')}" loading="lazy"></div>
-          <div class="flip__face flip__back"><img src="${esc(p.aboutPhoto2)}" alt="" loading="lazy">${tr(p.aboutPhoto2Caption) ? `<span class="flip__cap">${esc(tr(p.aboutPhoto2Caption))}</span>` : ''}</div></div>
-          <span class="flip__hint" aria-hidden="true">↻ ${lang === 'id' ? 'Balik' : 'Flip'}</span>`
-      : aboutImg
-      ? `<img src="${esc(aboutImg)}" alt="${esc(p.name || '')}" loading="lazy">`
+    const memoji = Boolean(p.aboutPhoto && p.aboutAnimate === 'memoji');
+    av.classList.toggle('is-cutout', !p.aboutPhoto && Boolean(p.cutout));
+    av.classList.toggle('is-memoji', memoji);
+    ['is-flippable', 'is-flipped', 'is-mosaic', 'has-flipped'].forEach(c => av.classList.remove(c));
+    ['role', 'tabindex', 'aria-label'].forEach(a => av.removeAttribute(a));
+    av.innerHTML = aboutImg
+      ? `<img src="${esc(aboutImg)}" alt="${esc(p.name || '')}" loading="lazy">${memoji ? MEMOJI_SVG : ''}`
       : `<span class="ph-initial">${esc((p.heroName || p.name || 'P').charAt(0))}</span>`;
+    if (memoji) tintLids(av);
 
     // stiker kecil di atas foto supaya sisi kanan tidak kosong
     if (aboutImg) {

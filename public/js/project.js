@@ -121,6 +121,7 @@
     const cat = tr(pr.category), team = tr(pr.team);
     const summary = tr(pr.description), background = tr(pr.background);
     const contribution = lines(tr(pr.contribution)), impact = lines(tr(pr.impact));
+    const product = lines(tr(pr.product)), learned = lines(tr(pr.learned));
     const photos = [...new Set([pr.image, ...(pr.images || [])].filter(Boolean))];
     const pos = Math.max(idx, 0);
 
@@ -145,11 +146,12 @@
     const section = (title, body) => `<section class="pj__sec"><h2>${esc(title)}</h2>${body}</section>`;
     const story = [
       background && section(ui('story_background'), prose(background)),
+      product.length && section(ui('story_product'), list(product)),
       contribution.length && section(ui('story_contribution'), list(contribution)),
-      impact.length && section(ui('story_impact'), list(impact))
+      impact.length && section(ui('story_impact'), list(impact)),
+      learned.length && section(ui('story_learned'), list(learned))
     ].filter(Boolean).join('');
 
-    const cover = window.mockup(pr, pos, { metric: impact[0] });
     const extra = photos;
 
     // Proyek lain: tiga berikutnya dalam urutan yang sama seperti di beranda
@@ -164,17 +166,9 @@
 
       ${facts.length ? `<dl class="pj__facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
 
-      <figure class="pj__cover">${cover}</figure>
+      ${extra.length ? `<section class="pj__gallery pj__gallery--top">${gallery(pr, extra)}</section>` : ''}
 
       ${story ? `<div class="pj__story">${story}</div>` : ''}
-
-      ${extra.length ? `
-      <section class="pj__gallery">
-        <h2>${esc(ui('story_gallery'))}</h2>
-        <div class="pj__strip${pr.device === 'android' ? ' pj__strip--phone' : ''}">${extra.map((src, k) => pr.device === 'android'
-          ? `<figure class="pj__phone"><i class="pj__punch"></i><img src="${esc(src)}" alt="${esc(pr.title)} — ${k + 1}" loading="lazy"></figure>`
-          : `<figure><img src="${esc(src)}" alt="${esc(pr.title)} — ${k + 1}" loading="lazy"></figure>`).join('')}</div>
-      </section>` : ''}
 
       ${more.length ? `
       <section class="pj__more">
@@ -189,6 +183,79 @@
 
     requestAnimationFrame(() => document.body.classList.add('is-ready'));
   }
+
+  /* Galeri: semua foto tampil (grid menyesuaikan jumlah foto), klik untuk memperbesar */
+  function spans(n) {
+    if (n <= 2) return Array(n).fill(6 / n);
+    if (n === 3) return [6, 3, 3];
+    if (n === 4) return [3, 3, 3, 3];
+    if (n === 5) return [3, 3, 2, 2, 2];
+    const rest = n - 1;
+    if (rest % 3 === 0) return [6, ...Array(rest).fill(2)];
+    if (rest % 2 === 0) return [6, ...Array(rest).fill(3)];
+    return [6, ...Array(rest - 3).fill(3), 2, 2, 2];
+  }
+  function gallery(pr, imgs) {
+    const phone = pr.device === 'android', framed = pr.device === 'ios';
+    const shot = (src, k, cls, style = '') => `<button type="button" class="${cls}" data-shot="${k}"${style ? ` style="${style}"` : ''} aria-label="${esc(pr.title)} — ${k + 1}">${phone ? '<i class="pj__punch"></i>' : ''}<img src="${esc(src)}" alt="${esc(pr.title)} — ${k + 1}" loading="lazy"></button>`;
+    if (framed) return `<div class="pj__phones pj__phones--framed">${imgs.map((s, k) => `<button type="button" class="pj__shotp" data-shot="${k}" aria-label="${esc(pr.title)} — ${k + 1}"><img src="${esc(s)}" alt="${esc(pr.title)} — ${k + 1}" loading="lazy"></button>`).join('')}</div>`;
+    if (phone) return `<div class="pj__phones">${imgs.map((s, k) => shot(s, k, 'pj__phone')).join('')}</div>`;
+    const sp = spans(imgs.length);
+    return `<div class="pj__grid">${imgs.map((s, k) => shot(s, k, 'pj__shot', `--span:${sp[k]};--src:url('${encodeURI(s).replace(/'/g, '%27')}')`)).join('')}</div>`;
+  }
+
+  /* Foto yang gagal dimuat (file hilang) dibuang, lalu susunan grid dihitung ulang */
+  document.addEventListener('error', e => {
+    const im = e.target;
+    if (!(im instanceof HTMLImageElement) || !im.closest('.pj__gallery')) return;
+    im.closest('[data-shot]').remove();
+    const box = $('.pj__gallery');
+    const tiles = [...box.querySelectorAll('[data-shot]')];
+    if (!tiles.length) return box.remove();
+    const grid = $('.pj__grid', box);
+    if (grid) { const sp = spans(tiles.length); tiles.forEach((t, k) => { t.style.setProperty('--span', sp[k]); t.dataset.shot = k; }); }
+    else tiles.forEach((t, k) => { t.dataset.shot = k; });
+  }, true);
+
+  let shots = [], shotAt = 0, box_;
+  function lightbox() {
+    if (box_) return box_;
+    box_ = document.createElement('div');
+    box_.className = 'lb';
+    box_.hidden = true;
+    box_.innerHTML = '<button type="button" class="lb__x" aria-label="Close">×</button><button type="button" class="lb__nav lb__nav--prev" aria-label="Previous">‹</button><img class="lb__img" alt=""><button type="button" class="lb__nav lb__nav--next" aria-label="Next">›</button><span class="lb__count"></span>';
+    document.body.append(box_);
+    box_.addEventListener('click', e => {
+      if (e.target.closest('.lb__nav--prev')) return step(-1);
+      if (e.target.closest('.lb__nav--next')) return step(1);
+      if (!e.target.closest('.lb__img')) close();
+    });
+    document.addEventListener('keydown', e => {
+      if (box_.hidden) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') step(-1);
+      else if (e.key === 'ArrowRight') step(1);
+    });
+    return box_;
+  }
+  function show(k) {
+    shotAt = (k + shots.length) % shots.length;
+    const b = lightbox();
+    b.querySelector('.lb__img').src = shots[shotAt].src;
+    b.querySelector('.lb__img').alt = shots[shotAt].alt;
+    b.querySelector('.lb__count').textContent = `${shotAt + 1} / ${shots.length}`;
+    b.classList.toggle('is-single', shots.length < 2);
+  }
+  const step = d => show(shotAt + d);
+  function close() { box_.hidden = true; document.body.style.overflow = ''; }
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-shot]');
+    if (!b) return;
+    shots = [...document.querySelectorAll('.pj__gallery [data-shot] img')];
+    show(+b.dataset.shot);
+    lightbox().hidden = false;
+    document.body.style.overflow = 'hidden';
+  });
 
   function host(u) {
     try { return new URL(u).host.replace(/^www\./, ''); } catch { return ''; }

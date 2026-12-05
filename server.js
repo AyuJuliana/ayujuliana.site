@@ -100,7 +100,7 @@ const SCHEMAS = {
     roles: 'array', title: 'string', category: 'i18n', year: 'string', org: 'string', description: 'i18n',
     team: 'i18n', image: 'string', images: 'array', url: 'string', repo: 'string', tags: 'array',
     featured: 'boolean', collaboration: 'boolean',
-    background: 'i18n', contribution: 'i18n', impact: 'i18n'
+    background: 'i18n', product: 'i18n', contribution: 'i18n', impact: 'i18n', learned: 'i18n'
   },
   experiences: {
     roles: 'array', role: 'string', company: 'string', location: 'string', start: 'string',

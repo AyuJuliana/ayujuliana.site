@@ -30,8 +30,17 @@
   const tablet = (inner, cls = '') => `<div class="mf mf--tablet ${cls}"><div class="mf__screen">${inner}</div></div>`;
   const phone = (inner, cls = '') => `<div class="mf mf--phone ${cls}"><i class="mf__island"></i><div class="mf__screen">${inner}</div></div>`;
   // HP Android: bezel tipis + kamera punch-hole
-  const android = (inner, cls = '') => `<div class="mf mf--phone mf--android ${cls}"><i class="mf__punch"></i><div class="mf__screen">${inner}</div></div>`;
+  const android = (inner, cls = '', st = '') => `<div class="mf mf--phone mf--android ${cls}"${st ? ` style="${st}"` : ''}><i class="mf__punch"></i><div class="mf__screen">${inner}</div></div>`;
   const img = src => `<img src="${esc(src)}" alt="" loading="lazy">`;
+
+  // Semua foto tampil di kartu: 1–3 foto pakai tata letak khusus, lebih dari itu dikipas (HP) / dijadikan kisi (web)
+  const POS3 = n => n === 1 ? ['mf--a-solo'] : n === 2 ? ['mf--a-left mf--a-pair', 'mf--a-right mf--a-pair'] : ['mf--a-center', 'mf--a-left', 'mf--a-right'];
+  const fan = (n, k) => {
+    const w = n > 4 ? 21 : 24, step = (84 - w) / (n - 1), mid = (n - 1) / 2, d = Math.abs(k - mid);
+    return `width:${w}%;left:${(8 + k * step).toFixed(1)}%;top:${(11 + d * 3).toFixed(1)}%;rotate:${((k - mid) * 5).toFixed(1)}deg;z-index:${20 - Math.round(d * 2)}`;
+  };
+  const tiles = (frame, photos) =>
+    `<div class="mock__tiles mock__tiles--${photos.length > 4 ? 3 : 2}">${photos.map(src => frame(img(src), 'mf--tile')).join('')}</div>`;
 
   // ---- preview UI buatan (untuk proyek tanpa screenshot) ----
   const bars = [42, 68, 55, 82, 60, 94, 72, 88];
@@ -76,15 +85,23 @@
     const kind = kindOf(pr);
     const photos = [...new Set([pr.image, ...(pr.images || [])].filter(Boolean))];
     let stage;
-    if (photos.length && pr.device === 'android') {
-      const shots = photos.slice(0, 3);
-      const pos = shots.length === 1 ? ['mf--a-solo'] : shots.length === 2 ? ['mf--a-left mf--a-pair', 'mf--a-right mf--a-pair'] : ['mf--a-center', 'mf--a-left', 'mf--a-right'];
-      stage = shots.map((src, k) => android(img(src), pos[k])).reverse().join('');
+    if (photos.length && (pr.device === 'ios' || pr.device === 'android')) {
+      const framed = pr.device === 'ios';   // ios: screenshot sudah berbingkai → tampil utuh tanpa bingkai tambahan
+      const n = photos.length, many = n > 3;
+      const one = (src, k) => {
+        const cls = many ? '' : POS3(n)[k], st = many ? fan(n, k) : '';
+        return framed
+          ? `<div class="mf mf--shot ${cls}"${st ? ` style="${st}"` : ''}>${img(src)}</div>`
+          : android(img(src), cls, st);
+      };
+      stage = photos.map(one).reverse().join('');
     } else if (photos.length) {
       const frame = kind === 'ios' ? tablet : browser;
-      stage = photos[1]
-        ? frame(img(photos[1]), 'mf--back') + frame(img(photos[0]), 'mf--front')
-        : frame(img(photos[0]), 'mf--solo');
+      stage = photos.length > 2
+        ? tiles(frame, photos)
+        : photos[1]
+          ? frame(img(photos[1]), 'mf--back') + frame(img(photos[0]), 'mf--front')
+          : frame(img(photos[0]), 'mf--solo');
     } else if (kind === 'ios') {
       stage = phone(sk.ios(pr, true), 'mf--back') + phone(sk.ios(pr, false), 'mf--front');
     } else {

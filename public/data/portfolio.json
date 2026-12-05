@@ -119,7 +119,9 @@
       "org_did": "Yang saya kerjakan",
       "exp_projects": "Proyek terkait",
       "org_label": "Komunitas",
-      "edu_label": "Belajar"
+      "edu_label": "Belajar",
+      "story_product": "Produknya",
+      "story_learned": "Yang saya pelajari"
     },
     "en": {
       "nav_about": "About",
@@ -208,7 +210,9 @@
       "org_did": "What I did",
       "exp_projects": "Related projects",
       "org_label": "Community",
-      "edu_label": "Learning"
+      "edu_label": "Learning",
+      "story_product": "The product",
+      "story_learned": "What I learned"
     }
   },
   "profile": {
@@ -280,14 +284,10 @@
       }
     ],
     "cutout": "ayu-cutout.png",
-    "aboutPhoto": "profile-about-3.jpg",
+    "aboutPhoto": "memoji.jpg",
+    "aboutAnimate": "memoji",
     "icon": "profile-icon.jpg",
     "icon2": "favicon.png",
-    "aboutPhoto2": "profile-about-back.jpg",
-    "aboutPhoto2Caption": {
-      "id": "Sahabat-AI × Indosat",
-      "en": "Sahabat-AI × Indosat"
-    },
     "tabName": "Ayu Juliana"
   },
   "projects": [
@@ -335,7 +335,20 @@
         "id": "*94.2% mAP@50* pada 23 kelas mikroorganisme\nUji kehidupan tanah dari berminggu-minggu di lab menjadi hitungan menit di lapangan\nFalse positive berkurang: sebelumnya muncul di 7 dari 15 gambar mikroskop kosong",
         "en": "*94.2% mAP@50* across 23 microorganism classes\nSoil-life testing cut from weeks in a lab to minutes in the field\nFewer false positives, which had fired on 7 of 15 empty microscope images"
       },
-      "images": []
+      "images": [
+        "1.jpg",
+        "2.jpg",
+        "3.jpg"
+      ],
+      "device": "ios",
+      "product": {
+        "id": "Aplikasi iPhone native: pasang iPhone di mikroskop, lalu mikroorganisme tanah terdeteksi secara langsung\nMengenali 23 kelas kehidupan tanah, seperti protista, nematoda, dan rotifera\nDua peran dalam satu aplikasi: petugas lapangan mengumpulkan data kebun, ilmuwan mendapat identifikasi dan analisis berbasis AI\nSampel terhubung ke petak lahan, dan dasbor manajer kebun menampilkan jumlah mikroorganisme per sampel",
+        "en": "Native iPhone app: mount the phone on a microscope and it detects soil microorganisms live\nRecognizes 23 classes of soil life, such as protists, nematodes and rotifers\nTwo roles in one app: field helpers collect farm data, scientists get AI-powered identification and analysis\nSamples are tied to farm plots, and a farm-manager dashboard shows microorganism counts per sample"
+      },
+      "learned": {
+        "id": "Data sama pentingnya dengan model: menyeimbangkan kelas, membuat gambar sintetis, dan menambah gambar kosong (null) sangat berpengaruh\nMenguji pada gambar mikroskop kosong membuka false positive yang tidak terlihat dari angka metrik saja\nMerancang database dari pertanyaan yang harus dijawab dasbor membuat view-nya tetap sederhana",
+        "en": "Data matters as much as the model: balancing classes, generating synthetic images and adding empty (null) images made a real difference\nTesting on empty microscope images exposed false positives that the headline metric alone would have hidden\nDesigning the database around the questions the dashboard has to answer keeps the views simple"
+      }
     },
     {
       "id": "p-kilau",
@@ -382,7 +395,15 @@
       "images": [
         "1.jpg",
         "2.jpg"
-      ]
+      ],
+      "product": {
+        "id": "Merancang cincin dalam 3D: pilih cincin dan permata dari pustaka aset\nCoba cincin di model tangan dan atur ukurannya\nEkspor lembar pesanan yang jelas dalam bentuk PDF\nTersedia di App Store",
+        "en": "Design a ring in 3D: choose a band and gems from an asset library\nTry the ring on a hand model and set the size\nExport a clear order sheet as PDF\nAvailable on the App Store"
+      },
+      "learned": {
+        "id": "Membawa aplikasi dari proyek tim sampai rilis di App Store berarti menyelesaikan detail, bukan hanya fitur\nMenentukan apa yang disimpan di server (aset 3D, storage) dan apa yang di perangkat (desain pengguna) membentuk seluruh arsitektur\nMemetakan data backend ke model Codable sejak awal menghemat banyak debugging",
+        "en": "Taking an app from team project to a released App Store product means finishing the details, not only the features\nDeciding what lives on the server (3D assets, storage) and what stays on the device (user designs) shapes the whole architecture\nMapping backend data to Codable models early saves a lot of debugging later"
+      }
     },
     {
       "id": "p-gestify",
@@ -431,7 +452,19 @@
         "id": "Musik bisa dikontrol sepenuhnya tanpa menyentuh layar\nSemua pemrosesan ML berjalan on-device, cepat dan menjaga privasi\nPengalaman end-to-end membawa ML ke produk iOS yang berpusat pada pengguna",
         "en": "Music can be controlled completely hands-free\nAll ML runs on-device: fast and privacy-friendly\nAn end-to-end example of bringing ML into a user-centered iOS product"
       },
-      "images": []
+      "images": [
+        "1.png",
+        "2.png"
+      ],
+      "device": "ios",
+      "product": {
+        "id": "Kontrol Apple Music dengan gestur tangan: putar/jeda, lagu berikutnya, sebelumnya, dan volume\nPengenalan pose tangan berjalan real time, langsung di perangkat\nOnboarding interaktif (TipKit) mengajarkan gestur saat pertama kali dipakai",
+        "en": "Control Apple Music with hand gestures: play/pause, next, previous and volume\nHand pose recognition runs in real time, on the device\nInteractive onboarding (TipKit) teaches the gestures the first time you use it"
+      },
+      "learned": {
+        "id": "ML real time itu soal pengalaman, bukan hanya akurasi: respons yang cepat menentukan apakah gestur terasa natural\nOnboarding adalah bagian dari produk: gestur yang tidak ditemukan pengguna tidak akan dipakai\nMulai dari masalah pengguna yang nyata (tangan kotor) sebelum memilih teknologi, ala Design Thinking",
+        "en": "Real-time ML is about experience as much as accuracy: responsiveness decides whether a gesture feels natural\nOnboarding is part of the product: a gesture nobody discovers is a gesture nobody uses\nStarting from a real user problem (messy hands) before choosing the technology, the Design Thinking way"
+      }
     },
     {
       "id": "p-sahabat",
@@ -478,8 +511,18 @@
         "en": "Helped an Indonesian LLM understand Balinese more accurately\nMultilingual benchmark datasets to measure model quality\nContributed to open-source AI that's relevant for Indonesian users"
       },
       "images": [
-        "1.jpg"
-      ]
+        "1.jpg",
+        "2.png",
+        "3.png"
+      ],
+      "product": {
+        "id": "LLM Indonesia open-source yang memahami bahasa dan budaya lokal\nBagian saya: kurasi data bahasa Bali, terjemahan dataset benchmark, dan pasangan tanya-jawab kontekstual\nEvaluasi manual keluaran model untuk benchmarking\nDukungan untuk Dira Voice, proyek voice AI bahasa daerah",
+        "en": "An open-source Indonesian LLM that understands local language and culture\nMy part: Balinese-language data curation, translated benchmark datasets and contextual Q&A pairs\nManual evaluation of model outputs for benchmarking\nSupport for Dira Voice, a regional-language voice AI project"
+      },
+      "learned": {
+        "id": "Data bahasa yang baik butuh konteks budaya, bukan sekadar terjemahan\nBenchmark hanya sebaik dataset di baliknya, dan review manual menangkap hal yang terlewat oleh pengecekan otomatis\nBekerja dalam sprint Agile di tim data science & engineering sebuah perusahaan teknologi besar",
+        "en": "Good language data needs cultural context, not just translation\nA benchmark is only as good as the dataset behind it, and manual review catches what automatic checks miss\nWorking in Agile sprints inside a data science & engineering team at a large tech company"
+      }
     },
     {
       "id": "p-medisight",
@@ -531,7 +574,15 @@
         "3.png",
         "4.png"
       ],
-      "device": "android"
+      "device": "android",
+      "product": {
+        "id": "Aplikasi mobile yang menilai dan memantau luka dari foto\nModel klasifikasi gambar dengan Transfer Learning memakai MobileNetV2\nDioptimalkan agar cukup ringan untuk berjalan di aplikasi mobile",
+        "en": "A mobile app that assesses and monitors wounds from a photo\nAn image classification model built with Transfer Learning on MobileNetV2\nOptimized to be lightweight enough to run in a mobile app"
+      },
+      "learned": {
+        "id": "Memimpin tim dari perencanaan sampai presentasi akhir mengajarkan saya menjaga cakupan tetap jelas dan tanggung jawab terlihat\nTransfer learning dengan model ringan adalah cara praktis membawa ML ke ponsel\nModel baru berguna setelah di-deploy: preprocessing, evaluasi, dan optimasi harus saling cocok",
+        "en": "Leading a team from planning to the final presentation taught me to keep scope clear and responsibilities visible\nTransfer learning with a lightweight model is a practical way to bring ML to a phone\nA model only becomes useful when it is deployed: preprocessing, evaluation and optimization all have to fit together"
+      }
     },
     {
       "id": "p-academic",
@@ -584,7 +635,15 @@
         "2.png",
         "3.png",
         "4.png"
-      ]
+      ],
+      "product": {
+        "id": "Platform Streamlit yang mengubah data akademik menjadi dasbor yang mudah dibaca\nVisualisasi statistik interaktif dengan Plotly\nK-Means clustering yang mengelompokkan data dan memunculkan pola\nRekomendasi yang diturunkan dari hasil analisis",
+        "en": "A Streamlit platform that turns academic data into an easy-to-read dashboard\nInteractive statistical visualizations built with Plotly\nK-Means clustering that segments the data and surfaces patterns\nRecommendations drawn from the analysis"
+      },
+      "learned": {
+        "id": "Sebagian besar usaha mengubah data mentah menjadi keputusan ada di pembersihan data dan EDA, jauh sebelum model\nDasbor harus bisa dibaca orang yang tidak membaca kode\nMemimpin tim sambil ikut membangun aplikasi berarti membagi pekerjaan dengan jelas dan saling meninjau hasil",
+        "en": "Most of the effort in turning raw data into decisions is in cleaning and EDA, long before any model\nA dashboard has to be readable by people who don't read code\nLeading a team while also building the app means splitting work clearly and reviewing each other's output"
+      }
     },
     {
       "id": "p-thesis",
@@ -630,7 +689,21 @@
         "id": "Model deep learning untuk membaca sentimen ulasan secara otomatis\nInsight tentang apa yang disukai dan dikeluhkan pengguna bank digital",
         "en": "A deep learning model that reads review sentiment automatically\nInsight into what digital bank users like and complain about"
       },
-      "images": []
+      "images": [
+        "1.png",
+        "2.png",
+        "3.png",
+        "4.png",
+        "5.png"
+      ],
+      "product": {
+        "id": "Pengklasifikasi sentimen untuk ulasan aplikasi bank digital\nWord embedding GloVe masuk ke Bi-LSTM yang membaca tiap ulasan dari dua arah\nHasil dievaluasi dan dianalisis untuk melihat apa yang disukai dan dikeluhkan pengguna",
+        "en": "A sentiment classifier for digital bank app reviews\nGloVe word embeddings feed a Bi-LSTM that reads each review in both directions\nResults evaluated and analyzed to see what users like and complain about"
+      },
+      "learned": {
+        "id": "Preprocessing teks dan representasi kata membentuk hasil sama kuatnya dengan arsitektur model\nMenganalisis kesalahan model mengajarkan lebih banyak daripada melaporkan satu skor\nMembawa proyek riset panjang dari ide sampai skripsi butuh perencanaan yang konsisten",
+        "en": "Text preprocessing and word representations shape the result as much as the model architecture\nAnalyzing errors teaches more than reporting a single score\nCarrying a long research project from idea to final thesis takes steady planning"
+      }
     },
     {
       "id": "p-ecommerce",
@@ -680,7 +753,15 @@
       "images": [
         "1.png",
         "2.png"
-      ]
+      ],
+      "product": {
+        "id": "Dasbor Streamlit interaktif untuk menjelajahi tren penjualan dan perilaku pelanggan\nSegmentasi RFM yang menonjolkan pelanggan paling bernilai\nGrafik dibuat dengan Matplotlib dan Seaborn",
+        "en": "An interactive Streamlit dashboard for exploring sales trends and customer behavior\nRFM segmentation that highlights the most valuable customers\nCharts built with Matplotlib and Seaborn"
+      },
+      "learned": {
+        "id": "RFM mengubah transaksi mentah menjadi kelompok pelanggan yang bisa ditindaklanjuti bisnis\nBersihkan data dulu: tren penjualan baru bisa dipercaya setelah tahap pembersihan\nDasbor interaktif memungkinkan orang lain mengajukan pertanyaan mereka sendiri ke data",
+        "en": "RFM turns raw transactions into customer groups a business can act on\nClean data first: sales trends are only trustworthy after the cleaning step\nAn interactive dashboard lets other people ask their own questions of the data"
+      }
     },
     {
       "id": "p-tomato",
@@ -726,7 +807,18 @@
         "id": "Klasifikasi tomat secara real-time dari kamera\nMenggabungkan computer vision, IoT, dan web dalam satu sistem untuk pertanian",
         "en": "Real-time tomato classification from a camera feed\nCombines computer vision, IoT, and web in one system for agriculture"
       },
-      "images": []
+      "images": [
+        "1.png",
+        "2.png"
+      ],
+      "product": {
+        "id": "Website yang mendeteksi dan mengklasifikasi tomat dari kamera langsung\nYOLOv8 melakukan deteksi dan klasifikasi\nPerangkat IoT dan webcam mengambil gambar\nAntarmuka web menampilkan hasil deteksi secara langsung",
+        "en": "A website that detects and classifies tomatoes from a live camera feed\nYOLOv8 does the detection and classification\nIoT devices and a webcam capture the images\nThe web interface shows detection results as they happen"
+      },
+      "learned": {
+        "id": "Menghubungkan model dengan perangkat keras dan antarmuka web adalah tempat paling banyak kejutan muncul\nHasil real time bergantung pada seluruh pipeline, bukan hanya model\nBekerja dalam tim lintas computer vision, IoT, dan web berarti menyepakati sejak awal bagaimana tiap bagian saling berkomunikasi",
+        "en": "Connecting a model to hardware and a web interface is where most of the surprises happen\nReal-time results depend on the whole pipeline, not just the model\nWorking in a team across computer vision, IoT and web means agreeing early on how the parts talk to each other"
+      }
     },
     {
       "id": "p-sickathon",
@@ -770,7 +862,19 @@
         "id": "*Juara 2* SICKATHON 2023\nAplikasi data yang menyajikan insight dengan jelas",
         "en": "*2nd place* at SICKATHON 2023\nA data app that presents insights clearly"
       },
-      "images": []
+      "images": [
+        "1.png",
+        "2.png",
+        "3.png"
+      ],
+      "product": {
+        "id": "Aplikasi berbasis data yang dibuat dengan Streamlit\nVisualisasi yang menyajikan insight dengan jelas\nKarya lomba yang meraih juara 2",
+        "en": "A data-driven app built with Streamlit\nVisualizations that present insights clearly\nA competition entry that won 2nd place"
+      },
+      "learned": {
+        "id": "Dengan tenggat yang ketat, memutuskan apa yang tidak dibuat sama pentingnya dengan apa yang dibuat\nDesain visualisasi yang baik membuat aplikasi mudah dipahami sekilas\nMemimpin tim di lomba sebagian besar tentang memastikan semua orang tidak terhambat",
+        "en": "Under a tight deadline, deciding what not to build matters as much as what to build\nGood visualization design makes an app understandable at a glance\nLeading a team in a competition is mostly about keeping everyone unblocked"
+      }
     },
     {
       "id": "p-svm",
@@ -815,7 +919,18 @@
         "id": "Teks bisa diklasifikasikan sentimennya secara otomatis",
         "en": "Text sentiment can be classified automatically"
       },
-      "images": []
+      "images": [
+        "1.png",
+        "2.png"
+      ],
+      "product": {
+        "id": "Aplikasi tempat kamu mengetik teks dan mendapat sentimennya: positif atau negatif\nTeks direpresentasikan dengan Word2Vec dan diklasifikasi dengan SVM",
+        "en": "An app where you type a text and get its sentiment: positive or negative\nText represented with Word2Vec and classified with an SVM"
+      },
+      "learned": {
+        "id": "Model klasik dengan representasi kata yang baik adalah baseline yang kuat sebelum beralih ke deep learning\nKeputusan preprocessing mengubah hasil lebih dari yang diperkirakan\nMembungkus model dalam aplikasi kecil adalah cara tercepat mengujinya pada teks baru",
+        "en": "A classic model with good word representations is a strong baseline before reaching for deep learning\nPreprocessing decisions change the result more than expected\nWrapping a model in a small app is the quickest way to test it on new text"
+      }
     },
     {
       "id": "p-althead",
@@ -864,9 +979,16 @@
       "images": [
         "1.jpg",
         "2.png",
-        "3.png",
-        "4.png"
-      ]
+        "3.png"
+      ],
+      "product": {
+        "id": "Masukkan URL dan dapatkan tabel semua gambar beserta alt text saat ini dan rekomendasinya\nPemeriksa heading yang menampilkan struktur heading halaman dan menandai penempatan yang valid atau tidak\nHasil disajikan agar developer langsung tahu apa yang perlu diperbaiki",
+        "en": "Enter a URL and get a table of every image with its current and recommended alt text\nA headings checker that shows the heading structure of the page and flags valid or invalid placement\nResults laid out so developers can see what to fix"
+      },
+      "learned": {
+        "id": "Kebiasaan QA yang dijadikan alat: pengecekan manual yang berulang layak diotomatisasi\nAksesibilitas dan SEO sama-sama bergantung pada struktur HTML dasar\nMenyajikan temuan dengan rekomendasi yang jelas lebih berguna daripada hanya mendaftar masalah",
+        "en": "A QA habit turned into a tool: checks done by hand over and over are worth automating\nAccessibility and SEO both depend on basic HTML structure\nPresenting findings with a clear recommendation is more useful than only listing problems"
+      }
     },
     {
       "id": "p-timedoor-qa",
@@ -914,7 +1036,15 @@
       "images": [
         "1.jpg",
         "2.jpg"
-      ]
+      ],
+      "product": {
+        "id": "Empat website klien diuji sebelum rilis:\nThe Grey Scale, aplikasi Laravel untuk menilai kemampuan kepemimpinan\nSamurai Recruitment, platform pencarian kerja\nSolid Surf House dan Apindo, dibangun dengan WordPress",
+        "en": "Four client websites tested before release:\nThe Grey Scale, a Laravel app for assessing leadership skills\nSamurai Recruitment, a job search platform\nSolid Surf House and Apindo, built on WordPress"
+      },
+      "learned": {
+        "id": "Laporan bug yang baik memuat langkah reproduksi dan hasil yang diharapkan vs. aktual, sehingga developer bisa langsung bertindak\nMenguji lintas peran pengguna, perangkat, dan browser menemukan masalah yang tidak terlihat dari satu jalur saja\nPRD dan desain UI adalah acuan utama, dan mencocokkan dengannya menangkap celah lebih awal",
+        "en": "A good bug report has reproduction steps and expected vs. actual results, so developers can act without asking\nTesting across user roles, devices and browsers finds issues that a single path never shows\nThe PRD and UI designs are the source of truth, and checking against them catches gaps early"
+      }
     },
     {
       "id": "p-laravel",
@@ -958,7 +1088,18 @@
         "id": "Proses pelaporan surat yang lebih terstruktur dan mudah divalidasi",
         "en": "A more structured, easier-to-validate letter reporting process"
       },
-      "images": []
+      "images": [
+        "1.png",
+        "2.png"
+      ],
+      "product": {
+        "id": "Aplikasi web untuk mengelola laporan surat di satu tempat\nAlur kerja terstruktur untuk memvalidasi tiap laporan",
+        "en": "A web app to manage letter reports in one place\nA structured workflow for validating each report"
+      },
+      "learned": {
+        "id": "Mengubah proses manual yang berantakan menjadi alur yang jelas dimulai dari memahami setiap langkah yang benar-benar dilakukan orang\nAturan validasi dan struktur MySQL yang kokoh menjaga data tetap bisa dipercaya\nFramework seperti Laravel mempercepat bagian yang berulang, sehingga waktu bisa untuk alur kerjanya",
+        "en": "Turning a messy manual process into a clear workflow starts with understanding every step people actually take\nValidation rules and a solid MySQL structure keep the data trustworthy\nA framework like Laravel speeds up building the repeatable parts, so time goes to the workflow"
+      }
     }
   ],
   "experiences": [
@@ -979,14 +1120,18 @@
         "ds",
         "qa"
       ],
-      "project": "p-kilau",
       "short": "ADA",
-      "logo": "",
+      "logo": "logo.svg",
       "images": [],
       "details": {
         "id": "",
         "en": ""
-      }
+      },
+      "projects": [
+        "p-terraloka",
+        "p-kilau",
+        "p-gestify"
+      ]
     },
     {
       "id": "e-goto",
@@ -1006,7 +1151,7 @@
       ],
       "project": "p-sahabat",
       "short": "GoTo",
-      "logo": "",
+      "logo": "logo.png",
       "images": [],
       "details": {
         "id": "",
@@ -1030,7 +1175,7 @@
       ],
       "project": "p-academic",
       "short": "VNX",
-      "logo": "",
+      "logo": "logo.png",
       "images": [],
       "details": {
         "id": "",
@@ -1052,14 +1197,17 @@
       "roles": [
         "ds"
       ],
-      "project": "p-medisight",
       "short": "BKT",
-      "logo": "",
+      "logo": "logo.svg",
       "images": [],
       "details": {
         "id": "",
         "en": ""
-      }
+      },
+      "projects": [
+        "p-medisight",
+        "p-ecommerce"
+      ]
     },
     {
       "id": "e-timedoor",
@@ -1078,7 +1226,7 @@
       ],
       "project": "p-timedoor-qa",
       "short": "TDR",
-      "logo": "",
+      "logo": "logo.png",
       "images": [],
       "details": {
         "id": "",
@@ -1185,7 +1333,8 @@
         "en": "Concentration in Text Mining & NLP. Thesis: Sentiment Analysis of Digital Bank User Reviews using Bi-LSTM and GloVe. Coursework: AI, Machine Learning, Software Engineering, Database Systems, Web Programming, HCI."
       },
       "roles": [],
-      "short": "UNUD"
+      "short": "UNUD",
+      "logo": "logo.png"
     }
   ],
   "certifications": [
